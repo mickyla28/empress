@@ -20,7 +20,8 @@ Env vars (Vercel and `.env.local`, both public by design): `NEXT_PUBLIC_SUPABASE
 
 - Don't agree by default. Stress-test first. Lead with the weakest point or the "no", then agree only with concrete reasons. No "great idea" filler, and don't repeat their framing back.
 - Be direct and concise. Plain language, no jargon without a one-line explanation.
-- Before any outward or hard-to-undo action (deploy, new paid resource, delete), say what and where in one question.
+- **Never deploy unless Shan says to.** That includes Vercel deployments and applying Supabase migrations to the live database. Build and test locally, then report what's ready.
+- Before any other outward or hard-to-undo action (new paid resource, delete), say what and where in one question.
 - Readings are for reflection. Present astrology claims as "astrology says", never as fact, and never as predictions with certainty.
 - Do not write in a TikTok voice. Earlier readings were styled that way by mistake; Shan asked for plain, clear readings.
 
@@ -28,9 +29,10 @@ Env vars (Vercel and `.env.local`, both public by design): `NEXT_PUBLIC_SUPABASE
 
 - **Name:** Empress (arcana III). Brush characters 女帝. Name availability (trademark/domain) is NOT checked yet.
 - **Audience:** Shan first, shareable with others later.
-- **Accounts:** login from the start (Supabase email + password). Saved profiles and journals.
+- **Accounts: optional.** Readings work without signing in. Sign-in (Supabase email + password) appears only when someone wants to save profiles, readings or journal entries. Guest details stay in the browser (`localStorage`, key `empress.guest`) until saved or forgotten.
+- **Birth details:** birth date **required**, birthplace **required** (picked from place search so we get coordinates and time zone), birth time **recommended, optional**, full birth name **recommended, optional**. Always tell the person what's missing without the optional ones (no time: no Rising sign/houses, Moon may be uncertain; no name: no name numbers).
 - **Readings:** both. Pre-written meanings for the library (cards, placements, Learn pages). AI-written personal readings that connect systems. All numbers are computed in code. The AI only writes text from computed data.
-- **Later additions:** Chinese zodiac, Buddhism, more spiritual paths.
+- **Dropped for now (Shan, 2026-12-12):** Forecasts (old Phase 4), Extras (old Phase 7: spirituality, Learn, Chinese zodiac, Buddhism), and the tarot daily pull. Don't build or advertise them.
 
 ### Look: Dark Zen x dark Art Nouveau
 
@@ -64,26 +66,25 @@ Decorations: large brush characters per section (星 数 运 爱 阵 牌 愿 禅
 2. Astrology (chart wheel, Big 3, planets, houses, nodes, aspects; Placidus and Whole Sign toggle; auto-detected stelliums, tight conjunctions, birth moon phase)
 3. Numerology & Life Paths (core numbers, master numbers, karmic debt and lessons, Y-as-vowel setting, Life Path pages)
 4. Destiny Matrix (diagram, all points, 0 to 80 age line)
-5. Tarot & Arcana (78 cards, birth cards, daily pull, spreads, link to matrix)
+5. Tarot & Arcana (78 cards, birth cards, spreads, link to matrix)
 6. Life Readings (career and purpose, love, money, life purpose)
 7. Compatibility (elements, synastry aspects, house overlays, numerology match, couple matrix)
-8. Forecasts (year ahead, timeline, couple forecast, career timing, daily and monthly)
-9. Manifestation (moon intentions, 369, scripting, affirmations, journal)
-10. Spirituality (moon calendar, angel numbers, chakras, crystals, meditation)
-11. Learn (beginner guides)
-12. Journal (saved readings, intentions, moods, "did it come true?")
+8. Manifestation (moon intentions, 369, scripting, affirmations, journal)
+9. Journal (saved readings, intentions, moods, "did it come true?")
 
 ### Phases
 
 | # | Phase | Status |
 |---|---|---|
-| 1 | Foundation: auth, saved profiles, Empress layout | **Done, live** |
-| 2 | Core profile: place search + coordinates/time zone, astrology chart, numerology, matrix, birth cards, summary | Next |
+| 1 | Foundation: optional sign-in, guest flow (`/start` → `/reading`), place search, saved profiles, Empress layout | **Built locally, not deployed.** Live site still has the old login-first version |
+| 2 | Core profile: astrology chart, numerology, matrix, birth cards, summary on `/reading` | Next |
 | 3 | Readings and compatibility | |
-| 4 | Forecasts | |
-| 5 | Tarot | |
+| 4 | ~~Forecasts~~ | Dropped |
+| 5 | Tarot (no daily pull) | |
 | 6 | Manifestation and journals | |
-| 7 | Extras: spirituality, Learn, Chinese zodiac, Buddhism | |
+| 7 | ~~Extras: spirituality, Learn, Chinese zodiac, Buddhism~~ | Dropped |
+
+Note: career *timing* and the couple forecast lived in Forecasts, so they are dropped too unless Shan brings them back.
 
 Open recommendation (not yet approved): shrink Phase 2 to a verified chart plus Shan's own profile reading, and use it for a few weeks before adding more sections.
 
@@ -93,8 +94,12 @@ Open recommendation (not yet approved): shrink Phase 2 to a verified chart plus 
 - Read the bundled docs in `node_modules/next/dist/docs/` before writing Next code (see `AGENTS.md`). Key differences found: `middleware` is renamed **`proxy`** (`src/proxy.ts`); with Cache Components, anything that reads cookies/session must sit inside `<Suspense>` or the build fails.
 - Auth: `@supabase/ssr`. Server client in `src/lib/supabase/server.ts` (`createClient`, `getUser`). `src/proxy.ts` refreshes the session, sends signed-out users away from `/home` and `/profiles/*`, and sends signed-in users from `/login`/`/signup` to `/home`. Email confirmation returns to `/auth/callback` (code exchange).
 - Server actions: `src/app/auth/actions.ts` (signIn, signUp, signOut), `src/app/profiles/actions.ts` (createProfile, deleteProfile). Forms are client components using `useActionState`.
+- Migration `0002_optional_full_name.sql` (makes `full_name` optional) is **written but not applied**. Apply it together with the next deploy, or saving a profile without a name fails.
 - Database (`supabase/migrations/0001_init_profiles_and_journal.sql`): `birth_profiles` and `journal_entries`, RLS on both, owner-only policies via `(select auth.uid()) = user_id`, `updated_at` triggers. Security advisor: clean.
-- Routes: `/`, `/login`, `/signup`, `/auth/callback`, `/home`, `/profiles/new`.
+- Routes: `/` (landing), `/start` (guest form), `/reading` (guest reading, reads `localStorage`), `/login`, `/signup`, `/auth/callback`, `/home` (saved profiles; offers to save pending guest details), `/profiles/new`. Only `/home` and `/profiles/*` need sign-in.
+- Browser-only components (anything reading `localStorage`) use `use(browser())` from `react-dom` inside `<Suspense>` (see `node_modules/next/dist/docs/app/guides/single-page-applications.md`).
+- Birth-detail rules live in one place: `src/lib/birth.ts` (`checkBirth`), used by both the guest form and the server actions. Shared fields: `src/components/BirthFields.tsx`.
+- Place search: `src/components/PlaceSearch.tsx` calls the free Open-Meteo geocoding API from the visitor's browser (no key; only the place name is sent). Returns coordinates + IANA time zone. This sandbox can't reach it: tests mock it with Playwright `page.route`.
 
 ## Calculation rules (approved)
 

@@ -16,7 +16,7 @@ export default function AuthForm({ mode, action }: Props) {
     <form action={run} className="auth card">
       <span className="k" aria-hidden="true">{login ? "归" : "始"}</span>
       <h1>{login ? "Welcome back" : "Begin your path"}</h1>
-      <p className="muted">{login ? "Sign in to see your profiles, readings and journal." : "Create an account to save your profiles, readings and journal."}</p>
+      <p className="muted">{login ? "Sign in to see your saved profiles, readings and journal." : "Only needed to save profiles, readings and your journal. Readings work without an account."}</p>
       <label>
         Email
         <input name="email" type="email" autoComplete="email" required defaultValue={state.email} key={state.email} />

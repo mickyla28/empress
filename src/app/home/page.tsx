@@ -5,6 +5,7 @@ import { redirect } from "next/navigation";
 import { getUser } from "@/lib/supabase/server";
 import { deleteProfile } from "@/app/profiles/actions";
 import { signOut } from "@/app/auth/actions";
+import PendingGuest from "@/components/PendingGuest";
 
 export const metadata: Metadata = { title: "Home · Empress" };
 
@@ -12,8 +13,7 @@ const SOON = [
   ["星", "Astrology", "Birth chart, Big 3, houses, nodes"],
   ["数", "Numerology", "Life Path, Expression, Soul Urge"],
   ["阵", "Destiny Matrix", "Your 22 arcana map"],
-  ["牌", "Tarot", "Birth cards, daily pull, spreads"],
-  ["运", "Forecasts", "Year ahead and timeline"],
+  ["牌", "Tarot", "Birth cards and spreads"],
   ["爱", "Compatibility", "Two charts, one reading"],
 ];
 
@@ -59,8 +59,8 @@ async function Dashboard() {
           {profiles.map((p) => (
             <li key={p.id} className="card pcard">
               <span className="rel">{REL[p.relationship] ?? p.relationship}</span>
-              <h2>{p.nickname || p.full_name}</h2>
-              {p.nickname && <p className="muted small">{p.full_name}</p>}
+              <h2>{p.nickname || p.full_name || "Unnamed"}</h2>
+              {p.nickname && p.full_name && <p className="muted small">{p.full_name}</p>}
               <p>
                 {fmtDate(p.birth_date)}
                 {fmtTime(p.birth_time) && ` · ${fmtTime(p.birth_time)}`}
@@ -77,7 +77,7 @@ async function Dashboard() {
         <div className="card empty">
           <span className="seal" aria-hidden="true">女帝</span>
           <h2>Start with yourself</h2>
-          <p className="muted">Add your birth name, date, time and place. Then add Charles, friends and family.</p>
+          <p className="muted">Add your birth date and place, plus your name and birth time if you have them. Then add a partner, friends and family.</p>
           <Link className="btn fill" href="/profiles/new">Add your profile</Link>
         </div>
       )}
@@ -90,6 +90,9 @@ export default function HomePage() {
     <main className="wrap page">
       <Suspense fallback={<p className="muted">Gathering your profiles…</p>}>
         <Dashboard />
+      </Suspense>
+      <Suspense fallback={null}>
+        <PendingGuest />
       </Suspense>
 
       <section className="soon">

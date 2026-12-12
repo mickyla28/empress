@@ -5,11 +5,9 @@ const SYSTEMS = [
   ["星", "Astrology", "Your full birth chart: Big 3, houses, nodes, stelliums, both house systems."],
   ["数", "Numerology", "Life Path, Expression, Soul Urge, karmic lessons and your personal year."],
   ["阵", "Destiny Matrix", "Your 22 arcana map: talents, money, love, karmic task and center."],
-  ["牌", "Tarot", "All 78 cards, your birth cards, a daily pull and spreads."],
-  ["运", "Forecasts", "Your year ahead, eclipses and best months, on one timeline."],
+  ["牌", "Tarot", "All 78 cards, your birth cards and spreads."],
   ["爱", "Compatibility", "Two charts read together: what flows, what's tricky, your roles."],
   ["愿", "Manifestation", "Moon intentions, 369, scripting and a journal of what came true."],
-  ["禅", "Spirituality", "Moon calendar, angel numbers, chakras, crystals, meditation."],
 ];
 
 export default function Landing() {
@@ -27,8 +25,8 @@ export default function Landing() {
           </div>
           <p className="lede">Your stars, numbers and arcana, read together in one quiet place.</p>
           <div className="row">
-            <Link className="btn fill" href="/signup">Begin your path</Link>
-            <Link className="btn" href="/login">Sign in</Link>
+            <Link className="btn fill" href="/start">Start a reading</Link>
+            <Link className="btn" href="/login">Sign in to your profiles</Link>
           </div>
         </div>
         <div className="art"><HeroArt /></div>
@@ -40,7 +38,7 @@ export default function Landing() {
             <span className="k" aria-hidden="true">道</span>
             <h2>One profile, every system</h2>
           </div>
-          <p className="lede">Enter your birth details once. Empress reads you through each tradition, then connects them into one picture of your purpose, love, career and the year ahead.</p>
+          <p className="lede">Enter your birth date and place, no account needed. Empress reads you through each tradition, then connects them into one picture of your purpose, love and career. Sign in only if you want to save it.</p>
           <ul className="sgrid">
             {SYSTEMS.map(([k, t, d]) => (
               <li key={t} className="card">

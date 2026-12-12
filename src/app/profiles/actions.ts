@@ -3,34 +3,40 @@
 import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
 import { createClient } from "@/lib/supabase/server";
+import { checkBirth, type BirthInput } from "@/lib/birth";
 
 export type ProfileState = { error?: string };
 
 const RELATIONS = ["self", "partner", "friend", "family", "other"];
 
-export async function createProfile(_: ProfileState, form: FormData): Promise<ProfileState> {
-  const s = (k: string) => String(form.get(k) ?? "").trim();
-  const full_name = s("full_name");
-  const birth_date = s("birth_date");
-  const relationship = RELATIONS.includes(s("relationship")) ? s("relationship") : "other";
-  if (!full_name) return { error: "Enter the full birth name." };
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(birth_date)) return { error: "Enter the birth date." };
-
+async function insertProfile(data: BirthInput, extra: { nickname: string | null; relationship: string }) {
   const supabase = await createClient();
   const { data: auth } = await supabase.auth.getUser();
-  if (!auth.user) redirect("/login");
-
-  const { error } = await supabase.from("birth_profiles").insert({
-    full_name,
-    nickname: s("nickname") || null,
-    relationship,
-    birth_date,
-    birth_time: s("birth_time") || null,
-    birth_place: s("birth_place") || null,
-  });
+  if (!auth.user) return { needsAuth: true as const };
+  const { error } = await supabase.from("birth_profiles").insert({ ...data, ...extra });
   if (error) return { error: error.message };
   revalidatePath("/home");
+  return { ok: true as const };
+}
+
+export async function createProfile(_: ProfileState, form: FormData): Promise<ProfileState> {
+  const res = checkBirth(Object.fromEntries(form));
+  if (!res.ok) return { error: res.error };
+  const rel = String(form.get("relationship") ?? "");
+  const out = await insertProfile(res.data, {
+    nickname: String(form.get("nickname") ?? "").trim().slice(0, 80) || null,
+    relationship: RELATIONS.includes(rel) ? rel : "other",
+  });
+  if ("needsAuth" in out) redirect("/login");
+  if ("error" in out) return { error: out.error };
   redirect("/home");
+}
+
+// Saves details entered without an account (from /reading or the profiles page).
+export async function saveGuestProfile(raw: unknown): Promise<{ ok?: true; error?: string; needsAuth?: true }> {
+  const res = checkBirth((raw ?? {}) as Record<string, unknown>);
+  if (!res.ok) return { error: res.error };
+  return insertProfile(res.data, { nickname: null, relationship: "self" });
 }
 
 export async function deleteProfile(form: FormData) {
