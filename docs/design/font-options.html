@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Empress — font options</title>
+<meta name="claude:search" content="Paragraph font options for Empress, a dark zen spiritual website. Shows six reading-text fonts side by side under the chosen brush logo and scholar headings, each with a sample reading paragraph on an ink-black ground. Pick a reading font by its number.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=ZCOOL+XiaoWei&family=LXGW+WenKai+TC:wght@400;700&family=Klee+One:wght@400;600&family=Zen+Maru+Gothic:wght@400;500&family=Zen+Kaku+Gothic+New:wght@400;500&family=Noto+Serif+SC:wght@400;500&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0F0F0D;--panel:#1C1B19;--paper:#E8E2D6;--muted:#A8A196;--orchid:#B8909A;--mauve:#7D5560;--ox:#5E1F22;--ash:#8C877F}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--paper);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+header{padding:56px 0 36px;background:radial-gradient(ellipse at 80% 0%,#2a1f22,transparent 60%)}
+.logo{font-family:"Ma Shan Zheng",serif;font-size:clamp(56px,9vw,96px);line-height:1.1}
+header h1{font-family:"ZCOOL XiaoWei",serif;font-weight:400;font-size:clamp(30px,4.5vw,44px);line-height:1.15;margin:6px 0 0}
+header p{color:var(--muted);max-width:66ch;margin:12px 0 0;font-size:17px}
+.opts{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));padding-bottom:56px}
+.opt{background:var(--panel);border:1px solid #2d2b28;border-radius:20px;padding:26px;position:relative}
+.n{position:absolute;top:18px;right:22px;font-family:"Ma Shan Zheng",serif;font-size:44px;color:var(--orchid);line-height:1}
+.tag{font-size:13px;color:var(--muted)}
+.tag b{color:var(--paper);font-weight:500}
+.opt h2{font-family:"ZCOOL XiaoWei",serif;font-weight:400;font-size:30px;line-height:1.15;margin:14px 0 10px}
+.opt p{margin:0 0 12px;font-size:17px;line-height:1.75;color:#ddd6ca}
+.why{font-size:14px;color:var(--muted);border-top:1px solid #2d2b28;padding-top:12px;margin-top:6px}
+.pick{display:inline-block;font-size:12px;background:var(--mauve);color:var(--paper);border-radius:999px;padding:2px 10px;margin-left:6px}
+footer{color:var(--muted);font-size:14px;padding:0 0 56px}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="logo">Empress</div>
+  <h1>Pick a reading font</h1>
+  <p>The logo (Ma Shan Zheng) and headings (ZCOOL XiaoWei) stay as you chose. Only the paragraph text changes below. Read each one as if it were a long reading.</p>
+</div></header>
+<main class="wrap opts" id="opts"></main>
+<footer class="wrap">Tell me the number you like.</footer>
+<script>
+{
+const txt="Your North Node in Aries asks you to trust yourself and go first. Your comfort zone is keeping the peace and waiting for others to decide; your growth is leading. In 2027, Saturn reaches the top of your chart, one of your strongest career periods.";
+const o=[
+["一","LXGW WenKai TC","Chinese kai brush style in a readable text font. The most Chinese feeling that still reads well in long paragraphs.",true],
+["二","Klee One","Looks handwritten with a fine pencil or pen, like a journal or a letter. Soft and personal."],
+["三","Zen Maru Gothic","Rounded, soft and calm. Modern Japanese feel, very easy to read."],
+["四","Zen Kaku Gothic New","Clean and minimal Japanese sans. Quiet, lets the brush logo and headings stand out."],
+["五","Noto Serif SC","A classic book serif designed for Chinese. Traditional and literary."],
+["六","Inter","Plain and modern. The most neutral, maximum readability."]];
+document.getElementById('opts').innerHTML=o.map(([n,f,w,p])=>`<section class="opt"><span class="n">${n}</span><div class="tag"><b>${f}</b>${p?'<span class="pick">My pick</span>':''}</div><h2>North Node in Aries</h2><p style="font-family:'${f}',serif">${txt}</p><div class="why">${w}</div></section>`).join('');
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,200 @@
+@AGENTS.md
+
+# Empress
+
+A personal spiritual website: astrology, numerology, Destiny Matrix, tarot, forecasts, compatibility, manifestation and spirituality, read from one saved birth profile. The owner (Shan, they/them) is not a developer: explain in plain words, one step at a time.
+
+## Live links and IDs
+
+| Thing | Value |
+|---|---|
+| Live site | https://empress-rust.vercel.app (also empress-shan-mickyla.vercel.app) |
+| Vercel | team `team_zziZykIkKAA5b8kn2g6jGAN0`, project `prj_wclOWOMGJwbVEQPSt1GMbUwefT3Y` (`empress`), functions region `sin1`, Node 24 |
+| Supabase | project `xxfzslseqzwbqxjmcfhr` (`empress`), region `ap-southeast-1`, org "Shan" |
+| Style preview artifact | https://claude.ai/artifact/4BpLz8YezetSCpYS7ArSw2 (source: `docs/design/style-preview.html`) |
+| Font options artifact | https://claude.ai/artifact/QQtTdzcj6bd2pASBZrwhew (source: `docs/design/font-options.html`) |
+
+Env vars (Vercel and `.env.local`, both public by design): `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`. Never commit `.env*`.
+
+## How to work with Shan (rules)
+
+- Don't agree by default. Stress-test first. Lead with the weakest point or the "no", then agree only with concrete reasons. No "great idea" filler, and don't repeat their framing back.
+- Be direct and concise. Plain language, no jargon without a one-line explanation.
+- Before any outward or hard-to-undo action (deploy, new paid resource, delete), say what and where in one question.
+- Readings are for reflection. Present astrology claims as "astrology says", never as fact, and never as predictions with certainty.
+- Do not write in a TikTok voice. Earlier readings were styled that way by mistake; Shan asked for plain, clear readings.
+
+## Approved decisions
+
+- **Name:** Empress (arcana III). Brush characters 女帝. Name availability (trademark/domain) is NOT checked yet.
+- **Audience:** Shan first, shareable with others later.
+- **Accounts:** login from the start (Supabase email + password). Saved profiles and journals.
+- **Readings:** both. Pre-written meanings for the library (cards, placements, Learn pages). AI-written personal readings that connect systems. All numbers are computed in code. The AI only writes text from computed data.
+- **Later additions:** Chinese zodiac, Buddhism, more spiritual paths.
+
+### Look: Dark Zen x dark Art Nouveau
+
+Palette (no gold anywhere, Shan rejected it):
+
+| Role | Name | Hex |
+|---|---|---|
+| Background | Ink black | `#0F0F0D` |
+| Cards/panels | Charcoal stone | `#1C1B19` |
+| Borders, muted | Incense smoke | `#4A4743` |
+| Main text | Rice paper | `#E8E2D6` |
+| Accent (growth) | Moss | `#56603F` |
+| Main accent, links | Dusty orchid | `#B8909A` |
+| Buttons | Lotus mauve | `#7D5560` |
+| Rare highlight, seal | Lacquer oxblood | `#5E1F22` |
+| Nouveau linework | Ash | `#8C877F` |
+
+Fonts (Google Fonts via `next/font`):
+- Logo and brush characters: **Ma Shan Zheng**
+- Headings: **ZCOOL XiaoWei**
+- Paragraph text: **Zen Kaku Gothic New** (Shan rejected Zen Old Mincho and LXGW WenKai TC)
+- Small UI labels, buttons: **Inter**
+
+Decorations: large brush characters per section (星 数 运 爱 阵 牌 愿 禅 道 家 生), red 女帝 seal stamp, vertical text columns, ink brush-stroke dividers, arched Nouveau frames in ash, moon + lotus + mountains + incense smoke hero art (`src/components/HeroArt.tsx`).
+
+**Only simplified Chinese characters.** Ma Shan Zheng has no traditional forms: 愛 and 運 fall back to a plain font. Use 爱 and 运.
+
+## Site map (approved)
+
+1. My Profile hub (birth info once, saved profiles, summary, "your themes")
+2. Astrology (chart wheel, Big 3, planets, houses, nodes, aspects; Placidus and Whole Sign toggle; auto-detected stelliums, tight conjunctions, birth moon phase)
+3. Numerology & Life Paths (core numbers, master numbers, karmic debt and lessons, Y-as-vowel setting, Life Path pages)
+4. Destiny Matrix (diagram, all points, 0 to 80 age line)
+5. Tarot & Arcana (78 cards, birth cards, daily pull, spreads, link to matrix)
+6. Life Readings (career and purpose, love, money, life purpose)
+7. Compatibility (elements, synastry aspects, house overlays, numerology match, couple matrix)
+8. Forecasts (year ahead, timeline, couple forecast, career timing, daily and monthly)
+9. Manifestation (moon intentions, 369, scripting, affirmations, journal)
+10. Spirituality (moon calendar, angel numbers, chakras, crystals, meditation)
+11. Learn (beginner guides)
+12. Journal (saved readings, intentions, moods, "did it come true?")
+
+### Phases
+
+| # | Phase | Status |
+|---|---|---|
+| 1 | Foundation: auth, saved profiles, Empress layout | **Done, live** |
+| 2 | Core profile: place search + coordinates/time zone, astrology chart, numerology, matrix, birth cards, summary | Next |
+| 3 | Readings and compatibility | |
+| 4 | Forecasts | |
+| 5 | Tarot | |
+| 6 | Manifestation and journals | |
+| 7 | Extras: spirituality, Learn, Chinese zodiac, Buddhism | |
+
+Open recommendation (not yet approved): shrink Phase 2 to a verified chart plus Shan's own profile reading, and use it for a few weeks before adding more sections.
+
+## Architecture
+
+- Next.js **16.5** App Router, TypeScript, `src/` dir. `cacheComponents: true` and `partialPrefetching: true` in `next.config.ts`. No Tailwind, no ESLint (removed). Plain CSS in `src/app/globals.css`.
+- Read the bundled docs in `node_modules/next/dist/docs/` before writing Next code (see `AGENTS.md`). Key differences found: `middleware` is renamed **`proxy`** (`src/proxy.ts`); with Cache Components, anything that reads cookies/session must sit inside `<Suspense>` or the build fails.
+- Auth: `@supabase/ssr`. Server client in `src/lib/supabase/server.ts` (`createClient`, `getUser`). `src/proxy.ts` refreshes the session, sends signed-out users away from `/home` and `/profiles/*`, and sends signed-in users from `/login`/`/signup` to `/home`. Email confirmation returns to `/auth/callback` (code exchange).
+- Server actions: `src/app/auth/actions.ts` (signIn, signUp, signOut), `src/app/profiles/actions.ts` (createProfile, deleteProfile). Forms are client components using `useActionState`.
+- Database (`supabase/migrations/0001_init_profiles_and_journal.sql`): `birth_profiles` and `journal_entries`, RLS on both, owner-only policies via `(select auth.uid()) = user_id`, `updated_at` triggers. Security advisor: clean.
+- Routes: `/`, `/login`, `/signup`, `/auth/callback`, `/home`, `/profiles/new`.
+
+## Calculation rules (approved)
+
+Prototype calculators live in `tools/`. Port them into `src/lib/` for Phase 2, and verify them first.
+
+**Astrology** (`tools/astro.mjs`, uses `astronomy-engine`):
+- Tropical zodiac, geocentric, apparent positions.
+- Houses: compute and show **both Placidus and Whole Sign**. They disagree often (Shan's North Node: 9th vs 10th; Charles's Leo stellium splits 10th/11th in Placidus).
+- Birth time is local time. Convert using the place's UTC offset **on that date** (Philippines is UTC+8, no DST).
+- Stellium = 3 or more planets in one sign (or house). Flag when one of them is generational (Uranus, Neptune, Pluto).
+- Synastry orbs: 8 conj/opp, 7 square/trine, 5 sextile; max 5 for slow points (outer planets, node, Asc); skip outer-to-outer.
+- Transit orbs: Jupiter 2 degrees, others 1.5 degrees. Node only conjunct/opposite.
+
+**Numerology** (`tools/numerology.py`):
+- Pythagorean values. Reduce each part first, keep 11, 22, 33.
+- Life Path = reduce(month) + reduce(day) + reduce(year). Mention the alternate "add all digits" method only when it differs.
+- Y is a vowel when it sounds like one (default); show the alternative when it changes the result.
+- Karmic debt days: 13, 14, 16, 19. Karmic lessons = numbers missing from the full birth name.
+- Personal Year = reduce(month) + reduce(day) + reduce(target year), no master numbers.
+
+**Destiny Matrix:** A = day, B = month, C = digit sum of year, D = A+B+C, E (center) = A+B+C+D; each reduced to 1-22. Uses **Marseille numbering: 8 = Justice, 11 = Strength**. The couple matrix (adding both people's points) is one of several competing methods. Say so.
+
+**Tarot birth cards** (Mary Greer method): digit-sum of month+day+year down to 21 or less, then reduce again for the pair. Uses **Rider-Waite numbering: 8 = Strength, 11 = Justice**. The site must label which numbering each feature uses.
+
+**"Your themes":** count only independent matches. Life Path and birth card come from the same digits, so they never count as a coincidence.
+
+## Reading format (what Shan approved)
+
+- Big 3 table, then North Node story (sign meaning, house meaning in both systems, South Node comfort zone, the lesson), then other placements in a table, then birth moon phase.
+- Numerology table (number, value, meaning). Matrix table (point, arcana, meaning). Birth cards.
+- Compatibility: element balance, what flows easily (closest aspects first, each with the aspect named), what's tricky with a concrete fix, house overlays, numerology table, couple matrix center, summary of strengths, watch-outs and roles.
+- Forecast: overall theme with the specific signals behind it, quarter-by-quarter timeline with dates, individual year table, advice.
+- Career: Midheaven, its ruler, 10th/6th/2nd/8th houses, North Node, numerology and matrix, grouped into career paths with the evidence, a "sweet spot", what won't suit, timing.
+- Always end with one honest line: astrology is for reflection; real choices matter more.
+
+## Workflow
+
+1. Read the relevant guide in `node_modules/next/dist/docs/` before Next.js code.
+2. Build locally: `npm run build`. Run: `npx next start -p 3100`. Screenshot with Playwright (preinstalled) to check the look.
+3. Supabase changes: write a new numbered file in `supabase/migrations/`, apply it with the Supabase MCP `apply_migration`, then run `get_advisors` (security) and fix anything it reports.
+4. Deploy: there is **no GitHub repo yet**, so deploys were made with the Vercel MCP `create_deployment` using inline `files` (every source file except `package-lock.json`, so dependency versions are pinned exactly in `package.json`). Once a GitHub repo is connected, deploy by pushing instead.
+5. After deploying: `get_deployment` until READY, `web_fetch_vercel_url` to check pages (this sandbox cannot reach `*.vercel.app` or `*.supabase.co` directly), `get_runtime_errors`.
+6. Design previews: write an HTML file, screenshot it, publish with the claude-artifacts `publish_files` tool (call `guide` first).
+7. Commit with the attribution lines the session provides.
+
+## Tools, skills and assets used
+
+- **claude-artifacts MCP:** `guide`, `publish_files` for the style preview and font options pages.
+- **Supabase MCP:** `list_organizations`, `create_project`, `apply_migration`, `get_project_url`, `get_publishable_keys`, `get_advisors`.
+- **Vercel MCP:** `list_teams`, `create_project`, `update_project` (protection, region, Node), `create_deployment`, `get_deployment`, `list_deployment_events`, `web_fetch_vercel_url`, `get_runtime_errors`.
+- **Playwright** (preinstalled Chromium) for screenshots of design pages and the local app.
+- **astronomy-engine** (npm, dev dependency) for planet positions, eclipses and moon phase. `pyswisseph` failed to build in this sandbox.
+- No Claude Code skills were invoked. Design followed the artifacts `guide` design rules.
+- Mood boards (Pinterest "Dark Zen", Buddhism, Chinese font pins) were shared as images in chat. They are not saved in the repo.
+
+### Scripts
+
+```bash
+node tools/astro.mjs natal --date 2005-12-28 --time 18:45 --utc 8 --lat 15.145 --lon 120.5887
+```
+
+```bash
+node tools/astro.mjs synastry --a fixtures.local.json#shan --b fixtures.local.json#charles
+```
+
+```bash
+node tools/astro.mjs transits --profile fixtures.local.json#shan --year 2027
+```
+
+```bash
+python3 tools/numerology.py "FULL BIRTH NAME" 2005-12-28 --year 2027   # add --y-consonant to count Y as a consonant
+```
+
+```bash
+python3 tools/numerology.py --couple 2005-12-28 2006-08-16
+```
+
+`tools/fixtures.local.json` holds the two test profiles. It is **gitignored** because it contains real people's birth data. Recreate it from `birth_profiles` if it's missing.
+
+## Mistakes to avoid
+
+1. **Losing the code.** It exists only in this container plus Vercel's build. Connect a GitHub repo (private) and push before more work.
+2. **Building infrastructure before value.** Phase 1 shipped login with no readings. Ship something Shan can read before more plumbing.
+3. **Overconfident predictions.** Don't say "2027 is your career peak". Say "astrology reads this period as...", and give the signal it's based on.
+4. **Mixing tarot numberings.** An early reading called Shan's 11 birth card "Strength". It's Justice in Rider-Waite. Strength is 11 only in the matrix.
+5. **Calling overlaps coincidences.** Same-source numbers (Life Path vs birth card) aren't coincidences, and with many systems some overlap is guaranteed.
+6. **Trusting unverified math.** The mean node can differ from the true node by about 1.5 degrees. The hand-rolled Placidus and fixed obliquity are unverified. Check against Swiss Ephemeris before showing degrees near a sign or house border.
+7. **Traditional Chinese characters** in brush text (no glyphs in Ma Shan Zheng).
+8. **Gold, Zen Old Mincho, LXGW WenKai, TikTok voice.** All rejected.
+9. **Assuming the sandbox can reach the live site or Supabase.** It can't. A local "fetch failed" on sign-in is the sandbox, not the app.
+10. **Reading cookies outside `<Suspense>`** with Cache Components (build error). Use `proxy.ts`, not `middleware.ts`.
+11. **Vercel protection:** new projects default to protecting every URL. Keep it at `prod_deployment_urls_and_all_previews` so the main site is public.
+12. **Function region:** keep `sin1`, near the Singapore database. The first deploy ran in `iad1` (USA).
+13. **Storing other people's birth data** (e.g. Charles) without telling them. A privacy policy is needed before the site goes public.
+
+## Open items
+
+- [ ] Shan: Supabase → Authentication → URL Configuration. Site URL `https://empress-rust.vercel.app`, Redirect URL `https://empress-rust.vercel.app/auth/callback`. Without this, confirmation emails link to localhost.
+- [ ] Shan: test sign-up and add a profile on the live site (not testable from this sandbox).
+- [ ] Create a private GitHub repo and push this code. Connect it to the Vercel project.
+- [ ] Verify `tools/astro.mjs` against Swiss Ephemeris; switch to the true node.
+- [ ] Check "Empress" name and domain availability.
+- [ ] Phase 2 scope decision (full vs. trimmed).

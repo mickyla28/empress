@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Empress — plan and style preview</title>
+<meta name="claude:search" content="Plan and visual style preview for Empress, a personal spiritual website combining astrology, numerology, the Destiny Matrix, tarot, manifestation and forecasts. Shows a dark zen and dark Art Nouveau palette with Chinese brush calligraphy fonts, brush characters, a red seal stamp, sample interface pieces such as a tarot card frame and forecast timeline, then the full site map and build phases.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=ZCOOL+XiaoWei&family=Zen+Kaku+Gothic+New:wght@400;500&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0F0F0D;--panel:#1C1B19;--smoke:#4A4743;--paper:#E8E2D6;--muted:#A8A196;--moss:#56603F;--orchid:#B8909A;--mauve:#7D5560;--ox:#5E1F22;--gold:#8C877F;--serif:"ZCOOL XiaoWei",serif;--jp:"Ma Shan Zheng",serif;--brush:"Ma Shan Zheng",serif;--body:"Zen Kaku Gothic New",sans-serif}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--paper);font:17px/1.7 var(--body);overflow-x:clip;background-image:radial-gradient(ellipse 70% 900px at 75% 300px,#2a1f22,transparent),radial-gradient(ellipse 50% 600px at 5% 800px,#1d2218,transparent);background-repeat:no-repeat}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+a{color:var(--orchid)}
+h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.15;margin:0}
+h2{font-size:clamp(32px,5vw,48px);margin-bottom:12px}
+h3{font-size:26px;margin-bottom:6px}
+p{margin:0 0 12px;max-width:68ch}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+section{padding:72px 0;position:relative}
+section::before{content:"";position:absolute;top:0;left:50%;transform:translateX(-50%);width:min(560px,80%);height:18px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 560 18'%3E%3Cpath d='M4 11C80 4 160 13 250 8s190-6 306 2' fill='none' stroke='%234A4743' stroke-width='5' stroke-linecap='round'/%3E%3Cpath d='M40 12c120-6 260 1 420-5' fill='none' stroke='%237D5560' stroke-width='1.5' stroke-opacity='.6'/%3E%3C/svg%3E") center/100% 100% no-repeat}
+.sh{display:flex;gap:18px;align-items:flex-start}
+.sh .k{font-family:var(--brush);font-size:clamp(64px,9vw,96px);line-height:.9;color:var(--orchid);opacity:.85;flex:none}
+.seal{display:inline-grid;place-items:center;width:64px;height:64px;background:var(--ox);color:#E8C9C2;font-family:var(--brush);font-size:24px;line-height:1;border-radius:6px;writing-mode:vertical-rl;letter-spacing:2px;box-shadow:inset 0 0 0 3px #5E1F22,inset 0 0 0 5px #E8C9C2;transform:rotate(-4deg)}
+.vcol{writing-mode:vertical-rl;font-family:var(--brush);color:var(--muted);font-size:20px;letter-spacing:.35em}
+.lede{color:var(--muted);font-size:18px;margin-top:14px}
+nav{position:sticky;top:0;z-index:5;background:rgba(15,15,13,.88);backdrop-filter:blur(8px);border-bottom:1px solid #2a2926}
+nav .wrap{display:flex;gap:22px;align-items:center;height:60px;overflow-x:auto}
+nav b{font-family:var(--brush);font-size:28px;font-weight:400;color:var(--paper);flex:none}
+nav a{color:var(--muted);text-decoration:none;font:14px Inter,sans-serif;flex:none}
+nav a:hover,nav a:focus-visible{color:var(--orchid)}
+.hero{position:relative;min-height:88vh;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);align-items:center;gap:32px;padding:40px 20px}
+.hero h1{font-family:var(--brush);font-size:clamp(64px,11vw,128px);font-weight:400;line-height:1.1}
+.hero .top{display:flex;gap:22px;align-items:flex-start}
+.hero .kanji{font-family:var(--brush);color:var(--orchid);font-size:30px;letter-spacing:.25em;margin-bottom:6px}
+.hero p{font-size:19px;color:var(--muted);margin-top:18px}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 22px;border-radius:999px;border:1px solid var(--orchid);color:var(--paper);text-decoration:none;font:15px Inter,sans-serif}
+.btn.fill{background:var(--mauve);border-color:var(--mauve)}
+.art svg{width:100%;height:auto;max-height:78vh;display:block}
+.grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}
+.sw{border-radius:14px;overflow:hidden;background:var(--panel);border:1px solid #2a2926}
+.sw i{display:block;height:96px}
+.sw div{padding:12px 14px;font:14px/1.5 Inter,sans-serif}
+.sw b{display:block;font-weight:500}
+.sw span{color:var(--muted)}
+.type{display:grid;gap:24px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));margin-top:28px}
+.card{background:var(--panel);border:1px solid #2a2926;border-radius:18px;padding:24px}
+.card .lbl{color:var(--muted);font:13px Inter,sans-serif;margin-bottom:10px}
+.demo{display:grid;gap:24px;grid-template-columns:minmax(0,280px) minmax(0,1fr);align-items:start;margin-top:28px}
+.tarot{aspect-ratio:7/12;border-radius:140px 140px 14px 14px;background:linear-gradient(180deg,#241a1d,#141312);border:1px solid var(--gold);padding:14px;position:relative}
+.tarot .in{height:100%;border-radius:126px 126px 8px 8px;border:1px solid rgba(140,135,127,.5);display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:30px 10px 18px;text-align:center}
+.tarot .num{font-family:var(--brush);color:var(--orchid);font-size:26px}
+.tarot .nm{font-family:var(--brush);font-size:32px}
+.profile{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr))}
+.stat{background:#151513;border:1px solid #2a2926;border-radius:14px;padding:16px}
+.stat small{color:var(--muted);font:13px Inter,sans-serif;display:block}
+.stat b{font-family:var(--serif);font-size:28px;font-weight:400;display:block;line-height:1.15}
+.stat span{font-size:14px;color:var(--orchid)}
+.tl{margin-top:22px}
+.row{display:grid;grid-template-columns:7em minmax(0,1fr);gap:12px;align-items:center;margin:8px 0;font-size:14px}
+.bar{height:26px;border-radius:6px;background:#151513;position:relative;overflow:hidden}
+.bar i{position:absolute;top:0;bottom:0;border-radius:6px;display:flex;align-items:center;padding:0 8px;font-style:normal;font-size:12px;white-space:nowrap;overflow:hidden}
+.map{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));margin-top:28px}
+.map .card h3{font-size:24px}
+.map ul{margin:8px 0 0;padding-left:18px;color:var(--muted);font-size:15px}
+.map li{margin:3px 0}
+.tag{display:inline-block;font-size:12px;color:var(--bg);background:var(--orchid);border-radius:999px;padding:2px 10px;margin-bottom:10px}
+.tag.m{background:var(--moss);color:var(--paper)}
+.steps{display:grid;gap:10px;margin-top:28px}
+.step{display:grid;grid-template-columns:3.2em minmax(0,1fr);gap:16px;align-items:start;background:var(--panel);border:1px solid #2a2926;border-radius:14px;padding:18px}
+.step .n{font-family:var(--brush);font-size:40px;color:var(--orchid);line-height:1}
+.step p{color:var(--muted);margin:4px 0 0}
+.dec{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));margin-top:28px}
+.dec .card b{font-family:var(--serif);font-size:23px;font-weight:400;display:block;line-height:1.3}
+.note{color:var(--muted);font-size:13px;margin-top:10px}
+footer{padding:48px 0 64px;border-top:1px solid #2a2926;color:var(--muted);font-size:14px}
+footer b{font-family:var(--brush);font-size:40px;color:var(--paper);font-weight:400}
+@media(max-width:820px){.hero{grid-template-columns:1fr;min-height:auto}.art{order:-1;max-width:380px;margin:0 auto}.demo{grid-template-columns:1fr}.tarot{max-width:260px;margin:0 auto}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}
+.smoke path{animation:drift 9s ease-in-out infinite alternate}
+.smoke path:nth-child(2){animation-delay:-3s}
+@keyframes drift{from{transform:translateY(6px);opacity:.35}to{transform:translateY(-10px);opacity:.7}}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><b>Empress</b><a href="#palette">Palette</a><a href="#pieces">Interface</a><a href="#sitemap">Site map</a><a href="#phases">Phases</a><a href="#decisions">Decisions</a></div></nav>
+
+<header class="wrap hero">
+  <div>
+    <div class="top"><div class="vcol">星 · 数 · 运 · 爱</div><div>
+    <div class="kanji">女帝 · 三</div>
+    <h1>Empress</h1>
+    <span class="seal">女帝</span></div></div>
+    <p>Your stars, numbers and arcana, read together in one quiet place.</p>
+    <p style="font-size:16px">This page is the plan and style preview for the site: how it will look, and everything it will hold.</p>
+    <div class="btns"><a class="btn fill" href="#sitemap">See the site map</a><a class="btn" href="#palette">See the palette</a></div>
+  </div>
+  <div class="art" aria-hidden="true">
+    <svg viewBox="0 0 400 560">
+      <defs>
+        <radialGradient id="moon" cx="50%" cy="45%"><stop offset="0" stop-color="#E8E2D6"/><stop offset="1" stop-color="#B8A99A"/></radialGradient>
+        <linearGradient id="mist" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a1f22"/><stop offset="1" stop-color="#0F0F0D"/></linearGradient>
+      </defs>
+      <path d="M40 540V200C40 100 110 30 200 30S360 100 360 200V540Z" fill="url(#mist)" stroke="#8C877F" stroke-width="1.5"/>
+      <path d="M58 530V204C58 114 122 50 200 50S342 114 342 204V530Z" fill="none" stroke="#8C877F" stroke-opacity=".45"/>
+      <circle cx="200" cy="170" r="62" fill="url(#moon)" opacity=".92"/>
+      <circle cx="224" cy="158" r="56" fill="#231a1d" opacity=".9"/>
+      <path d="M122 228a80 80 0 1 1 150 22" fill="none" stroke="#B8909A" stroke-width="7" stroke-linecap="round" opacity=".55"/>
+      <g fill="#1c1b19" stroke="#4A4743"><path d="M58 420l60-70 40 40 50-80 60 70 30-30 44 60V530H58Z"/></g>
+      <path d="M58 450l70-40 50 30 60-50 60 40 44-20V530H58Z" fill="#141412" opacity=".9"/>
+      <g class="smoke" fill="none" stroke="#E8E2D6" stroke-opacity=".35" stroke-width="1.4"><path d="M200 380c-18-30 20-40 0-72s18-40 4-70"/><path d="M212 384c10-26-16-36 4-62s-6-36 10-58"/></g>
+      <g transform="translate(200 430)">
+        <path d="M0-42C14-26 16-6 0 10-16-6-14-26 0-42Z" fill="#B8909A"/>
+        <path d="M0 10C-10-8-30-22-48-20-40 0-22 12 0 10Z" fill="#7D5560"/>
+        <path d="M0 10C10-8 30-22 48-20 40 0 22 12 0 10Z" fill="#7D5560"/>
+        <path d="M0 10C-22 2-50 0-66 10-48 22-20 20 0 10Z" fill="#5E1F22" opacity=".9"/>
+        <path d="M0 10C22 2 50 0 66 10 48 22 20 20 0 10Z" fill="#5E1F22" opacity=".9"/>
+        <ellipse cx="0" cy="22" rx="92" ry="6" fill="#56603F" opacity=".6"/>
+      </g>
+      <g fill="#E8E2D6" opacity=".7"><circle cx="200" cy="18" r="3"/><circle cx="96" cy="120" r="1.6"/><circle cx="310" cy="110" r="1.6"/><circle cx="290" cy="260" r="1.2"/><circle cx="110" cy="270" r="1.2"/></g>
+      <text x="200" y="514" text-anchor="middle" font-family="Ma Shan Zheng,serif" font-size="30" fill="#B8909A" letter-spacing="2">女帝 · The Empress</text>
+    </svg>
+  </div>
+</header>
+
+<section id="palette"><div class="wrap">
+  <div class="sh"><span class="k">色</span><h2>Ink, smoke, moss and orchid</h2></div>
+  <p class="lede" style="margin-top:14px">Taken from your mood boards: ink black, incense smoke, matcha, orchid pink, rice paper and lacquer red. Thin ash-grey lines carry the Art Nouveau curves.</p>
+  <div class="grid" id="sw" style="margin-top:28px"></div>
+  <div class="type">
+    <div class="card"><div class="lbl">Logo · Ma Shan Zheng</div><div style="font-family:var(--brush);font-size:56px;line-height:1.1">Empress 女帝</div></div>
+    <div class="card"><div class="lbl">Headings · ZCOOL XiaoWei</div><div style="font-family:var(--serif);font-size:40px;line-height:1.15">North Node in Aries</div></div>
+    <div class="card"><div class="lbl">Reading text · Zen Kaku Gothic New</div><p style="margin:0">Your purpose is to trust yourself and go first. Stop waiting for permission, and lead.</p></div>
+    <div class="card"><div class="lbl">Accents · brush characters and seal</div><div style="display:flex;gap:18px;align-items:center"><span style="font-family:var(--brush);font-size:48px;color:var(--orchid)">星 数 运 爱</span><span class="seal">女帝</span></div></div>
+  </div>
+</div></section>
+
+<section id="pieces"><div class="wrap">
+  <div class="sh"><span class="k">形</span><h2>How the pieces will look</h2></div>
+  <p class="lede">A tarot card in an arched Nouveau frame, a profile summary, and a forecast timeline. The sample profile below is your own.</p>
+  <div class="demo">
+    <div class="tarot"><div class="in">
+      <div class="num">III</div>
+      <svg viewBox="0 0 120 120" width="140" aria-hidden="true"><circle cx="60" cy="60" r="44" fill="none" stroke="#B8909A" stroke-width="5" stroke-linecap="round" stroke-dasharray="250 30"/><path d="M60 30c9 10 10 22 0 32-10-10-9-22 0-32Z" fill="#B8909A"/><path d="M60 62c-7-11-20-18-30-16 5 12 17 18 30 16Zm0 0c7-11 20-18 30-16-5 12-17 18-30 16Z" fill="#7D5560"/><path d="M28 82h64" stroke="#56603F" stroke-width="2"/></svg>
+      <div><div class="nm">The Empress</div><div style="color:var(--muted);font-size:13px">abundance · creation · nurture</div></div>
+    </div></div>
+    <div class="card">
+      <div class="lbl">Profile summary · sample</div>
+      <h3>Shan</h3>
+      <p style="color:var(--muted);font-size:14px">Dec 28, 2005 · 6:45 PM · Angeles City</p>
+      <div class="profile" id="prof"></div>
+      <div class="tl">
+        <div class="lbl" style="margin-top:22px">2027 timeline · sample</div>
+        <div id="tl"></div>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<section id="sitemap"><div class="wrap">
+  <div class="sh"><span class="k">星</span><h2>Everything Empress will hold</h2></div>
+  <p class="lede">Enter your birth info once and every system reads it, then the readings connect them into one picture.</p>
+  <div class="map" id="map"></div>
+</div></section>
+
+<section id="phases"><div class="wrap">
+  <div class="sh"><span class="k">道</span><h2>Build order</h2></div>
+  <p class="lede">Login comes first, so everything you make is saved from day one.</p>
+  <div class="steps" id="steps"></div>
+</div></section>
+
+<section id="decisions"><div class="wrap">
+  <div class="sh"><span class="k">定</span><h2>What's decided</h2></div>
+  <div class="dec" id="dec"></div>
+  <h3 style="margin-top:44px">Details to get right</h3>
+  <div class="map" id="rules" style="margin-top:16px"></div>
+</div></section>
+
+<footer><div class="wrap"><b>Empress</b><p style="margin-top:8px">Plan and style preview. Astrology and divination here are for reflection, not fixed predictions.</p></div></footer>
+
+<script>
+{
+const sw=[["Ink black","#0F0F0D","Background"],["Charcoal stone","#1C1B19","Cards and panels"],["Incense smoke","#4A4743","Borders, muted text"],["Rice paper","#E8E2D6","Main text"],["Moss","#56603F","Accent, growth"],["Dusty orchid","#B8909A","Main accent, links"],["Lotus mauve","#7D5560","Buttons"],["Lacquer oxblood","#5E1F22","Rare highlight"],["Ash","#8C877F","Nouveau linework"]];
+document.getElementById('sw').innerHTML=sw.map(([n,h,r])=>`<div class="sw"><i style="background:${h}"></i><div><b>${n}</b><span>${h} · ${r}</span></div></div>`).join('');
+const prof=[["Sun","Capricorn","builder"],["Moon","Sagittarius","freedom"],["Rising","Cancer","nurturer"],["Life Path","11","messenger"],["Matrix center","4","The Emperor"],["Birth cards","XI · II","Justice, High Priestess"]];
+document.getElementById('prof').innerHTML=prof.map(([a,b,c])=>`<div class="stat"><small>${a}</small><b>${b}</b><span>${c}</span></div>`).join('');
+const tl=[["Career",8,50,"#56603F","Saturn on your career point"],["Love",0,25,"#7D5560","Feb eclipse · new chapter"],["Self",25,75,"#4A4743","Neptune fog · rest"],["Turning pt",57,62,"#5E1F22","Aug 2 eclipse"],["Love",83,100,"#B8909A","Jupiter blesses partnership"]];
+document.getElementById('tl').innerHTML='<div class="row"><span></span><div style="display:flex;justify-content:space-between;color:var(--muted);font-size:12px"><span>Jan</span><span>Apr</span><span>Jul</span><span>Oct</span><span>Dec</span></div></div>'+tl.map(([a,s,e,c,t])=>`<div class="row"><span style="color:var(--muted)">${a}</span><div class="bar"><i style="left:${s}%;width:${e-s}%;background:${c}" title="${t}">${t}</i></div></div>`).join('');
+const map=[
+["My Profile","hub",["Birth info entered once; birthplace search finds coordinates and time zone","Saved profiles for you, Charles, friends, family","One-screen summary of every system","Your themes: only independent matches count"]],
+["Astrology","core",["Birth chart wheel, Big 3, planets, houses, nodes, aspects","Placidus and Whole Sign toggle, with why they differ","Auto-detects stelliums, tight conjunctions, birth moon phase"]],
+["Numerology & Life Paths","core",["Life Path, Expression, Soul Urge, Personality, Birthday, Maturity","Master numbers, karmic debt, karmic lessons","Setting for Y as a vowel","Deep pages for every Life Path"]],
+["Destiny Matrix","core",["Visual matrix diagram","Personality, talents, money, love, karmic task, center","Age timeline, 0 to 80"]],
+["Tarot & Arcana","core",["All 78 cards, upright and reversed","Birth cards (Rider-Waite numbering)","Daily pull and spreads: 1-card, 3-card, Celtic Cross, love, career","Major Arcana linked to the matrix"]],
+["Life Readings","new",["Career and purpose: best paths, sweet spot, what to avoid","Love and relationships","Money","Life purpose: North Node story"]],
+["Compatibility","new",["Element balance and synastry aspects","House overlays","Numerology match and couple matrix","Strengths, things to watch, your roles"]],
+["Forecasts","new",["Year ahead: transits, eclipses, personal year, matrix age point","Month-by-month timeline with best months","Couple forecast and career timing","Daily: moon, retrogrades, personal day, card"]],
+["Manifestation","core",["New moon intentions, full moon release","369, scripting, gratitude, vision board","Affirmations matched to your year and North Node","Journal: track what came true"]],
+["Spirituality","core",["Moon calendar, angel numbers","Chakras, crystals, meditation"]],
+["Learn","core",["Guides: stelliums, house systems, North Node, reading tarot, the matrix"]],
+["Journal","core",["Saved tarot readings, intentions, moods","Notes on forecasts: did it come true?"]],
+["Later","later",["Chinese zodiac","Buddhism","More spiritual paths"]]];
+document.getElementById('map').innerHTML=map.map(([t,k,l])=>`<div class="card">${k=='new'?'<span class="tag">Added today</span>':k=='later'?'<span class="tag m">Later</span>':''}<h3>${t}</h3><ul>${l.map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('');
+const steps=[["Foundation","Login and accounts, saved profiles, the Empress look and layout."],["Core profile","Birth info in, then astrology chart, numerology, Destiny Matrix, birth cards and the summary."],["Readings and compatibility","Career, love, money and purpose readings; the couple page."],["Forecasts","Year ahead, timeline, couple forecast, daily and monthly."],["Tarot","Card library, daily pull, spreads, saved to the journal."],["Manifestation and journals","Intentions, methods, affirmations, journal."],["Extras","Spirituality, Learn pages, then Chinese zodiac and Buddhism."]];
+document.getElementById('steps').innerHTML=steps.map(([t,d],i)=>`<div class="step"><div class="n">${i+1}</div><div><h3>${t}</h3><p>${d}</p></div></div>`).join('');
+const dec=[["Name","Empress, after arcana III"],["For","You first, shareable with others"],["Logins","From the start, with saved profiles and journals"],["Readings","Pre-written library plus AI personal readings"],["Look","Dark zen with dark Art Nouveau, no gold"],["Later","Chinese zodiac, Buddhism, more"]];
+document.getElementById('dec').innerHTML=dec.map(([a,b])=>`<div class="card"><div class="lbl">${a}</div><b>${b}</b></div>`).join('');
+const rules=[["Calculated, then written","Planets, houses and numbers are always computed. The AI only writes the reading from the computed chart."],["Two tarot numberings","Birth cards use Rider-Waite (11 is Justice). The matrix uses the older order (11 is Strength). Label both clearly."],["Honest patterns","Life Path and birth card come from the same digits, so they don't count as a coincidence in Your themes."],["Show both house systems","Placidus and Whole Sign can disagree, as with your North Node and Charles's stellium."]];
+document.getElementById('rules').innerHTML=rules.map(([a,b])=>`<div class="card"><h3>${a}</h3><p style="color:var(--muted);margin:0">${b}</p></div>`).join('');
+}
+</script>
+</body>
+</html>
