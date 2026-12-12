@@ -34,21 +34,21 @@ Env vars (Vercel and `.env.local`, both public by design): `NEXT_PUBLIC_SUPABASE
 - **Readings:** both. Pre-written meanings for the library (cards, placements, Learn pages). AI-written personal readings that connect systems. All numbers are computed in code. The AI only writes text from computed data.
 - **Dropped for now (Shan, 2026-12-12):** Forecasts (old Phase 4), Extras (old Phase 7: spirituality, Learn, Chinese zodiac, Buddhism), and the tarot daily pull. Don't build or advertise them.
 
-### Look: Dark Zen x dark Art Nouveau
+### Look: sleek isometric (Shan, 2026-12-12; replaces the earlier Dark Zen / Nouveau look)
 
-Palette (no gold anywhere, Shan rejected it):
+Only these five colours. Tints are the same colours at lower opacity (see `:root` in `globals.css`).
 
-| Role | Name | Hex |
-|---|---|---|
-| Background | Ink black | `#0F0F0D` |
-| Cards/panels | Charcoal stone | `#1C1B19` |
-| Borders, muted | Incense smoke | `#4A4743` |
-| Main text | Rice paper | `#E8E2D6` |
-| Accent (growth) | Moss | `#56603F` |
-| Main accent, links | Dusty orchid | `#B8909A` |
-| Buttons | Lotus mauve | `#7D5560` |
-| Rare highlight, seal | Lacquer oxblood | `#5E1F22` |
-| Nouveau linework | Ash | `#8C877F` |
+| Role | Hex |
+|---|---|
+| Text, highlights | `#ffffff` |
+| Background | `#09080b` |
+| Cards, panels, block side faces | `#161117` |
+| Borders, block top faces, grid lines | `#292d30` |
+| Accent (buttons, edges, brush characters) | `#9b6d7f` |
+
+Contrast rules: text on accent buttons is **dark `#09080b`** (4.65:1); white on the accent is only 4.3:1 and fails. Small accent-coloured text only on the background, not on panels (4.34:1). Error/success messages keep their own red/green so meaning isn't carried by the accent.
+
+Isometric pieces (30°): `src/components/iso.ts` (block maths, `ON_TOP`/`ON_WALL` transforms), `IsoBlock.tsx`, `IsoTile.tsx` (section icons: a block with a brush character on its top face), `HeroArt.tsx` (stepped altar, Empress card III, moon orb, floating blocks). Background has a faint isometric grid. Cards and buttons lift up-left with a flat offset shadow on hover. Text stays flat (never tilt readable text). Motion stops under reduced-motion.
 
 Fonts (Google Fonts via `next/font`):
 - Logo and brush characters: **Ma Shan Zheng**
@@ -56,7 +56,7 @@ Fonts (Google Fonts via `next/font`):
 - Paragraph text: **Zen Kaku Gothic New** (Shan rejected Zen Old Mincho and LXGW WenKai TC)
 - Small UI labels, buttons: **Inter**
 
-Decorations: large brush characters per section (星 数 运 爱 阵 牌 愿 禅 道 家 生), red 女帝 seal stamp, vertical text columns, ink brush-stroke dividers, arched Nouveau frames in ash, moon + lotus + mountains + incense smoke hero art (`src/components/HeroArt.tsx`).
+Decorations: brush characters for section headings and isometric tiles (星 数 阵 牌 爱 愿 道 家 生), accent 女帝 seal, vertical text column on the hero.
 
 **Only simplified Chinese characters.** Ma Shan Zheng has no traditional forms: 愛 and 運 fall back to a plain font. Use 爱 and 运.
 
@@ -188,7 +188,7 @@ python3 tools/numerology.py --couple 2005-12-28 2006-08-16
 5. **Calling overlaps coincidences.** Same-source numbers (Life Path vs birth card) aren't coincidences, and with many systems some overlap is guaranteed.
 6. **Trusting unverified math.** The mean node can differ from the true node by about 1.5 degrees. The hand-rolled Placidus and fixed obliquity are unverified. Check against Swiss Ephemeris before showing degrees near a sign or house border.
 7. **Traditional Chinese characters** in brush text (no glyphs in Ma Shan Zheng).
-8. **Gold, Zen Old Mincho, LXGW WenKai, TikTok voice.** All rejected.
+8. **Gold, Zen Old Mincho, LXGW WenKai, TikTok voice, the Dark Zen/Nouveau palette.** All rejected.
 9. **Assuming the sandbox can reach the live site or Supabase.** It can't. A local "fetch failed" on sign-in is the sandbox, not the app.
 10. **Reading cookies outside `<Suspense>`** with Cache Components (build error). Use `proxy.ts`, not `middleware.ts`.
 11. **Vercel protection:** new projects default to protecting every URL. Keep it at `prod_deployment_urls_and_all_previews` so the main site is public.

@@ -11,7 +11,7 @@ export default function ProfileForm() {
     <form action={run} className="card pform">
       <div className="grid2">
         <label>
-          Nickname <span className="opt">(optional)</span>
+          <span>Nickname <span className="opt">(optional)</span></span>
           <input name="nickname" maxLength={80} placeholder="What you call them" />
         </label>
         <label>

@@ -1,5 +1,6 @@
 "use client";
 
+import IsoTile from "@/components/IsoTile";
 import Link from "next/link";
 import { use } from "react";
 import { browser } from "react-dom";
@@ -56,16 +57,16 @@ export default function ReadingView() {
         <Link className="hint" href="/start">Change details</Link>
       </div>
 
-      <ul className="sgrid">
+      <ul className="sgrid two">
         {parts.map(([k, t, , note]) => (
           <li key={t} className="card">
-            <span className="sk" aria-hidden="true">{k}</span>
+            <IsoTile char={k} />
             <h3>{t}</h3>
             <p className="muted small">{note}</p>
           </li>
         ))}
       </ul>
-      <p className="muted">The readings themselves are built in Phase 2. This page shows what your details will unlock.</p>
+      <p className="muted note">The readings themselves are built in Phase 2. This page shows what your details will unlock.</p>
 
       <section className="card save">
         <h2>Keep this?</h2>

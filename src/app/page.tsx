@@ -1,3 +1,4 @@
+import IsoTile from "@/components/IsoTile";
 import Link from "next/link";
 import HeroArt from "@/components/HeroArt";
 
@@ -42,7 +43,7 @@ export default function Landing() {
           <ul className="sgrid">
             {SYSTEMS.map(([k, t, d]) => (
               <li key={t} className="card">
-                <span className="sk" aria-hidden="true">{k}</span>
+                <IsoTile char={k} />
                 <h3>{t}</h3>
                 <p className="muted small">{d}</p>
               </li>
