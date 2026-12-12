@@ -76,7 +76,7 @@ Decorations: brush characters for section headings and isometric tiles (星 数 
 
 | # | Phase | Status |
 |---|---|---|
-| 1 | Foundation: optional sign-in, guest flow (`/start` → `/reading`), place search, saved profiles, Empress layout | **Built locally, not deployed.** Live site still has the old login-first version |
+| 1 | Foundation: optional sign-in, guest flow (`/start` → `/reading`), place search, saved profiles, isometric redesign | **Done, live** (2026-12-12) |
 | 2 | Core profile: astrology chart, numerology, matrix, birth cards, summary on `/reading` | Next |
 | 3 | Readings and compatibility | |
 | 4 | ~~Forecasts~~ | Dropped |
@@ -94,7 +94,7 @@ Open recommendation (not yet approved): shrink Phase 2 to a verified chart plus 
 - Read the bundled docs in `node_modules/next/dist/docs/` before writing Next code (see `AGENTS.md`). Key differences found: `middleware` is renamed **`proxy`** (`src/proxy.ts`); with Cache Components, anything that reads cookies/session must sit inside `<Suspense>` or the build fails.
 - Auth: `@supabase/ssr`. Server client in `src/lib/supabase/server.ts` (`createClient`, `getUser`). `src/proxy.ts` refreshes the session, sends signed-out users away from `/home` and `/profiles/*`, and sends signed-in users from `/login`/`/signup` to `/home`. Email confirmation returns to `/auth/callback` (code exchange).
 - Server actions: `src/app/auth/actions.ts` (signIn, signUp, signOut), `src/app/profiles/actions.ts` (createProfile, deleteProfile). Forms are client components using `useActionState`.
-- Migration `0002_optional_full_name.sql` (makes `full_name` optional) is **written but not applied**. Apply it together with the next deploy, or saving a profile without a name fails.
+- Migration `0002_optional_full_name.sql` (makes `full_name` optional) applied 2026-12-12.
 - Database (`supabase/migrations/0001_init_profiles_and_journal.sql`): `birth_profiles` and `journal_entries`, RLS on both, owner-only policies via `(select auth.uid()) = user_id`, `updated_at` triggers. Security advisor: clean.
 - Routes: `/` (landing), `/start` (guest form), `/reading` (guest reading, reads `localStorage`), `/login`, `/signup`, `/auth/callback`, `/home` (saved profiles; offers to save pending guest details), `/profiles/new`. Only `/home` and `/profiles/*` need sign-in.
 - Browser-only components (anything reading `localStorage`) use `use(browser())` from `react-dom` inside `<Suspense>` (see `node_modules/next/dist/docs/app/guides/single-page-applications.md`).
@@ -140,7 +140,7 @@ Prototype calculators live in `tools/`. Port them into `src/lib/` for Phase 2, a
 1. Read the relevant guide in `node_modules/next/dist/docs/` before Next.js code.
 2. Build locally: `npm run build`. Run: `npx next start -p 3100`. Screenshot with Playwright (preinstalled) to check the look.
 3. Supabase changes: write a new numbered file in `supabase/migrations/`, apply it with the Supabase MCP `apply_migration`, then run `get_advisors` (security) and fix anything it reports.
-4. Deploy: code lives in the private repo `mickyla28/empress` (branch `main`, repo root = this app). Until Vercel is linked to that repo, deploy with the Vercel MCP `create_deployment` using inline `files` (every source file except `package-lock.json`, so dependency versions are pinned exactly in `package.json`). Once linked, pushing to `main` deploys.
+4. Branches and deploys: Vercel is linked to `mickyla28/empress`. **Any push to `main` deploys the live site automatically**, so work and push on `dev` only. Preview deployments are turned off (Shan: screenshots are enough), so pushing `dev` deploys nothing. When Shan says "deploy": fast-forward `main` to `dev`, push `main`, apply any pending Supabase migrations, then verify. Show changes with Playwright screenshots (scale 2) sent via SendUserFile.
 5. After deploying: `get_deployment` until READY, `web_fetch_vercel_url` to check pages (this sandbox cannot reach `*.vercel.app` or `*.supabase.co` directly), `get_runtime_errors`.
 6. Design previews: write an HTML file, screenshot it, publish with the claude-artifacts `publish_files` tool (call `guide` first).
 7. Commit with the attribution lines the session provides.
