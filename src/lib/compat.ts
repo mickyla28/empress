@@ -1,0 +1,89 @@
+import "server-only";
+import { GENERATIONAL, placidusHouse, signOf, type Body, type Sign } from "@/lib/calc/astro";
+import { dateNumbers, matrix } from "@/lib/calc/numbers";
+import { SIGN } from "@/lib/meanings";
+import { chart } from "@/lib/report";
+import type { BirthInput } from "@/lib/birth";
+
+// Synastry rules (CLAUDE.md): orbs 8 conj/opp, 7 square/trine, 5 sextile; max 5 for slow points
+// (outer planets, node, Rising); skip outer-to-outer (generational, shared by everyone that age).
+type Point = Body | "Rising";
+const ASPECTS = [
+  { angle: 0, name: "conjunct", orb: 8, kind: "intense" },
+  { angle: 60, name: "sextile", orb: 5, kind: "easy" },
+  { angle: 90, name: "square", orb: 7, kind: "tricky" },
+  { angle: 120, name: "trine", orb: 7, kind: "easy" },
+  { angle: 180, name: "opposite", orb: 8, kind: "tricky" },
+] as const;
+const SLOW: Point[] = ["Uranus", "Neptune", "Pluto", "Node", "Rising"];
+const OVERLAY: Body[] = ["Sun", "Moon", "Venus", "Mars"];
+
+export type Aspect = { a: Point; b: Point; name: string; kind: "easy" | "tricky" | "intense"; orb: number };
+export type Person = { label: string; sun: Sign; moon: Sign; rising: Sign | null; lifePath: number; timeKnown: boolean };
+export type Compat = {
+  a: Person; b: Person;
+  elements: { a: Record<string, number>; b: Record<string, number>; shared: string[] };
+  aspects: Aspect[];
+  overlays: { who: "a" | "b"; body: Body; house: number }[]; // who's planet lands in the other's house
+  coupleCenter: number;
+  moonUncertain: boolean;
+};
+
+const digitsSum = (n: number) => String(n).split("").reduce((x, c) => x + Number(c), 0);
+const arcana = (n: number) => { while (n > 22) n = digitsSum(n); return n; };
+
+export function buildCompat(A: BirthInput, B: BirthInput, labels: [string, string]): Compat {
+  const ca = chart(A), cb = chart(B);
+  // Without a birth time the Moon can be ~7° off, more than any orb: leave out its links and houses.
+  const pts = (c: ReturnType<typeof chart>) => {
+    const out = { ...c.p, ...(c.h ? { Rising: c.h.asc } : {}) } as Partial<Record<Point, number>>;
+    if (!c.timeKnown) delete out.Moon;
+    return out as Record<Point, number>;
+  };
+  const pa = pts(ca), pb = pts(cb);
+
+  const aspects: Aspect[] = [];
+  for (const [k1, v1] of Object.entries(pa) as [Point, number][])
+    for (const [k2, v2] of Object.entries(pb) as [Point, number][]) {
+      if (GENERATIONAL.includes(k1 as Body) && GENERATIONAL.includes(k2 as Body)) continue;
+      if ((k1 === "Node" && k2 === "Node")) continue;
+      let x = Math.abs(v1 - v2) % 360;
+      if (x > 180) x = 360 - x;
+      for (const asp of ASPECTS) {
+        const lim = SLOW.includes(k1) || SLOW.includes(k2) ? Math.min(asp.orb, 5) : asp.orb;
+        const orb = Math.abs(x - asp.angle);
+        if (orb <= lim) aspects.push({ a: k1, b: k2, name: asp.name, kind: asp.kind, orb: +orb.toFixed(1) });
+      }
+    }
+  aspects.sort((x, y) => x.orb - y.orb);
+
+  const elems = (c: ReturnType<typeof chart>) => {
+    const out: Record<string, number> = { Fire: 0, Earth: 0, Air: 0, Water: 0 };
+    for (const body of ["Sun", "Moon", "Mercury", "Venus", "Mars"] as Body[]) out[SIGN[signOf(c.p[body])].element]++;
+    if (c.h) out[SIGN[signOf(c.h.asc)].element]++;
+    return out;
+  };
+  const ea = elems(ca), eb = elems(cb);
+  const top = (e: Record<string, number>) => Object.entries(e).filter(([, v]) => v >= 2).map(([k]) => k);
+  const shared = top(ea).filter((k) => top(eb).includes(k));
+
+  const overlays: Compat["overlays"] = [];
+  const use = (c: ReturnType<typeof chart>) => OVERLAY.filter((body) => body !== "Moon" || c.timeKnown);
+  if (cb.h) for (const body of use(ca)) overlays.push({ who: "a", body, house: placidusHouse(cb.h.cusps, ca.p[body]) });
+  if (ca.h) for (const body of use(cb)) overlays.push({ who: "b", body, house: placidusHouse(ca.h.cusps, cb.p[body]) });
+
+  const ma = matrix(A.birth_date), mb = matrix(B.birth_date);
+  const s1 = arcana(ma.A + mb.A), s2 = arcana(ma.B + mb.B), s3 = arcana(ma.C + mb.C), s4 = arcana(s1 + s2 + s3);
+  const person = (c: ReturnType<typeof chart>, b: BirthInput, label: string): Person => ({
+    label, sun: signOf(c.p.Sun), moon: signOf(c.p.Moon), rising: c.h ? signOf(c.h.asc) : null,
+    lifePath: dateNumbers(b.birth_date).lifePath, timeKnown: c.timeKnown,
+  });
+  return {
+    a: person(ca, A, labels[0]), b: person(cb, B, labels[1]),
+    elements: { a: ea, b: eb, shared },
+    aspects: aspects.slice(0, 12),
+    overlays,
+    coupleCenter: arcana(s1 + s2 + s3 + s4),
+    moonUncertain: !ca.timeKnown || !cb.timeKnown,
+  };
+}

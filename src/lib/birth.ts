@@ -26,3 +26,10 @@ export function checkBirth(raw: Record<string, unknown>): { ok: true; data: Birt
   const full_name = s("full_name").slice(0, 200) || null;
   return { ok: true, data: { full_name, birth_date, birth_time: birth_time || null, birth_place: birth_place.slice(0, 200), latitude, longitude, timezone } };
 }
+
+export const PARTNER_KEY = "empress.partner";
+
+// Picks the fields that start with a prefix (e.g. "b_") and strips it, for forms with two people.
+export function withPrefix(raw: Record<string, unknown>, prefix: string) {
+  return Object.fromEntries(Object.entries(raw).filter(([k]) => k.startsWith(prefix)).map(([k, v]) => [k.slice(prefix.length), v]));
+}

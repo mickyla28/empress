@@ -77,8 +77,8 @@ Decorations: brush characters for section headings and isometric tiles (星 数 
 | # | Phase | Status |
 |---|---|---|
 | 1 | Foundation: optional sign-in, guest flow (`/start` → `/reading`), place search, saved profiles, isometric redesign | **Done, live** (2026-12-12) |
-| 2 | Readings on `/reading` (guest) and `/reading/[id]` (saved): Big 3, North Node (both house systems), all placements, moon phase, stelliums, numerology, Destiny Matrix, birth cards. Pre-written text in `src/lib/meanings.ts` | **Built on `dev`, not deployed.** AI-written summary not started |
-| 3 | Readings and compatibility | |
+| 2 | Readings on `/reading` (guest) and `/reading/[id]` (saved): Big 3, North Node (both house systems), all placements, moon phase, stelliums, numerology, Destiny Matrix, birth cards. Pre-written text in `src/lib/meanings.ts` | **Done, live** (2026-12-12). AI-written summary not started |
+| 3 | Compatibility: `/compatibility` (guest: you from `empress.guest`, them stored in `empress.partner`) and `/compatibility/[a]/[b]` (two saved profiles, compare form on `/home`). `src/lib/compat.ts`, `CompatReport.tsx`. AI life readings not started (needs API key decision) | **Compatibility built on `dev`, not deployed** |
 | 4 | ~~Forecasts~~ | Dropped |
 | 5 | Tarot (no daily pull) | |
 | 6 | Manifestation and journals | |
@@ -96,7 +96,7 @@ Open recommendation (not yet approved): shrink Phase 2 to a verified chart plus 
 - Server actions: `src/app/auth/actions.ts` (signIn, signUp, signOut), `src/app/profiles/actions.ts` (createProfile, deleteProfile). Forms are client components using `useActionState`.
 - Migration `0002_optional_full_name.sql` (makes `full_name` optional) applied 2026-12-12.
 - Database (`supabase/migrations/0001_init_profiles_and_journal.sql`): `birth_profiles` and `journal_entries`, RLS on both, owner-only policies via `(select auth.uid()) = user_id`, `updated_at` triggers. Security advisor: clean.
-- Routes: `/` (landing), `/start` (guest form), `/reading` (guest reading, reads `localStorage`), `/login`, `/signup`, `/auth/callback`, `/home` (saved profiles; offers to save pending guest details), `/profiles/new`. Only `/home` and `/profiles/*` need sign-in.
+- Routes: `/` (landing), `/start` (guest form), `/reading` (guest reading, reads `localStorage`), `/reading/[id]`, `/compatibility`, `/compatibility/[a]/[b]` (sign-in), `/login`, `/signup`, `/auth/callback`, `/home` (saved profiles; offers to save pending guest details), `/profiles/new`. Only `/home` and `/profiles/*` need sign-in.
 - Browser-only components (anything reading `localStorage`) use `use(browser())` from `react-dom` inside `<Suspense>` (see `node_modules/next/dist/docs/app/guides/single-page-applications.md`).
 - Birth-detail rules live in one place: `src/lib/birth.ts` (`checkBirth`), used by both the guest form and the server actions. Shared fields: `src/components/BirthFields.tsx`.
 - Place search: `src/components/PlaceSearch.tsx` calls the free Open-Meteo geocoding API from the visitor's browser (no key; only the place name is sent). Returns coordinates + IANA time zone. This sandbox can't reach it: tests mock it with Playwright `page.route`.
@@ -111,6 +111,7 @@ Calculators: `src/lib/calc/astro.ts` and `src/lib/calc/numbers.ts` (ported from 
 - Birth time is local time. Convert using the place's UTC offset **on that date** (Philippines is UTC+8, no DST).
 - Stellium = 3 or more planets in one sign (or house). Flag when one of them is generational (Uranus, Neptune, Pluto).
 - Synastry orbs: 8 conj/opp, 7 square/trine, 5 sextile; max 5 for slow points (outer planets, node, Asc); skip outer-to-outer.
+- Synastry without a birth time: that person's Moon is left out of aspects and house overlays (it can be ~7° off). Checked 2026-12-12: Shan–Charles top links Neptune opp Saturn 0.1°, Rising sextile Moon 0.5°, couple center 5.
 - Transit orbs: Jupiter 2 degrees, others 1.5 degrees. Node only conjunct/opposite.
 
 **Numerology** (`tools/numerology.py`):

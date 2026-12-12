@@ -21,6 +21,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           <div className="wrap">
             <Link href="/" className="logo">Empress</Link>
             <Link href="/start">Start a reading</Link>
+            <Link href="/compatibility">Compatibility</Link>
             <Link href="/home">Profiles</Link>
             <Link href="/login" className="push">Sign in</Link>
           </div>

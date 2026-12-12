@@ -127,3 +127,16 @@ export const MOON_PHASE: Record<string, string> = {
   "Last Quarter": "Born at a last quarter: questions old systems and reorients toward what matters.",
   "Waning Crescent": "Born at a waning crescent: wise, intuitive, often finishing something old.",
 };
+
+// Compatibility (synastry)
+export const ASPECT_TEXT: Record<string, { how: string; fix?: string }> = {
+  conjunct: { how: "These blend into one. A strong link that amplifies both, for better or worse." },
+  trine: { how: "These flow together easily. Natural comfort between you." },
+  sextile: { how: "An easy opening. It works when you both choose to use it." },
+  square: { how: "These rub against each other. Friction that pushes you both to grow.", fix: "Name it out loud when it shows up. It's a pattern to work with, not a verdict." },
+  opposite: { how: "These pull from opposite ends: attraction and tension at once.", fix: "Take turns. Each of you holds half of the balance." },
+};
+
+export const OVERLAY_VERB: Record<string, string> = {
+  Sun: "lights up", Moon: "feels at home in", Venus: "brings affection to", Mars: "energises, and sometimes stirs up,",
+};

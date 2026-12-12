@@ -18,11 +18,15 @@ export type Report = {
   birthCards: number[];
 };
 
-export function buildReport(b: BirthInput): Report {
+// Raw chart: positions (noon if no time) and houses (only with a time).
+export function chart(b: BirthInput) {
   const timeKnown = !!b.birth_time;
   const at = zonedToUtc(b.birth_date, b.birth_time ?? "12:00", b.timezone);
-  const p = positions(at);
-  const h = timeKnown ? houses(at, b.latitude, b.longitude) : null;
+  return { at, timeKnown, p: positions(at), h: timeKnown ? houses(at, b.latitude, b.longitude) : null };
+}
+
+export function buildReport(b: BirthInput): Report {
+  const { at, timeKnown, p, h } = chart(b);
   const order: Body[] = [...BODIES, "Node"];
   const placements = order.map((body) => ({
     body, sign: signOf(p[body]), deg: +degIn(p[body]).toFixed(1),

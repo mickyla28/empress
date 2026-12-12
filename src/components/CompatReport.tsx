@@ -1,0 +1,123 @@
+import IsoTile from "@/components/IsoTile";
+import type { Compat } from "@/lib/compat";
+import { arcanaName } from "@/lib/calc/numbers";
+import { ARCANA, ASPECT_TEXT, HOUSE, NUMBER, OVERLAY_VERB, PLANET } from "@/lib/meanings";
+
+const ord = (n: number) => `${n}${n === 1 ? "st" : n === 2 ? "nd" : n === 3 ? "rd" : "th"}`;
+const kw = (p: string) => (p === "Rising" ? "outer style" : PLANET[p]);
+const nm = (p: string) => (p === "Node" ? "North Node" : p);
+
+function Section({ k, title, sub, children }: { k: string; title: string; sub?: string; children: React.ReactNode }) {
+  return (
+    <section className="rsec">
+      <div className="sh">
+        <IsoTile char={k} />
+        <div>
+          <h2>{title}</h2>
+          {sub && <p className="muted small">{sub}</p>}
+        </div>
+      </div>
+      {children}
+    </section>
+  );
+}
+
+export default function CompatReport({ c }: { c: Compat }) {
+  const A = c.a.label, B = c.b.label;
+  const easy = c.aspects.filter((x) => x.kind === "easy");
+  const tricky = c.aspects.filter((x) => x.kind === "tricky");
+  const intense = c.aspects.filter((x) => x.kind === "intense");
+  const line = (x: Compat["aspects"][number]) => (
+    <li key={`${x.a}-${x.b}-${x.name}`} className="aline">
+      <p>
+        <strong>{A}&apos;s {nm(x.a)}</strong> {x.name} <strong>{B}&apos;s {nm(x.b)}</strong> <span className="muted small">({x.orb}° apart)</span>
+      </p>
+      <p className="muted small">
+        <span className="tag">{kw(x.a)}</span> + <span className="tag">{kw(x.b)}</span>. {ASPECT_TEXT[x.name].how}
+        {ASPECT_TEXT[x.name].fix && <><br /><span className="fix">Try: {ASPECT_TEXT[x.name].fix}</span></>}
+      </p>
+    </li>
+  );
+
+  return (
+    <div className="report">
+      <p className="muted">Every pair of charts has easy links and tricky ones. This shows how you two interact, not whether you &quot;match&quot;.</p>
+
+      <Section k="爱" title="At a glance">
+        <ul className="sgrid two">
+          {[c.a, c.b].map((p) => (
+            <li key={p.label} className="card">
+              <p className="eyebrow">{p.label}</p>
+              <h3>{p.sun} Sun · {p.moon} Moon</h3>
+              <p className="muted small">{p.rising ? `${p.rising} Rising` : "Rising unknown (no birth time)"} · Life Path {p.lifePath}</p>
+            </li>
+          ))}
+        </ul>
+        <div className="card note">
+          <p className="eyebrow">Elements</p>
+          <p>
+            {A}: {Object.entries(c.elements.a).filter(([, v]) => v).map(([k, v]) => `${k} ${v}`).join(", ")}. {B}: {Object.entries(c.elements.b).filter(([, v]) => v).map(([k, v]) => `${k} ${v}`).join(", ")}.
+          </p>
+          <p className="muted small">
+            {c.elements.shared.length
+              ? `You share a lot of ${c.elements.shared.join(" and ")}, so you recognise each other's style quickly.`
+              : "Your strongest elements differ, so you each bring something the other has less of. That's balance, but it takes more translating."}
+          </p>
+        </div>
+      </Section>
+
+      <Section k="和" title="What flows easily" sub="Closest links first. Smaller numbers mean a stronger link.">
+        {easy.length ? <ul className="card alist">{easy.map(line)}</ul> : <p className="muted">No close easy links among the main planets.</p>}
+      </Section>
+
+      <Section k="火" title="What's tricky" sub="Each comes with something to try.">
+        {tricky.length ? <ul className="card alist">{tricky.map(line)}</ul> : <p className="muted">No close tricky links among the main planets.</p>}
+      </Section>
+
+      {intense.length > 0 && (
+        <Section k="合" title="Where you merge" sub="Conjunctions: the strongest links, which can feel great or heavy.">
+          <ul className="card alist">{intense.map(line)}</ul>
+        </Section>
+      )}
+
+      <Section k="宫" title="Where you land in each other's lives" sub="House overlays (Placidus). Needs the other person's birth time.">
+        {c.overlays.length ? (
+          <ul className="card alist">
+            {c.overlays.map((o) => {
+              const who = o.who === "a" ? A : B, other = o.who === "a" ? B : A;
+              return (
+                <li key={`${o.who}-${o.body}`} className="aline">
+                  <p><strong>{who}&apos;s {o.body}</strong> {OVERLAY_VERB[o.body]} {other}&apos;s {ord(o.house)} house</p>
+                  <p className="muted small">{HOUSE[o.house]}</p>
+                </li>
+              );
+            })}
+          </ul>
+        ) : (
+          <p className="muted">Add birth times for both people to see this.</p>
+        )}
+      </Section>
+
+      <Section k="数" title="Numbers together">
+        <div className="card table-wrap">
+          <table>
+            <tbody>
+              {[c.a, c.b].map((p) => (
+                <tr key={p.label}><th scope="row">{p.label}: Life Path</th><td className="num">{p.lifePath}</td><td>{NUMBER[p.lifePath]}</td></tr>
+              ))}
+              <tr>
+                <th scope="row">Couple matrix center<br /><span className="muted small">Marseille numbering</span></th>
+                <td className="num">{c.coupleCenter}</td>
+                <td><strong>{arcanaName(c.coupleCenter, "marseille")}</strong><br /><span className="muted small">{ARCANA[arcanaName(c.coupleCenter, "marseille")]} This uses one of several competing couple-matrix methods.</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        {c.a.lifePath === c.b.lifePath && <p className="muted small note">Same Life Path: you understand each other&apos;s drive, and share the same blind spots.</p>}
+      </Section>
+
+      {c.moonUncertain && <p className="muted small note">Without a birth time the Moon's exact position isn't known, so its links and houses are left out for that person.</p>}
+      <p className="muted small note">Astrology is for reflection. How you treat each other matters more than any chart.</p>
+    </div>
+  );
+}

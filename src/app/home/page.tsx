@@ -7,11 +7,11 @@ import { getUser } from "@/lib/supabase/server";
 import { deleteProfile } from "@/app/profiles/actions";
 import { signOut } from "@/app/auth/actions";
 import PendingGuest from "@/components/PendingGuest";
+import CompareForm from "@/components/CompareForm";
 
 export const metadata: Metadata = { title: "Home · Empress" };
 
 const SOON = [
-  ["爱", "Compatibility", "Two charts, one reading"],
   ["牌", "Tarot", "All 78 cards and spreads"],
   ["愿", "Manifestation", "Intentions and a journal"],
 ];
@@ -81,6 +81,9 @@ async function Dashboard() {
           <Link className="btn fill" href="/profiles/new">Add your profile</Link>
         </div>
       )}
+      {profiles && profiles.length > 1 && (
+        <CompareForm profiles={profiles.map((p) => ({ id: p.id, name: p.nickname || p.full_name || "Unnamed" }))} />
+      )}
     </>
   );
 }
@@ -97,7 +100,7 @@ export default function HomePage() {
 
       <section className="soon">
         <h2>Coming next</h2>
-        <p className="muted">Your chart, numerology, Destiny Matrix and birth cards are ready: open any profile. These come next.</p>
+        <p className="muted">Your chart, numerology, Destiny Matrix and birth cards are ready: open any profile. Compatibility is ready too: compare two profiles above, or use the Compatibility page. These come next.</p>
         <ul className="sgrid">
           {SOON.map(([k, t, d]) => (
             <li key={t} className="card">

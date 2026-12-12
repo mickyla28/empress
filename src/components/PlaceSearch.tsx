@@ -6,7 +6,7 @@ type Place = { id: number; name: string; admin1?: string; country?: string; lati
 
 // Birthplace search. Uses the free Open-Meteo geocoding API from the visitor's browser (no key).
 // Only the typed place name is sent, never the date, time or name.
-export default function PlaceSearch() {
+export default function PlaceSearch({ prefix = "" }: { prefix?: string }) {
   const [q, setQ] = useState("");
   const [results, setResults] = useState<Place[]>([]);
   const [picked, setPicked] = useState<Place | null>(null);
@@ -49,13 +49,13 @@ export default function PlaceSearch() {
         placeholder="Start typing a city, e.g. Angeles City"
         autoComplete="off"
         aria-label="Birthplace"
-        aria-describedby="place-status"
+        aria-describedby={`${prefix}place-status`}
         required
       />
-      <input type="hidden" name="birth_place" value={picked ? label(picked) : ""} />
-      <input type="hidden" name="latitude" value={picked?.latitude ?? ""} />
-      <input type="hidden" name="longitude" value={picked?.longitude ?? ""} />
-      <input type="hidden" name="timezone" value={picked?.timezone ?? ""} />
+      <input type="hidden" name={`${prefix}birth_place`} value={picked ? label(picked) : ""} />
+      <input type="hidden" name={`${prefix}latitude`} value={picked?.latitude ?? ""} />
+      <input type="hidden" name={`${prefix}longitude`} value={picked?.longitude ?? ""} />
+      <input type="hidden" name={`${prefix}timezone`} value={picked?.timezone ?? ""} />
       {results.length > 0 && (
         <ul className="place-list">
           {results.map((p) => (
@@ -67,7 +67,7 @@ export default function PlaceSearch() {
           ))}
         </ul>
       )}
-      <span id="place-status" className="hint" role="status">
+      <span id={`${prefix}place-status`} className="hint" role="status">
         {picked ? `Picked: ${picked.latitude.toFixed(2)}, ${picked.longitude.toFixed(2)} · ${picked.timezone}` : status}
       </span>
     </div>

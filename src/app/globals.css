@@ -153,3 +153,10 @@ input[type="date"], input[type="time"] { color-scheme: dark; }
 .num { font: 400 24px var(--head); color: var(--accent); white-space: nowrap; }
 .rsec .sgrid.two { margin-top: 20px; }
 .small-btn { min-height: 40px; padding: 0 16px; font-size: 14px; margin-top: 10px; }
+.alist { list-style: none; margin: 0; padding: 6px 0; display: grid; }
+.aline { padding: 14px 26px; border-bottom: 1px solid var(--line); }
+.aline:last-child { border-bottom: 0; }
+.aline p { margin: 0 0 4px; }
+.fix { color: var(--text); }
+.compare { margin-top: 28px; }
+.tag { color: var(--text); }
