@@ -78,7 +78,7 @@ Decorations: brush characters for section headings and isometric tiles (星 数 
 |---|---|---|
 | 1 | Foundation: optional sign-in, guest flow (`/start` → `/reading`), place search, saved profiles, isometric redesign | **Done, live** (2026-12-12) |
 | 2 | Readings on `/reading` (guest) and `/reading/[id]` (saved): Big 3, North Node (both house systems), all placements, moon phase, stelliums, numerology, Destiny Matrix, birth cards. Pre-written text in `src/lib/meanings.ts` | **Done, live** (2026-12-12). AI-written summary not started |
-| 3 | Compatibility: `/compatibility` (guest: you from `empress.guest`, them stored in `empress.partner`) and `/compatibility/[a]/[b]` (two saved profiles, compare form on `/home`). `src/lib/compat.ts`, `CompatReport.tsx`. AI life readings not started (needs API key decision) | **Compatibility built on `dev`, not deployed** |
+| 3 | Compatibility: `/compatibility` (guest: you from `empress.guest`, them stored in `empress.partner`) and `/compatibility/[a]/[b]` (two saved profiles, compare form on `/home`). `src/lib/compat.ts`, `CompatReport.tsx`. AI life readings not started (needs API key decision) | **Compatibility done, live** (2026-12-12) |
 | 4 | ~~Forecasts~~ | Dropped |
 | 5 | Tarot (no daily pull) | |
 | 6 | Manifestation and journals | |
