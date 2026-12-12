@@ -1,0 +1,37 @@
+"use client";
+
+import Link from "next/link";
+import { useActionState } from "react";
+import type { AuthState } from "@/app/auth/actions";
+
+type Props = {
+  mode: "login" | "signup";
+  action: (state: AuthState, form: FormData) => Promise<AuthState>;
+};
+
+export default function AuthForm({ mode, action }: Props) {
+  const [state, run, pending] = useActionState(action, {});
+  const login = mode === "login";
+  return (
+    <form action={run} className="auth card">
+      <span className="k" aria-hidden="true">{login ? "归" : "始"}</span>
+      <h1>{login ? "Welcome back" : "Begin your path"}</h1>
+      <p className="muted">{login ? "Sign in to see your profiles, readings and journal." : "Create an account to save your profiles, readings and journal."}</p>
+      <label>
+        Email
+        <input name="email" type="email" autoComplete="email" required defaultValue={state.email} key={state.email} />
+      </label>
+      <label>
+        Password
+        <input name="password" type="password" autoComplete={login ? "current-password" : "new-password"} minLength={login ? undefined : 8} required />
+      </label>
+      {state.error && <p className="err" role="alert">{state.error}</p>}
+      {state.message && <p className="ok" role="status">{state.message}</p>}
+      <button className="btn fill" disabled={pending}>{pending ? "One moment…" : login ? "Sign in" : "Create account"}</button>
+      <p className="muted small">
+        {login ? "New here? " : "Already have an account? "}
+        <Link href={login ? "/signup" : "/login"}>{login ? "Create an account" : "Sign in"}</Link>
+      </p>
+    </form>
+  );
+}

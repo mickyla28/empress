@@ -1,0 +1,110 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { Suspense } from "react";
+import { redirect } from "next/navigation";
+import { getUser } from "@/lib/supabase/server";
+import { deleteProfile } from "@/app/profiles/actions";
+import { signOut } from "@/app/auth/actions";
+
+export const metadata: Metadata = { title: "Home · Empress" };
+
+const SOON = [
+  ["星", "Astrology", "Birth chart, Big 3, houses, nodes"],
+  ["数", "Numerology", "Life Path, Expression, Soul Urge"],
+  ["阵", "Destiny Matrix", "Your 22 arcana map"],
+  ["牌", "Tarot", "Birth cards, daily pull, spreads"],
+  ["运", "Forecasts", "Year ahead and timeline"],
+  ["爱", "Compatibility", "Two charts, one reading"],
+];
+
+const REL: Record<string, string> = { self: "Me", partner: "Partner", friend: "Friend", family: "Family", other: "Other" };
+
+function fmtDate(d: string) {
+  const [y, m, day] = d.split("-").map(Number);
+  return new Date(y, m - 1, day).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" });
+}
+
+function fmtTime(t: string | null) {
+  if (!t) return null;
+  const [h, m] = t.split(":").map(Number);
+  return `${((h + 11) % 12) + 1}:${String(m).padStart(2, "0")} ${h < 12 ? "AM" : "PM"}`;
+}
+
+async function Dashboard() {
+  const { supabase, user } = await getUser();
+  if (!user) redirect("/login");
+  const { data: profiles } = await supabase
+    .from("birth_profiles")
+    .select("id, full_name, nickname, relationship, birth_date, birth_time, birth_place")
+    .order("created_at", { ascending: true });
+
+  return (
+    <>
+      <div className="dash-top">
+        <div className="sh">
+          <span className="k" aria-hidden="true">家</span>
+          <div>
+            <h1>Your profiles</h1>
+            <p className="muted">Signed in as {user.email}</p>
+          </div>
+        </div>
+        <div className="row">
+          <Link className="btn fill" href="/profiles/new">Add a profile</Link>
+          <form action={signOut}><button className="btn">Sign out</button></form>
+        </div>
+      </div>
+
+      {profiles && profiles.length > 0 ? (
+        <ul className="plist">
+          {profiles.map((p) => (
+            <li key={p.id} className="card pcard">
+              <span className="rel">{REL[p.relationship] ?? p.relationship}</span>
+              <h2>{p.nickname || p.full_name}</h2>
+              {p.nickname && <p className="muted small">{p.full_name}</p>}
+              <p>
+                {fmtDate(p.birth_date)}
+                {fmtTime(p.birth_time) && ` · ${fmtTime(p.birth_time)}`}
+              </p>
+              {p.birth_place && <p className="muted">{p.birth_place}</p>}
+              <form action={deleteProfile}>
+                <input type="hidden" name="id" value={p.id} />
+                <button className="link-del">Remove</button>
+              </form>
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <div className="card empty">
+          <span className="seal" aria-hidden="true">女帝</span>
+          <h2>Start with yourself</h2>
+          <p className="muted">Add your birth name, date, time and place. Then add Charles, friends and family.</p>
+          <Link className="btn fill" href="/profiles/new">Add your profile</Link>
+        </div>
+      )}
+    </>
+  );
+}
+
+export default function HomePage() {
+  return (
+    <main className="wrap page">
+      <Suspense fallback={<p className="muted">Gathering your profiles…</p>}>
+        <Dashboard />
+      </Suspense>
+
+      <section className="soon">
+        <h2>Coming next</h2>
+        <p className="muted">These open once your profiles are saved, starting in Phase 2.</p>
+        <ul className="sgrid">
+          {SOON.map(([k, t, d]) => (
+            <li key={t} className="card">
+              <span className="sk" aria-hidden="true">{k}</span>
+              <h3>{t}</h3>
+              <p className="muted small">{d}</p>
+            </li>
+          ))}
+        </ul>
+      </section>
+    </main>
+  );
+}

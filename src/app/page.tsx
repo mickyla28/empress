@@ -1,69 +1,57 @@
-import Image from "next/image";
+import Link from "next/link";
+import HeroArt from "@/components/HeroArt";
 
-export default function Home() {
+const SYSTEMS = [
+  ["星", "Astrology", "Your full birth chart: Big 3, houses, nodes, stelliums, both house systems."],
+  ["数", "Numerology", "Life Path, Expression, Soul Urge, karmic lessons and your personal year."],
+  ["阵", "Destiny Matrix", "Your 22 arcana map: talents, money, love, karmic task and center."],
+  ["牌", "Tarot", "All 78 cards, your birth cards, a daily pull and spreads."],
+  ["运", "Forecasts", "Your year ahead, eclipses and best months, on one timeline."],
+  ["爱", "Compatibility", "Two charts read together: what flows, what's tricky, your roles."],
+  ["愿", "Manifestation", "Moon intentions, 369, scripting and a journal of what came true."],
+  ["禅", "Spirituality", "Moon calendar, angel numbers, chakras, crystals, meditation."],
+];
+
+export default function Landing() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <main>
+      <header className="wrap hero">
+        <div>
+          <div className="top">
+            <div className="vcol" aria-hidden="true">星 · 数 · 运 · 爱</div>
+            <div>
+              <div className="kanji" aria-hidden="true">女帝 · 三</div>
+              <h1 className="brush">Empress</h1>
+              <span className="seal" aria-hidden="true">女帝</span>
+            </div>
+          </div>
+          <p className="lede">Your stars, numbers and arcana, read together in one quiet place.</p>
+          <div className="row">
+            <Link className="btn fill" href="/signup">Begin your path</Link>
+            <Link className="btn" href="/login">Sign in</Link>
+          </div>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+        <div className="art"><HeroArt /></div>
+      </header>
+
+      <section className="band">
+        <div className="wrap">
+          <div className="sh">
+            <span className="k" aria-hidden="true">道</span>
+            <h2>One profile, every system</h2>
+          </div>
+          <p className="lede">Enter your birth details once. Empress reads you through each tradition, then connects them into one picture of your purpose, love, career and the year ahead.</p>
+          <ul className="sgrid">
+            {SYSTEMS.map(([k, t, d]) => (
+              <li key={t} className="card">
+                <span className="sk" aria-hidden="true">{k}</span>
+                <h3>{t}</h3>
+                <p className="muted small">{d}</p>
+              </li>
+            ))}
+          </ul>
         </div>
-      </main>
-    </div>
+      </section>
+    </main>
   );
 }
