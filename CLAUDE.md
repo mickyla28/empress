@@ -135,7 +135,7 @@ Prototype calculators live in `tools/`. Port them into `src/lib/` for Phase 2, a
 1. Read the relevant guide in `node_modules/next/dist/docs/` before Next.js code.
 2. Build locally: `npm run build`. Run: `npx next start -p 3100`. Screenshot with Playwright (preinstalled) to check the look.
 3. Supabase changes: write a new numbered file in `supabase/migrations/`, apply it with the Supabase MCP `apply_migration`, then run `get_advisors` (security) and fix anything it reports.
-4. Deploy: there is **no GitHub repo yet**, so deploys were made with the Vercel MCP `create_deployment` using inline `files` (every source file except `package-lock.json`, so dependency versions are pinned exactly in `package.json`). Once a GitHub repo is connected, deploy by pushing instead.
+4. Deploy: code lives in the private repo `mickyla28/empress` (branch `main`, repo root = this app). Until Vercel is linked to that repo, deploy with the Vercel MCP `create_deployment` using inline `files` (every source file except `package-lock.json`, so dependency versions are pinned exactly in `package.json`). Once linked, pushing to `main` deploys.
 5. After deploying: `get_deployment` until READY, `web_fetch_vercel_url` to check pages (this sandbox cannot reach `*.vercel.app` or `*.supabase.co` directly), `get_runtime_errors`.
 6. Design previews: write an HTML file, screenshot it, publish with the claude-artifacts `publish_files` tool (call `guide` first).
 7. Commit with the attribution lines the session provides.
@@ -176,7 +176,7 @@ python3 tools/numerology.py --couple 2005-12-28 2006-08-16
 
 ## Mistakes to avoid
 
-1. **Losing the code.** It exists only in this container plus Vercel's build. Connect a GitHub repo (private) and push before more work.
+1. **Losing the code.** Push to `mickyla28/empress` at the end of every work session; the cloud container is temporary.
 2. **Building infrastructure before value.** Phase 1 shipped login with no readings. Ship something Shan can read before more plumbing.
 3. **Overconfident predictions.** Don't say "2027 is your career peak". Say "astrology reads this period as...", and give the signal it's based on.
 4. **Mixing tarot numberings.** An early reading called Shan's 11 birth card "Strength". It's Justice in Rider-Waite. Strength is 11 only in the matrix.
@@ -192,9 +192,10 @@ python3 tools/numerology.py --couple 2005-12-28 2006-08-16
 
 ## Open items
 
-- [ ] Shan: Supabase → Authentication → URL Configuration. Site URL `https://empress-rust.vercel.app`, Redirect URL `https://empress-rust.vercel.app/auth/callback`. Without this, confirmation emails link to localhost.
-- [ ] Shan: test sign-up and add a profile on the live site (not testable from this sandbox).
-- [ ] Create a private GitHub repo and push this code. Connect it to the Vercel project.
+- [ ] Shan: add a profile on the live site to test saving (not testable from this sandbox).
+- [x] Private GitHub repo `mickyla28/empress` created and pushed.
+- [ ] Shan: link the Vercel project to the repo (Vercel → empress → Settings → Git → Connect). The Vercel MCP can't re-link an existing project.
+- [x] Supabase URL Configuration set; sign-in works on the live site.
 - [ ] Verify `tools/astro.mjs` against Swiss Ephemeris; switch to the true node.
 - [ ] Check "Empress" name and domain availability.
 - [ ] Phase 2 scope decision (full vs. trimmed).
