@@ -136,3 +136,20 @@ input[type="date"], input[type="time"] { color-scheme: dark; }
 .save h2 { margin: 0; }
 .sgrid.two { grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr)); }
 .note { margin-top: 20px; }
+
+/* Reading report */
+.report { display: grid; gap: 64px; margin-top: 40px; }
+.rsec .sh { margin-bottom: 18px; }
+.rsec .sh h2 { font-size: clamp(26px, 3.4vw, 34px); }
+.rsec .sh p { margin: 4px 0 0; }
+.eyebrow { font: 600 12px var(--ui); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin: 0 0 6px; }
+.prose p:last-child { margin-bottom: 0; }
+.table-wrap { padding: 8px 0; overflow-x: auto; }
+.table-wrap table { width: 100%; border-collapse: collapse; font-size: 15px; }
+.table-wrap th, .table-wrap td { text-align: left; vertical-align: top; padding: 12px 22px; border-bottom: 1px solid var(--line); }
+.table-wrap tr:last-child th, .table-wrap tr:last-child td { border-bottom: 0; }
+.table-wrap thead th { font: 600 12px var(--ui); letter-spacing: .1em; text-transform: uppercase; color: var(--faint); }
+.table-wrap tbody th { font-weight: 500; white-space: nowrap; }
+.num { font: 400 24px var(--head); color: var(--accent); white-space: nowrap; }
+.rsec .sgrid.two { margin-top: 20px; }
+.small-btn { min-height: 40px; padding: 0 16px; font-size: 14px; margin-top: 10px; }

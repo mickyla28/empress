@@ -77,7 +77,7 @@ Decorations: brush characters for section headings and isometric tiles (星 数 
 | # | Phase | Status |
 |---|---|---|
 | 1 | Foundation: optional sign-in, guest flow (`/start` → `/reading`), place search, saved profiles, isometric redesign | **Done, live** (2026-12-12) |
-| 2 | Core profile: astrology chart, numerology, matrix, birth cards, summary on `/reading` | Next |
+| 2 | Readings on `/reading` (guest) and `/reading/[id]` (saved): Big 3, North Node (both house systems), all placements, moon phase, stelliums, numerology, Destiny Matrix, birth cards. Pre-written text in `src/lib/meanings.ts` | **Built on `dev`, not deployed.** AI-written summary not started |
 | 3 | Readings and compatibility | |
 | 4 | ~~Forecasts~~ | Dropped |
 | 5 | Tarot (no daily pull) | |
@@ -103,7 +103,7 @@ Open recommendation (not yet approved): shrink Phase 2 to a verified chart plus 
 
 ## Calculation rules (approved)
 
-Prototype calculators live in `tools/`. Port them into `src/lib/` for Phase 2, and verify them first.
+Calculators: `src/lib/calc/astro.ts` and `src/lib/calc/numbers.ts` (ported from `tools/`), assembled by `src/lib/report.ts`. **Verified 2026-12-12 against Swiss Ephemeris 2.10 (pyswisseph, Moshier mode):** planets within 0.005°, Asc/MC/all Placidus cusps within 0.001°. Node is the mean node (true node differs up to ~1.5°); the site labels it "mean node". Birth time is converted with the place's IANA time zone for that date (`zonedToUtc`). Without a birth time: positions at local noon, no houses/Rising, and the Moon shows both signs if it changed sign that day.
 
 **Astrology** (`tools/astro.mjs`, uses `astronomy-engine`):
 - Tropical zodiac, geocentric, apparent positions.
@@ -186,7 +186,7 @@ python3 tools/numerology.py --couple 2005-12-28 2006-08-16
 3. **Overconfident predictions.** Don't say "2027 is your career peak". Say "astrology reads this period as...", and give the signal it's based on.
 4. **Mixing tarot numberings.** An early reading called Shan's 11 birth card "Strength". It's Justice in Rider-Waite. Strength is 11 only in the matrix.
 5. **Calling overlaps coincidences.** Same-source numbers (Life Path vs birth card) aren't coincidences, and with many systems some overlap is guaranteed.
-6. **Trusting unverified math.** The mean node can differ from the true node by about 1.5 degrees. The hand-rolled Placidus and fixed obliquity are unverified. Check against Swiss Ephemeris before showing degrees near a sign or house border.
+6. **Changing chart maths without re-checking.** Re-run the Swiss Ephemeris comparison (install `pyswisseph` in a venv in the scratchpad; it builds from source) after any change to `src/lib/calc/astro.ts`.
 7. **Traditional Chinese characters** in brush text (no glyphs in Ma Shan Zheng).
 8. **Gold, Zen Old Mincho, LXGW WenKai, TikTok voice, the Dark Zen/Nouveau palette.** All rejected.
 9. **Assuming the sandbox can reach the live site or Supabase.** It can't. A local "fetch failed" on sign-in is the sandbox, not the app.
@@ -201,6 +201,6 @@ python3 tools/numerology.py --couple 2005-12-28 2006-08-16
 - [x] Private GitHub repo `mickyla28/empress` created and pushed.
 - [ ] Shan: link the Vercel project to the repo (Vercel → empress → Settings → Git → Connect). The Vercel MCP can't re-link an existing project.
 - [x] Supabase URL Configuration set; sign-in works on the live site.
-- [ ] Verify `tools/astro.mjs` against Swiss Ephemeris; switch to the true node.
+- [x] Chart maths verified against Swiss Ephemeris (2026-12-12). True node still not implemented.
 - [ ] Check "Empress" name and domain availability.
 - [ ] Phase 2 scope decision (full vs. trimmed).

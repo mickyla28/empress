@@ -1,11 +1,13 @@
 "use client";
 
-import IsoTile from "@/components/IsoTile";
 import Link from "next/link";
-import { use } from "react";
+import { use, useEffect, useState } from "react";
 import { browser } from "react-dom";
 import GuestSave from "@/components/GuestSave";
+import ReadingReport from "@/components/ReadingReport";
+import { getReport } from "@/app/reading/actions";
 import { GUEST_KEY, type BirthInput } from "@/lib/birth";
+import type { Report } from "@/lib/report";
 
 export function readGuest(): BirthInput | null {
   try {
@@ -26,9 +28,29 @@ export function fmtTime(t: string | null) {
   return `${((h + 11) % 12) + 1}:${String(m).padStart(2, "0")} ${h < 12 ? "AM" : "PM"}`;
 }
 
+export function DetailsCard({ name, date, time, place, children }: { name: string | null; date: string; time: string | null; place: string; children?: React.ReactNode }) {
+  return (
+    <div className="card pcard">
+      <h2>{name || "Your details"}</h2>
+      <p>
+        {fmtDate(date)}
+        {fmtTime(time) ? ` · ${fmtTime(time)}` : " · time unknown"}
+      </p>
+      <p className="muted">{place}</p>
+      {children}
+    </div>
+  );
+}
+
 export default function ReadingView() {
   use(browser("Guest birth details are kept in localStorage."));
-  const d = readGuest();
+  const [d] = useState(readGuest);
+  const [state, setState] = useState<{ report?: Report; error?: string }>({});
+
+  useEffect(() => {
+    if (d) getReport(d).then(setState, () => setState({ error: "Couldn't reach the server. Try again." }));
+  }, [d]);
+
   if (!d)
     return (
       <div className="card empty">
@@ -38,35 +60,15 @@ export default function ReadingView() {
       </div>
     );
 
-  const parts: [string, string, boolean, string][] = [
-    ["星", "Astrology", true, d.birth_time ? "Full chart with Rising sign and houses." : "Planets and signs only. No Rising sign or houses without a birth time."],
-    ["数", "Numerology", true, d.full_name ? "Date numbers and name numbers." : "Date numbers only (Life Path, Birthday). Name numbers need a full name."],
-    ["阵", "Destiny Matrix", true, "Uses the birth date only."],
-    ["牌", "Tarot birth cards", true, "Uses the birth date only."],
-  ];
-
   return (
     <>
-      <div className="card pcard">
-        <h2>{d.full_name || "Your details"}</h2>
-        <p>
-          {fmtDate(d.birth_date)}
-          {fmtTime(d.birth_time) ? ` · ${fmtTime(d.birth_time)}` : " · time unknown"}
-        </p>
-        <p className="muted">{d.birth_place}</p>
+      <DetailsCard name={d.full_name} date={d.birth_date} time={d.birth_time} place={d.birth_place}>
         <Link className="hint" href="/start">Change details</Link>
-      </div>
+      </DetailsCard>
 
-      <ul className="sgrid two">
-        {parts.map(([k, t, , note]) => (
-          <li key={t} className="card">
-            <IsoTile char={k} />
-            <h3>{t}</h3>
-            <p className="muted small">{note}</p>
-          </li>
-        ))}
-      </ul>
-      <p className="muted note">The readings themselves are built in Phase 2. This page shows what your details will unlock.</p>
+      {state.error && <p className="err" role="alert">{state.error}</p>}
+      {!state.report && !state.error && <p className="muted note" role="status">Reading your chart…</p>}
+      {state.report && <ReadingReport r={state.report} />}
 
       <section className="card save">
         <h2>Keep this?</h2>

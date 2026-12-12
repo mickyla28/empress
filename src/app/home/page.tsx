@@ -11,11 +11,9 @@ import PendingGuest from "@/components/PendingGuest";
 export const metadata: Metadata = { title: "Home · Empress" };
 
 const SOON = [
-  ["星", "Astrology", "Birth chart, Big 3, houses, nodes"],
-  ["数", "Numerology", "Life Path, Expression, Soul Urge"],
-  ["阵", "Destiny Matrix", "Your 22 arcana map"],
-  ["牌", "Tarot", "Birth cards and spreads"],
   ["爱", "Compatibility", "Two charts, one reading"],
+  ["牌", "Tarot", "All 78 cards and spreads"],
+  ["愿", "Manifestation", "Intentions and a journal"],
 ];
 
 const REL: Record<string, string> = { self: "Me", partner: "Partner", friend: "Friend", family: "Family", other: "Other" };
@@ -67,6 +65,7 @@ async function Dashboard() {
                 {fmtTime(p.birth_time) && ` · ${fmtTime(p.birth_time)}`}
               </p>
               {p.birth_place && <p className="muted">{p.birth_place}</p>}
+              <Link className="btn fill small-btn" href={`/reading/${p.id}`}>Open reading</Link>
               <form action={deleteProfile}>
                 <input type="hidden" name="id" value={p.id} />
                 <button className="link-del">Remove</button>
@@ -98,7 +97,7 @@ export default function HomePage() {
 
       <section className="soon">
         <h2>Coming next</h2>
-        <p className="muted">These open once your profiles are saved, starting in Phase 2.</p>
+        <p className="muted">Your chart, numerology, Destiny Matrix and birth cards are ready: open any profile. These come next.</p>
         <ul className="sgrid">
           {SOON.map(([k, t, d]) => (
             <li key={t} className="card">
