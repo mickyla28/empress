@@ -1,4 +1,4 @@
-import IsoTile from "@/components/IsoTile";
+import ArchMark from "@/components/ArchMark";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
@@ -56,7 +56,7 @@ async function Dashboard() {
       {profiles && profiles.length > 0 ? (
         <ul className="plist">
           {profiles.map((p) => (
-            <li key={p.id} className="card pcard">
+            <li key={p.id} className="card pcard arch">
               <span className="rel">{REL[p.relationship] ?? p.relationship}</span>
               <h2>{p.nickname || p.full_name || "Unnamed"}</h2>
               {p.nickname && p.full_name && <p className="muted small">{p.full_name}</p>}
@@ -103,8 +103,8 @@ export default function HomePage() {
         <p className="muted">Your chart, numerology, Destiny Matrix and birth cards are ready: open any profile. Compatibility is ready too: compare two profiles above, or use the Compatibility page. These come next.</p>
         <ul className="sgrid">
           {SOON.map(([k, t, d]) => (
-            <li key={t} className="card">
-              <IsoTile char={k} />
+            <li key={t} className="card arch">
+              <ArchMark char={k} />
               <h3>{t}</h3>
               <p className="muted small">{d}</p>
             </li>

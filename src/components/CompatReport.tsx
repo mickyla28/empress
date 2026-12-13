@@ -1,4 +1,4 @@
-import IsoTile from "@/components/IsoTile";
+import ArchMark from "@/components/ArchMark";
 import type { Compat } from "@/lib/compat";
 import { arcanaName } from "@/lib/calc/numbers";
 import { ARCANA, ASPECT_TEXT, HOUSE, NUMBER, OVERLAY_VERB, PLANET } from "@/lib/meanings";
@@ -11,7 +11,7 @@ function Section({ k, title, sub, children }: { k: string; title: string; sub?: 
   return (
     <section className="rsec">
       <div className="sh">
-        <IsoTile char={k} />
+        <ArchMark char={k} />
         <div>
           <h2>{title}</h2>
           {sub && <p className="muted small">{sub}</p>}

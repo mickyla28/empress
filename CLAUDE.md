@@ -34,29 +34,28 @@ Env vars (Vercel and `.env.local`, both public by design): `NEXT_PUBLIC_SUPABASE
 - **Readings:** both. Pre-written meanings for the library (cards, placements, Learn pages). AI-written personal readings that connect systems. All numbers are computed in code. The AI only writes text from computed data.
 - **Dropped for now (Shan, 2026-12-12):** Forecasts (old Phase 4), Extras (old Phase 7: spirituality, Learn, Chinese zodiac, Buddhism), and the tarot daily pull. Don't build or advertise them.
 
-### Look: sleek isometric (Shan, 2026-12-12; replaces the earlier Dark Zen / Nouveau look)
+### Look: Empress brand (Shan, 2026-12-13; replaces the isometric look)
 
-Only these five colours. Tints are the same colours at lower opacity (see `:root` in `globals.css`).
+**Source of truth: `docs/design/templates.md`** (Shan's brand file). Dark Zen controls layout and space; ornament is an accent, one per view.
 
-| Role | Hex |
-|---|---|
-| Text, highlights | `#ffffff` |
-| Background | `#09080b` |
-| Cards, panels, block side faces | `#161117` |
-| Borders, block top faces, grid lines | `#292d30` |
-| Accent (buttons, edges, brush characters) | `#9b6d7f` |
-
-Contrast rules: text on accent buttons is **dark `#09080b`** (4.65:1); white on the accent is only 4.3:1 and fails. Small accent-coloured text only on the background, not on panels (4.34:1). Error/success messages keep their own red/green so meaning isn't carried by the accent.
-
-Isometric pieces (30°): `src/components/iso.ts` (block maths, `ON_TOP`/`ON_WALL` transforms), `IsoBlock.tsx`, `IsoTile.tsx` (section icons: a block with a brush character on its top face), `HeroArt.tsx` (stepped altar, Empress card III, moon orb, floating blocks). Background has a faint isometric grid. Cards and buttons lift up-left with a flat offset shadow on hover. Text stays flat (never tilt readable text). Motion stops under reduced-motion.
+- Colours: Obsidian `#0E0D0C` background, Bone `#EDE6D8` text, Dusk Plum `#3E3239` cards, Orchid Mauve `#B79AA8` highlights, Oxblood `#5C2A33` buttons and the 女帝 mark, Antique Silver `#A9A49C` hairlines and labels, Carved Bronze `#7A5A43` footer line, Hairline `#3A3532`, rice paper `#D9D2C0` for the light (shoji) section. Never pure white. No gradients, glows, shadows or hover lifts.
+- Contrast (checked): bone on obsidian 15:1, on plum 9.8:1, on oxblood 9.2:1; silver on plum 4.9:1; mauve on plum 4.8:1. Hairline is invisible on plum, so dividers inside cards use silver at 22% opacity. Oxblood 女帝 on obsidian is decorative only (low contrast).
+- Shapes: corners 2px or a full arch (`--arch`), nothing in between. Arch cards (`.card.arch`) for grids of items; section marks are a brush character inside a silver arch gate (`ArchMark.tsx`, `.sh .k`).
+- Hero art: `HeroArt.tsx`, line-art arch gate with the III card, lotus, crescent moon, dragonfly.
+- Destiny Matrix wheel: silver rings, ZCOOL numbers, active point mauve stroke + oxblood fill.
+- Labels, buttons and nav: Inter 500, 12px, uppercase, wide tracking. Body Zen Kaku Gothic New weight 300 (muted text 400 so it stays readable).
+- Pinyon Script: one line per page at most (landing: "ancient grace, quiet power").
+- Patterns (leopard, zebra, carved tile, shoji branch shadow) are **not built**: they need image files from Shan. Only a plain CSS shoji lattice is used.
+- Type sizes from the template are desktop sizes; they scale down on phones.
 
 Fonts (Google Fonts via `next/font`):
 - Logo and brush characters: **Ma Shan Zheng**
 - Headings: **ZCOOL XiaoWei**
 - Paragraph text: **Zen Kaku Gothic New** (Shan rejected Zen Old Mincho and LXGW WenKai TC)
+- Accent line: **Pinyon Script**
 - Small UI labels, buttons: **Inter**
 
-Decorations: brush characters for section headings and isometric tiles (星 数 阵 牌 爱 愿 道 家 生), accent 女帝 seal, vertical text column on the hero.
+Decorations: brush characters for section headings in arch gates (星 数 阵 牌 爱 愿 道 家 生), accent 女帝 seal, vertical text column on the hero.
 
 **Only simplified Chinese characters.** Ma Shan Zheng has no traditional forms: 愛 and 運 fall back to a plain font. Use 爱 and 运.
 
@@ -189,7 +188,7 @@ python3 tools/numerology.py --couple 2005-12-28 2006-08-16
 5. **Calling overlaps coincidences.** Same-source numbers (Life Path vs birth card) aren't coincidences, and with many systems some overlap is guaranteed.
 6. **Changing chart maths without re-checking.** Re-run the Swiss Ephemeris comparison (install `pyswisseph` in a venv in the scratchpad; it builds from source) after any change to `src/lib/calc/astro.ts`.
 7. **Traditional Chinese characters** in brush text (no glyphs in Ma Shan Zheng).
-8. **Gold, Zen Old Mincho, LXGW WenKai, TikTok voice, the Dark Zen/Nouveau palette.** All rejected.
+8. **Gold, Zen Old Mincho, LXGW WenKai, TikTok voice.** Rejected. The look is now set by `docs/design/templates.md`; don't mix in the old isometric palette.
 9. **Assuming the sandbox can reach the live site or Supabase.** It can't. A local "fetch failed" on sign-in is the sandbox, not the app.
 10. **Reading cookies outside `<Suspense>`** with Cache Components (build error). Use `proxy.ts`, not `middleware.ts`.
 11. **Vercel protection:** new projects default to protecting every URL. Keep it at `prod_deployment_urls_and_all_previews` so the main site is public.

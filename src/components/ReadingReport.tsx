@@ -1,4 +1,4 @@
-import IsoTile from "@/components/IsoTile";
+import ArchMark from "@/components/ArchMark";
 import MatrixWheel from "@/components/MatrixWheel";
 import type { Report } from "@/lib/report";
 import { arcanaName } from "@/lib/calc/numbers";
@@ -11,7 +11,7 @@ function Section({ k, title, sub, children }: { k: string; title: string; sub?: 
   return (
     <section className="rsec">
       <div className="sh">
-        <IsoTile char={k} />
+        <ArchMark char={k} />
         <div>
           <h2>{title}</h2>
           {sub && <p className="muted small">{sub}</p>}
