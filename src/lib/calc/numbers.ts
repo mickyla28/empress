@@ -46,3 +46,42 @@ export function birthCards(date: string) {
   while (cards[cards.length - 1] > 9) cards.push(digits(cards[cards.length - 1]));
   return cards;
 }
+
+// Full Destiny Matrix (Ladini octagram). Same A–E as matrix(); every other point is a sum of two
+// points, reduced to 1–22. Corners: F = A+B, G = B+C, H = C+D, I = D+A. On each line from an outer
+// point X to the center: X2 = X + E (inner), X1 = X + X2 (middle). Love/money line: K = C2 + D2,
+// money = C2 + K, love = D2 + K. Secondary points vary between schools; A–E don't.
+export type MatrixKey =
+  | "A" | "B" | "C" | "D" | "E" | "F" | "G" | "H" | "I"
+  | `${"A" | "B" | "C" | "D" | "F" | "G" | "H" | "I"}${1 | 2}`
+  | "K" | "money" | "love";
+export type FullMatrix = {
+  points: Record<MatrixKey, number>;
+  purposes: { sky: number; earth: number; personal: number; male: number; female: number; social: number; spiritual: number; planetary: number };
+  ages: { age: number; value: number; point: MatrixKey | null }[];
+};
+
+export function fullMatrix(date: string): FullMatrix {
+  const { A, B, C, D, E } = matrix(date);
+  const p = { A, B, C, D, E, F: arcana(A + B), G: arcana(B + C), H: arcana(C + D), I: arcana(D + A) } as Record<MatrixKey, number>;
+  for (const k of ["A", "B", "C", "D", "F", "G", "H", "I"] as const) {
+    p[`${k}2`] = arcana(p[k] + E);
+    p[`${k}1`] = arcana(p[k] + p[`${k}2`]);
+  }
+  p.K = arcana(p.C2 + p.D2);
+  p.money = arcana(p.C2 + p.K);
+  p.love = arcana(p.D2 + p.K);
+  const sky = arcana(B + D), earth = arcana(A + C), personal = arcana(sky + earth);
+  const male = arcana(p.F + p.H), female = arcana(p.G + p.I), social = arcana(male + female);
+  const spiritual = arcana(personal + social), planetary = arcana(social + spiritual);
+  // Age line: clockwise from A (0) through F (10), B (20) ... I (70), back to A at 80.
+  // Each decade splits in eighths: midpoint = start + end, quarters = endpoint + midpoint, eighths likewise.
+  const ring = ["A", "F", "B", "G", "C", "H", "D", "I", "A"] as const;
+  const ages: FullMatrix["ages"] = [];
+  for (let i = 0; i < 8; i++) {
+    const s = p[ring[i]], e = p[ring[i + 1]], m4 = arcana(s + e), m2 = arcana(s + m4), m6 = arcana(m4 + e);
+    [s, arcana(s + m2), m2, arcana(m2 + m4), m4, arcana(m4 + m6), m6, arcana(m6 + e)].forEach((value, j) =>
+      ages.push({ age: i * 10 + j * 1.25, value, point: j === 0 ? ring[i] : null }));
+  }
+  return { points: p, purposes: { sky, earth, personal, male, female, social, spiritual, planetary }, ages };
+}

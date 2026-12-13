@@ -160,3 +160,37 @@ input[type="date"], input[type="time"] { color-scheme: dark; }
 .fix { color: var(--text); }
 .compare { margin-top: 28px; }
 .tag { color: var(--text); }
+
+/* Destiny Matrix wheel (MatrixWheel.tsx) */
+.mx { display: grid; gap: 36px; margin-bottom: 36px; }
+.mx-top { display: grid; gap: 28px; grid-template-columns: minmax(0, 1.3fr) minmax(0, .7fr); align-items: start; }
+.mx-wheel { width: 100%; height: auto; display: block; max-height: 82vh; }
+.mx-wheel text { font-family: var(--ui); }
+.mx-wheel .mx-v { font-family: var(--head); pointer-events: none; }
+.mx-wheel .mx-brush { font-family: var(--brush); font-size: 18px; fill: rgba(255,255,255,.52); }
+.mx-age { font-size: 14px; fill: #9b6d7f; }
+.mx-n { font-size: 12px; fill: rgba(255,255,255,.66); pointer-events: none; }
+.mx-n.now { fill: #ffffff; font-weight: 600; }
+.mx-pt { cursor: pointer; outline: none; }
+.mx-pt .mx-dot { transition: stroke-width .15s var(--ease); }
+.mx-pt:hover .mx-dot, .mx-pt.on .mx-dot { stroke: #ffffff; stroke-width: 3; }
+.mx-pt:focus-visible .mx-dot { stroke: #ffffff; stroke-width: 3; stroke-dasharray: 4 3; }
+.mx-pt.on > circle:first-child:not(.mx-dot) { fill: #ffffff; }
+.mx-detail { position: sticky; top: 84px; }
+.mx-big { font: 400 64px/1 var(--head); margin: 6px 0 4px; }
+.mx-h { font-size: 22px; margin: 0 0 12px; }
+.mx-chips { display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 150px), 1fr)); }
+.mx-chip, .mx-age-chip { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; color: var(--text); cursor: pointer; text-align: left; transition: transform .2s var(--ease), box-shadow .2s var(--ease), border-color .2s var(--ease); }
+.mx-chip { display: grid; gap: 2px; padding: 12px 16px; font: 14px var(--ui); min-height: 48px; }
+.mx-chip strong { font: 400 20px var(--head); }
+.mx-chip:hover, .mx-age-chip:hover, .mx-chip.on, .mx-age-chip.on { transform: translate(-2px, -2px); box-shadow: 3px 3px 0 rgba(155,109,127,.35); border-color: var(--accent); }
+.mx-tl { display: grid; gap: 10px; margin-top: 14px; }
+.mx-dec { display: grid; grid-template-columns: 5.5em minmax(0, 1fr); gap: 12px; align-items: center; }
+.mx-row { display: flex; flex-wrap: wrap; gap: 6px; }
+.mx-age-chip { display: grid; place-items: center; min-width: 48px; min-height: 48px; padding: 4px 6px; font: 11px/1.15 var(--ui); }
+.mx-age-chip strong { font: 400 18px/1.1 var(--head); }
+.mx-age-chip span { color: var(--faint); }
+.mx-age-chip.main { background: var(--accent); border-color: var(--accent); color: var(--bg); }
+.mx-age-chip.main span { color: var(--bg); opacity: .8; }
+.mx-age-chip.now { outline: 2px solid var(--white); outline-offset: 2px; }
+@media (max-width: 900px) { .mx-top { grid-template-columns: 1fr; } .mx-detail { position: static; } }

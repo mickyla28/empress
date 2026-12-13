@@ -1,4 +1,5 @@
 import IsoTile from "@/components/IsoTile";
+import MatrixWheel from "@/components/MatrixWheel";
 import type { Report } from "@/lib/report";
 import { arcanaName } from "@/lib/calc/numbers";
 import { ARCANA, BIG3, HOUSE, KARMIC_DEBT, MATRIX_POINT, MOON_PHASE, NODE_SIGN, NUMBER, NUMBER_ROLE, PLANET, SIGN } from "@/lib/meanings";
@@ -139,6 +140,8 @@ export default function ReadingReport({ r }: { r: Report }) {
       </Section>
 
       <Section k="阵" title="Destiny Matrix" sub="Ladini method. Uses Marseille numbering, where 8 is Justice and 11 is Strength.">
+        <MatrixWheel m={r.matrixFull} birthDate={r.birthDate} />
+        <h3 className="mx-h">The five main points</h3>
         <div className="card table-wrap">
           <table>
             <tbody>

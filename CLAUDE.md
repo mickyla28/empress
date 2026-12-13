@@ -77,7 +77,7 @@ Decorations: brush characters for section headings and isometric tiles (星 数 
 | # | Phase | Status |
 |---|---|---|
 | 1 | Foundation: optional sign-in, guest flow (`/start` → `/reading`), place search, saved profiles, isometric redesign | **Done, live** (2026-12-12) |
-| 2 | Readings on `/reading` (guest) and `/reading/[id]` (saved): Big 3, North Node (both house systems), all placements, moon phase, stelliums, numerology, Destiny Matrix, birth cards. Pre-written text in `src/lib/meanings.ts` | **Done, live** (2026-12-12). AI-written summary not started |
+| 2 | Readings on `/reading` (guest) and `/reading/[id]` (saved): Big 3, North Node (both house systems), all placements, moon phase, stelliums, numerology, Destiny Matrix, birth cards. Pre-written text in `src/lib/meanings.ts` | **Done, live** (2026-12-12). AI-written summary not started. Destiny Matrix wheel (`MatrixWheel.tsx`, `fullMatrix()` in `numbers.ts`: all points, purposes, 0 to 80 age line) on `dev`, not deployed (2026-12-13) |
 | 3 | Compatibility: `/compatibility` (guest: you from `empress.guest`, them stored in `empress.partner`) and `/compatibility/[a]/[b]` (two saved profiles, compare form on `/home`). `src/lib/compat.ts`, `CompatReport.tsx`. AI life readings not started (needs API key decision) | **Compatibility done, live** (2026-12-12) |
 | 4 | ~~Forecasts~~ | Dropped |
 | 5 | Tarot (no daily pull) | |
@@ -121,7 +121,7 @@ Calculators: `src/lib/calc/astro.ts` and `src/lib/calc/numbers.ts` (ported from 
 - Karmic debt days: 13, 14, 16, 19. Karmic lessons = numbers missing from the full birth name.
 - Personal Year = reduce(month) + reduce(day) + reduce(target year), no master numbers.
 
-**Destiny Matrix:** A = day, B = month, C = digit sum of year, D = A+B+C, E (center) = A+B+C+D; each reduced to 1-22. Uses **Marseille numbering: 8 = Justice, 11 = Strength**. The couple matrix (adding both people's points) is one of several competing methods. Say so.
+**Destiny Matrix:** A = day, B = month, C = digit sum of year, D = A+B+C, E (center) = A+B+C+D; each reduced to 1-22. Full wheel: corners F=A+B, G=B+C, H=C+D, I=D+A; on each line X2 = X+E, X1 = X+X2; love/money K = C2+D2, money = C2+K, love = D2+K; age line splits each decade in eighths. Secondary points (especially love/money) vary between schools: the page says so. Shan's sample (2005-12-28): center 4, money 19, love 5. Uses **Marseille numbering: 8 = Justice, 11 = Strength**. The couple matrix (adding both people's points) is one of several competing methods. Say so.
 
 **Tarot birth cards** (Mary Greer method): digit-sum of month+day+year down to 21 or less, then reduce again for the pair. Uses **Rider-Waite numbering: 8 = Strength, 11 = Justice**. The site must label which numbering each feature uses.
 

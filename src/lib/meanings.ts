@@ -140,3 +140,42 @@ export const ASPECT_TEXT: Record<string, { how: string; fix?: string }> = {
 export const OVERLAY_VERB: Record<string, string> = {
   Sun: "lights up", Moon: "feels at home in", Venus: "brings affection to", Mars: "energises, and sometimes stirs up,",
 };
+
+// Every point on the Destiny Matrix wheel (MatrixWheel.tsx). The five main points reuse MATRIX_POINT.
+export const MATRIX_WHEEL: Record<string, { label: string; text: string }> = {
+  A: { label: "Personality", text: MATRIX_POINT.A.text },
+  A1: { label: "Personality, deeper", text: "The layer under your first impression, seen once people know you." },
+  A2: { label: "Inner self", text: "Who you are when no one is watching." },
+  B: { label: "Talents", text: MATRIX_POINT.B.text },
+  B1: { label: "Talents, developed", text: "Gifts that grow with practice, and with teaching them." },
+  B2: { label: "Source of talent", text: "The energy your gifts draw on." },
+  C: { label: "Material world", text: MATRIX_POINT.C.text },
+  C1: { label: "Money flow", text: "How money tends to come in and move through your life." },
+  C2: { label: "Way into money and love", text: "Where the material line meets relationships." },
+  D: { label: "Karmic task", text: MATRIX_POINT.D.text },
+  D1: { label: "Karmic task, deeper", text: "The specific lesson inside the karmic task." },
+  D2: { label: "Way into relationships", text: "Where the karmic lesson shows up between you and others." },
+  E: { label: "Center", text: MATRIX_POINT.E.text },
+  F: { label: "Father's line, spiritual", text: "What your father's side passes down in values and beliefs." },
+  G: { label: "Mother's line, spiritual", text: "What your mother's side passes down in values and beliefs." },
+  H: { label: "Father's line, material", text: "What your father's side passes down in work and money." },
+  I: { label: "Mother's line, material", text: "What your mother's side passes down in home and family." },
+  K: { label: "Love and money crossroads", text: "Where partnership and money meet. Changes in one tend to move the other." },
+  money: { label: "Money", text: "The work and attitude that help money come to you." },
+  love: { label: "Love", text: "What you look for in a partner, and what you bring." },
+};
+for (const k of ["F", "G", "H", "I"]) {
+  MATRIX_WHEEL[`${k}1`] = { label: `${MATRIX_WHEEL[k].label}, carried`, text: "A trait from this side of the family that you carry outward." };
+  MATRIX_WHEEL[`${k}2`] = { label: `${MATRIX_WHEEL[k].label}, inner`, text: "How this side of the family lives inside you." };
+}
+
+export const MATRIX_PURPOSE: Record<string, { label: string; text: string }> = {
+  sky: { label: "Sky line", text: "The spiritual half of your personal purpose (talents + karmic task)." },
+  earth: { label: "Earth line", text: "The material half of your personal purpose (personality + material world)." },
+  personal: { label: "Personal purpose", text: "Often read as the theme of roughly 20 to 40: finding yourself." },
+  male: { label: "Father's side", text: "Both father's-line corners added together." },
+  female: { label: "Mother's side", text: "Both mother's-line corners added together." },
+  social: { label: "Social purpose", text: "Often read as the theme of roughly 40 to 60: your place among others." },
+  spiritual: { label: "Spiritual purpose", text: "Personal and social purpose together: the wider lesson." },
+  planetary: { label: "Planetary purpose", text: "The broadest theme, beyond your own life." },
+};

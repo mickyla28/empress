@@ -1,6 +1,6 @@
 import "server-only";
 import { BODIES, GENERATIONAL, degIn, houses, moonPhase, placidusHouse, positions, signOf, wholeSignHouse, zonedToUtc, type Body, type Sign } from "@/lib/calc/astro";
-import { birthCards, dateNumbers, matrix, nameNumbers } from "@/lib/calc/numbers";
+import { birthCards, dateNumbers, fullMatrix, matrix, nameNumbers } from "@/lib/calc/numbers";
 import type { BirthInput } from "@/lib/birth";
 
 export type Placement = { body: Body; sign: Sign; deg: number; placidus: number | null; whole: number | null };
@@ -15,6 +15,8 @@ export type Report = {
   moonPhase: string;
   numbers: ReturnType<typeof dateNumbers> & { name: ReturnType<typeof nameNumbers> | null };
   matrix: ReturnType<typeof matrix>;
+  matrixFull: ReturnType<typeof fullMatrix>;
+  birthDate: string;
   birthCards: number[];
 };
 
@@ -53,6 +55,8 @@ export function buildReport(b: BirthInput): Report {
     moonSigns, stelliums, moonPhase: moonPhase(at),
     numbers: { ...dateNumbers(b.birth_date), name: b.full_name ? nameNumbers(b.full_name) : null },
     matrix: matrix(b.birth_date),
+    matrixFull: fullMatrix(b.birth_date),
+    birthDate: b.birth_date,
     birthCards: birthCards(b.birth_date),
   };
 }
