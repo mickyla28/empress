@@ -28,6 +28,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           </div>
         </nav>
         {children}
+        <div className="zebra" aria-hidden="true" />
         <footer className="foot">
           <div className="wrap">
             <span className="logo">Empress</span>

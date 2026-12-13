@@ -109,7 +109,7 @@ input[type="date"], input[type="time"] { color-scheme: dark; }
 .grid2 .full { grid-column: 1 / -1; }
 .seal { font-family: var(--brush); color: var(--oxblood); font-size: 56px; line-height: 1; }
 
-.foot { border-top: 1px solid var(--bronze); padding: 40px 0 56px; color: var(--silver); font: 400 12px var(--ui); letter-spacing: .2em; text-transform: uppercase; }
+.foot { border-top: 0; padding: 40px 0 56px; color: var(--silver); font: 400 12px var(--ui); letter-spacing: .2em; text-transform: uppercase; }
 .foot p { margin: 8px 0 0; }
 
 @media (max-width: 900px) {
@@ -193,3 +193,11 @@ input[type="date"], input[type="time"] { color-scheme: dark; }
 .mx-age-chip.main { border-color: var(--silver); background: var(--plum); }
 .mx-age-chip.now { outline: 1px solid var(--mauve); outline-offset: 2px; }
 @media (max-width: 900px) { .mx-top { grid-template-columns: 1fr; } .mx-detail { position: static; } }
+
+/* Patterns (photos from Shan, 2026-12-13). Max two per screen, never side by side. */
+/* Shoji Shadow: plum branch seen through rice paper (multiply, soft blur) */
+.light { position: relative; overflow: hidden; isolation: isolate; }
+.light::after { content: ""; position: absolute; z-index: -1; top: -10%; right: 2%; bottom: -10%; width: min(44%, 520px); background: url(/patterns/plum-branch.webp) right top / auto 125% no-repeat; mix-blend-mode: multiply; opacity: .4; filter: blur(1.2px); pointer-events: none; }
+/* Zebra Grain: thin band only */
+.zebra { height: 18px; background: url(/patterns/zebra.webp) 0 50% / auto 44px repeat-x; }
+@media (max-width: 900px) { .light::after { width: 70%; opacity: .2; } }
