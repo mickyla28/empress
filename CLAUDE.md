@@ -45,7 +45,7 @@ Env vars (Vercel and `.env.local`, both public by design): `NEXT_PUBLIC_SUPABASE
 - Destiny Matrix wheel: silver rings, ZCOOL numbers, active point mauve stroke + oxblood fill.
 - Labels, buttons and nav: Inter 500, 12px, uppercase, wide tracking. Body Zen Kaku Gothic New weight 300 (muted text 400 so it stays readable).
 - Pinyon Script: one line per page at most (landing: "ancient grace, quiet power").
-- Patterns: Shoji Shadow = CSS lattice on rice paper + Shan's plum-branch ink image (`public/patterns/plum-branch.webp`, multiply, blurred, behind the `.light` section). Zebra Grain = thin band above the footer on every page (`public/patterns/zebra.webp`, cut from Shan's zebra photo, mirrored so it repeats without seams). Leopard Bloom and Carved Tile not built (no images yet). Shan's shoji photo isn't used (wall and floor in frame, can't repeat). **Image rights not confirmed** (plum and shoji look like Pinterest finds): ask before deploying.
+- Patterns: Shoji Shadow = CSS lattice on rice paper + Shan's plum-branch ink image (`public/patterns/plum-branch.webp`, multiply, blurred, behind the `.light` section). Zebra Grain = thin band above the footer on every page (`public/patterns/zebra.webp`, cut from Shan's zebra photo, mirrored so it repeats without seams). Leopard Bloom and Carved Tile not built (no images yet). Shan's shoji photo isn't used (wall and floor in frame, can't repeat). Image rights: Shan was told the plum art may be stock and chose to deploy (2026-12-13).
 - Type sizes from the template are desktop sizes; they scale down on phones.
 
 Fonts (Google Fonts via `next/font`):
