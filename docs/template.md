@@ -20,7 +20,7 @@ Status key: ✅ already fine · ⚠️ needs work · ➖ not needed yet (no such
 | 6 | Passwords never stored as plain text. | ✅ Supabase hashes them |
 | 7 | No `/admin` page. Nobody can sign up as admin. | ✅ None exists |
 | 8 | Never trust typed input. Check it on the server. | ✅ `checkBirth` checks it. Keep doing this. |
-| 9 | Error messages don't tell attackers what went wrong. | ⚠️ Audit |
+| 9 | Error messages don't tell attackers what went wrong. | ✅ Auth and profile errors are generic (2026-12-23) |
 | 10 | No test accounts with weak passwords on the live site. | ⚠️ Shan to check Supabase users |
 | 11 | Delete old pages and routes you don't use. | ⚠️ Audit |
 | 12 | Read code before pasting it in. | Rule |
@@ -35,13 +35,13 @@ Status key: ✅ already fine · ⚠️ needs work · ➖ not needed yet (no such
 
 | # | Rule | Empress now |
 |---|------|-------------|
-| 1 | Age check: users must be 13+ (COPPA, US). 16+ is safer for the EU. | ⚠️ Not asked |
+| 1 | Age check: users must be 13+ (COPPA, US). 16+ is safer for the EU. | ✅ Signup checkbox, checked on the server (2026-12-23) |
 | 2 | Fonts self-hosted, not loaded from Google (Germany fined a site over this). | ✅ `next/font` downloads them at build. Visitors never hit Google. Do not use the `<link>` tag from `templates.md`. |
 | 3 | No session replay or keystroke recording in analytics. | ✅ No analytics |
 | 4 | Every marketing email has an unsubscribe link. | ➖ Needed for daily reading emails |
 | 5 | Renewal terms sit right next to the pay button. | ➖ |
 | 6 | Register a DMCA agent ($6) if users can upload photos. | ➖ |
-| 7 | Privacy page. Birth data is personal data. | ⚠️ Missing. Needed before sharing the site. |
+| 7 | Privacy page. Birth data is personal data. | ✅ `/privacy` draft (2026-12-23). Needs a contact email. |
 | 8 | Only use images you have rights to. | ⚠️ Plum art may be stock |
 
 ## 3. Stress test (does it survive real people?)
@@ -65,10 +65,10 @@ A single item proves nothing. **Three or four together** is when people notice.
 | # | AI tell | Empress now |
 |---|---------|-------------|
 | 1 | Cream + orange, or a purple gradient. One headline word in italics or another colour. | ✅ Own palette |
-| 2 | Tiny spaced CAPITAL labels ("eyebrows") above every heading, often with a pulsing dot. | ⚠️ Yes. "Stars · Numbers · Arcana", "01 · How it works". Shan: drop most (2026-12-23). Apply in redesign. |
-| 3 | Centered headline + pill badge + row of 3–4 icon cards. | ⚠️ The readings section is a row of 4 cards. Rebuild it around real content. |
+| 2 | Tiny spaced CAPITAL labels ("eyebrows") above every heading, often with a pulsing dot. | ⚠️ Yes. "Stars · Numbers · Arcana", "01 · How it works". ✅ Removed (2026-12-23) |
+| 3 | Centered headline + pill badge + row of 3–4 icon cards. | ✅ Now an editorial list (2026-12-23) |
 | 4 | Coloured stripe down the left of a box. | ✅ None |
-| 5 | Inter font. | ⚠️ Used for buttons and nav, because the brand file says so. Shan: drop (2026-12-23). Apply in redesign. |
+| 5 | Inter font. | ⚠️ Used for buttons and nav, because the brand file says so. ✅ Now Zen Kaku Gothic New (2026-12-23) |
 
 ### Layout rules
 - **Concentric corners:** inner radius = outer radius − padding − border. Never go below half the outer radius. (Empress uses 2px corners, so this barely applies.)

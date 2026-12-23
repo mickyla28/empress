@@ -4,7 +4,7 @@ import Link from "next/link";
 import { Suspense } from "react";
 import { redirect } from "next/navigation";
 import { getUser } from "@/lib/supabase/server";
-import { deleteProfile } from "@/app/profiles/actions";
+import RemoveProfile from "@/components/RemoveProfile";
 import { signOut } from "@/app/auth/actions";
 import PendingGuest from "@/components/PendingGuest";
 import CompareForm from "@/components/CompareForm";
@@ -66,10 +66,7 @@ async function Dashboard() {
               </p>
               {p.birth_place && <p className="muted">{p.birth_place}</p>}
               <Link className="btn fill small-btn" href={`/reading/${p.id}`}>Open reading</Link>
-              <form action={deleteProfile}>
-                <input type="hidden" name="id" value={p.id} />
-                <button className="link-del">Remove</button>
-              </form>
+              <RemoveProfile id={p.id} name={p.nickname || p.full_name || ""} />
             </li>
           ))}
         </ul>

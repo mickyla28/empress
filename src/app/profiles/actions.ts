@@ -14,7 +14,10 @@ async function insertProfile(data: BirthInput, extra: { nickname: string | null;
   const { data: auth } = await supabase.auth.getUser();
   if (!auth.user) return { needsAuth: true as const };
   const { error } = await supabase.from("birth_profiles").insert({ ...data, ...extra });
-  if (error) return { error: error.message };
+  if (error) {
+    console.error("insert birth_profiles", error.code, error.message); // full detail in server logs only
+    return { error: "We couldn't save that profile. Try again in a moment." };
+  }
   revalidatePath("/home");
   return { ok: true as const };
 }
@@ -41,6 +44,7 @@ export async function saveGuestProfile(raw: unknown): Promise<{ ok?: true; error
 
 export async function deleteProfile(form: FormData) {
   const id = String(form.get("id") ?? "");
+  if (!/^[0-9a-f-]{36}$/i.test(id)) return;
   const supabase = await createClient();
   await supabase.from("birth_profiles").delete().eq("id", id);
   revalidatePath("/home");

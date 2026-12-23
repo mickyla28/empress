@@ -15,7 +15,7 @@ export default function AuthForm({ mode, action }: Props) {
   return (
     <form action={run} className="auth card">
       <span className="k" aria-hidden="true">{login ? "归" : "始"}</span>
-      <h1>{login ? "Welcome back" : "Begin your path"}</h1>
+      <h1>{login ? "Welcome back" : "Create your account"}</h1>
       <p className="muted">{login ? "Sign in to see your saved profiles, readings and journal." : "Only needed to save profiles, readings and your journal. Readings work without an account."}</p>
       <label>
         Email
@@ -25,6 +25,12 @@ export default function AuthForm({ mode, action }: Props) {
         Password
         <input name="password" type="password" autoComplete={login ? "current-password" : "new-password"} minLength={login ? undefined : 8} required />
       </label>
+      {!login && (
+        <label className="check">
+          <input type="checkbox" name="age_ok" required />
+          <span>I&apos;m 13 or older and agree to the <Link href="/privacy">privacy notice</Link>.</span>
+        </label>
+      )}
       {state.error && <p className="err" role="alert">{state.error}</p>}
       {state.message && <p className="ok" role="status">{state.message}</p>}
       <button className="btn fill" disabled={pending}>{pending ? "One moment…" : login ? "Sign in" : "Create account"}</button>
