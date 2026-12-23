@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Ma_Shan_Zheng, ZCOOL_XiaoWei, Zen_Kaku_Gothic_New, Pinyon_Script, Cinzel_Decorative } from "next/font/google";
+import { Ma_Shan_Zheng, ZCOOL_XiaoWei, Zen_Kaku_Gothic_New, Pinyon_Script } from "next/font/google";
 import { Suspense } from "react";
 import Motion from "@/components/Motion";
 import "./globals.css";
@@ -8,7 +8,6 @@ import "./globals.css";
 const brush = Ma_Shan_Zheng({ weight: "400", preload: false, variable: "--f-brush", display: "swap" });
 const head = ZCOOL_XiaoWei({ weight: "400", preload: false, variable: "--f-head", display: "swap" });
 const body = Zen_Kaku_Gothic_New({ weight: ["300", "400", "500"], preload: false, variable: "--f-body", display: "swap" });
-const display = Cinzel_Decorative({ weight: ["400", "700"], subsets: ["latin"], variable: "--f-display", display: "swap" });
 const script = Pinyon_Script({ weight: "400", subsets: ["latin"], preload: false, variable: "--f-script", display: "swap" });
 
 export const metadata: Metadata = {
@@ -19,7 +18,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${brush.variable} ${head.variable} ${body.variable} ${script.variable} ${display.variable}`}>
+    <html lang="en" className={`${brush.variable} ${head.variable} ${body.variable} ${script.variable}`}>
       <body>
         <nav className="nav">
           <div className="wrap">

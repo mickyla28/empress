@@ -14,8 +14,7 @@
   --body: var(--f-body), "Zen Kaku Gothic New", sans-serif;
   --ui: var(--f-body), "Zen Kaku Gothic New", system-ui, sans-serif; /* Inter dropped (Shan, 2026-12-23) */
   --script: var(--f-script), "Pinyon Script", cursive;
-  --display: var(--f-display), "Cinzel Decorative", serif;
-  --pewter: #A7A9AC;
+  --ink-plum: #4A2545; --ink-green: #1F5C4A; /* Dark Nouveau tones, used by the hero mist */
 }
 * { box-sizing: border-box; min-width: 0; }
 html { scroll-behavior: smooth; }
@@ -43,12 +42,12 @@ p { margin: 0 0 12px; max-width: 68ch; }
 .nav .wrap { transition: height .25s var(--ease); }
 .nav .logo { transition: font-size .25s var(--ease); }
 .scrolled .nav .wrap { height: 54px; }
-.scrolled .nav .logo { font-size: 21px !important; }
+.scrolled .nav .logo { font-size: 24px !important; }
 .nav .wrap { display: flex; gap: 32px; align-items: center; height: 68px; }
 .nav a { color: var(--silver); text-decoration: none; font: 500 15px var(--ui); letter-spacing: .02em; transition: color .2s var(--ease); }
 .nav a:hover, .nav a:focus-visible { color: var(--bone); }
 .nav .push { margin-left: auto; }
-.logo { font-family: var(--display) !important; font-weight: 700; font-size: 24px !important; letter-spacing: .06em !important; text-transform: none !important; color: var(--bone) !important; text-decoration: none; }
+.logo { font-family: var(--brush) !important; font-size: 28px !important; letter-spacing: .08em !important; text-transform: none !important; color: var(--bone) !important; text-decoration: none; }
 
 .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 28px; border-radius: var(--radius); border: 1px solid var(--silver); background: transparent; color: var(--bone); text-decoration: none; font: 500 15px var(--ui); letter-spacing: .02em; cursor: pointer; transition: background-color .2s var(--ease), border-color .2s var(--ease), color .2s var(--ease); }
 .btn:hover { border-color: var(--bone); background: rgba(237,230,216,.06); }
@@ -63,15 +62,22 @@ p { margin: 0 0 12px; max-width: 68ch; }
 /* Arch card: the signature shape */
 .arch { border-radius: var(--arch); border: 1px solid var(--silver); padding: 72px 28px 28px; min-height: 260px; display: flex; flex-direction: column; justify-content: flex-end; gap: 6px; }
 
-.hero { display: grid; grid-template-columns: minmax(0,.9fr) minmax(0,1.1fr); align-items: center; gap: 48px; min-height: calc(100vh - 68px); padding-top: 40px; padding-bottom: 40px; }
-.wordmark { font-family: var(--display); font-weight: 400; font-size: clamp(56px, 8.4vw, 128px); letter-spacing: .02em; line-height: 1; margin: 0; }
-.whiplash { display: block; width: min(320px, 70%); height: auto; margin: 22px 0 4px; fill: none; stroke: var(--pewter); stroke-width: 2; stroke-linecap: round; }
-.whiplash circle { fill: var(--pewter); stroke: none; }
-.hanzi { font-family: var(--brush); font-size: clamp(60px, 8vw, 120px); color: var(--oxblood); line-height: 1; }
-.hero .lede { font-size: 18px; margin: 28px 0 36px; }
-.hero-art { width: 100%; height: auto; max-height: 88vh; display: block; }
-.hero .art { display: flex; justify-content: center; }
-.hero-art text { font-family: var(--head); }
+/* Hero (Shan, 2026-12-24): centered brush wordmark over a faint drifting ink-wash mist. No illustration. */
+.hero { position: relative; overflow: hidden; isolation: isolate; display: grid; place-items: center; min-height: calc(100vh - 68px); padding: 64px 0; text-align: center; }
+.hero-in { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; }
+.wordmark { font-family: var(--brush); font-size: clamp(84px, 13vw, 184px); letter-spacing: .08em; line-height: 1; margin: 0; }
+.hanzi { font-family: var(--brush); font-size: clamp(56px, 7vw, 104px); color: var(--oxblood); line-height: 1; margin-top: 10px; }
+.hero .script { margin-top: 22px; }
+.hero .lede { font-size: 18px; margin: 22px 0 36px; max-width: 34ch; }
+.hero .row { justify-content: center; }
+.mist { position: absolute; inset: -15%; z-index: 0; pointer-events: none; filter: blur(60px); }
+.mist span { position: absolute; border-radius: 50%; opacity: .32; will-change: transform; }
+.mist span:nth-child(1) { width: 62%; height: 52%; left: 4%; top: 18%; background: radial-gradient(closest-side, var(--ink-plum), transparent); animation: mist-a 60s ease-in-out infinite alternate; }
+.mist span:nth-child(2) { width: 58%; height: 50%; right: 2%; top: 34%; background: radial-gradient(closest-side, var(--ink-green), transparent); animation: mist-b 75s ease-in-out infinite alternate; }
+.mist span:nth-child(3) { width: 46%; height: 38%; left: 30%; top: 4%; background: radial-gradient(closest-side, var(--ink-plum), transparent); opacity: .22; animation: mist-c 90s ease-in-out infinite alternate; }
+@keyframes mist-a { to { transform: translate(14%, -6%) scale(1.15); } }
+@keyframes mist-b { to { transform: translate(-16%, 8%) scale(1.1); } }
+@keyframes mist-c { to { transform: translate(-8%, 14%) scale(1.2); } }
 .lede { color: var(--silver); font-size: 18px; }
 
 .band { padding: 80px 0; border-top: 1px solid var(--line); }
@@ -127,9 +133,7 @@ input[type="date"], input[type="time"] { color-scheme: dark; }
 @media (max-width: 900px) {
   .wrap { padding-left: 24px; padding-right: 24px; }
   .hero { padding-top: 40px; }
-  .wordmark { gap: 8px 20px; }
-  .hero { grid-template-columns: 1fr; min-height: auto; gap: 32px; }
-  .art { max-width: 420px; margin: 0 auto; width: 100%; }
+  .hero { min-height: auto; padding: 72px 0; }
   .grid2 { grid-template-columns: 1fr; }
   .nav .wrap { gap: 18px; height: auto; min-height: 60px; flex-wrap: wrap; padding-top: 12px; padding-bottom: 12px; }
   .nav a { font-size: 14px; }
@@ -254,19 +258,6 @@ input[type="date"], input[type="time"] { color-scheme: dark; }
 .btn.off { opacity: .45; pointer-events: none; }
 .btn:disabled { cursor: not-allowed; }
 
-/* Hero window (HeroArt.tsx): gentle motion only. The reduced-motion rule above switches all of it off. */
-.window .hw-spin { transform-box: view-box; transform-origin: 300px 430px; animation: hw-spin 180s linear infinite; }
-.window .hw-glow { animation: hw-pulse 6s ease-in-out infinite; }
-.window .hw-breathe { animation: hw-pulse 9s ease-in-out infinite; }
-.window .hw-shimmer { animation: hw-shimmer 11s ease-in-out infinite; }
-.window .hw-twinkle { transform-box: fill-box; transform-origin: center; animation: hw-twinkle 5s ease-in-out infinite; }
-.window .hw-drift { animation: hw-drift 14s ease-in-out infinite; }
-.window .d1 { animation-delay: -4s; } .window .d2 { animation-delay: -7s; } .window .d3 { animation-delay: -2s; }
-@keyframes hw-spin { to { transform: rotate(360deg); } }
-@keyframes hw-pulse { 0%, 100% { opacity: .75; } 50% { opacity: 1; } }
-@keyframes hw-shimmer { 0% { transform: translateX(0) skewX(-18deg); } 55%, 100% { transform: translateX(980px) skewX(-18deg); } }
-@keyframes hw-twinkle { 0%, 100% { opacity: .35; transform: scale(.8); } 50% { opacity: 1; transform: scale(1.1); } }
-@keyframes hw-drift { 0%, 100% { transform: translate(0, 0); opacity: .2; } 50% { transform: translate(8px, -26px); opacity: .9; } }
 
 /* Empress voice: the one-line hook people screenshot, and the "stop" callout (src/lib/energies.ts) */
 .hook { font-family: var(--head); color: var(--mauve); font-size: 1.3em; line-height: 1.35; margin: .4em 0; }

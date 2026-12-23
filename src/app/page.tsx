@@ -1,5 +1,4 @@
 import Link from "next/link";
-import HeroArt from "@/components/HeroArt";
 
 // What a reading actually contains, in plain words. A list, not a row of icon cards (docs/template.md).
 const SYSTEMS = [
@@ -12,20 +11,18 @@ const SYSTEMS = [
 export default function Landing() {
   return (
     <main>
-      <header className="wrap hero">
-        <div>
+      <header className="hero">
+        <div className="mist" aria-hidden="true"><span /><span /><span /></div>
+        <div className="wrap hero-in">
           <h1 className="wordmark">Empress</h1>
-          <svg className="whiplash" viewBox="0 0 320 28" aria-hidden="true">
-            <path d="M2 14 C60 14 80 2 120 8 C150 13 140 24 160 24 C180 24 170 13 200 8 C240 2 260 14 318 14" />
-            <circle cx="160" cy="24" r="3" />
-          </svg>
+          <span className="hanzi" aria-hidden="true">女帝</span>
+          <p className="script">ancient grace, quiet power</p>
           <p className="lede">Your stars, numbers and arcana, read together in one quiet place.</p>
           <div className="row">
             <Link className="btn fill" href="/start">Start a reading</Link>
             <Link className="btn" href="/compatibility">Compare two people</Link>
           </div>
         </div>
-        <div className="art"><HeroArt /></div>
       </header>
 
       <section className="band light">
