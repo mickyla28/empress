@@ -19,7 +19,11 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${brush.variable} ${head.variable} ${body.variable} ${script.variable}`}>
+    <html lang="en" className={`${brush.variable} ${head.variable} ${body.variable} ${script.variable}`} suppressHydrationWarning>
+      <head>
+        {/* Hero paint-in once per visit: mark a returning load before first paint (see HeroIntro.tsx). */}
+        <script dangerouslySetInnerHTML={{ __html: `try{if(sessionStorage.getItem("empress.intro"))document.documentElement.dataset.intro="seen"}catch(e){}` }} />
+      </head>
       <body>
         <ShojiShade />
         <nav className="nav">

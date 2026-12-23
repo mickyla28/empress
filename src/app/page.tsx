@@ -1,4 +1,6 @@
 import Link from "next/link";
+import HanziInk from "@/components/HanziInk";
+import HeroIntro from "@/components/HeroIntro";
 import Fan from "@/components/Fan";
 
 // What a reading actually contains, in plain words. A list, not a row of icon cards (docs/template.md).
@@ -13,14 +15,15 @@ export default function Landing() {
   return (
     <main>
       <header className="hero">
-        <div className="mist" aria-hidden="true"><span /></div>
+        <HeroIntro />
+        <div className="mist" aria-hidden="true"><span /><i className="smoke" /></div>
         <Fan />
         <div className="wrap hero-in">
-          <h1 className="wordmark">Empress</h1>
-          <span className="hanzi" aria-hidden="true">女帝</span>
-          <p className="script">the numbers already know.</p>
-          <p className="lede">Your stars, numbers and arcana, read together in one quiet place.</p>
-          <div className="row">
+          <h1 className="wordmark intro i1">Empress</h1>
+          <span className="hanzi" aria-hidden="true"><HanziInk /></span>
+          <p className="script intro i2">the numbers already know.</p>
+          <p className="lede intro i3">Your stars, numbers and arcana, read together in one quiet place.</p>
+          <div className="row intro i4">
             <Link className="btn fill" href="/start">Start a reading</Link>
             <Link className="btn" href="/compatibility">Compare two people</Link>
           </div>
