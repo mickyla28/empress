@@ -2,6 +2,8 @@
 
 import { useEffect, useState } from "react";
 import { arcanaName, type FullMatrix, type MatrixKey } from "@/lib/calc/numbers";
+import { energy } from "@/lib/energies";
+import Link from "next/link";
 import { ARCANA, MATRIX_PURPOSE, MATRIX_WHEEL } from "@/lib/meanings";
 
 // Destiny Matrix wheel: octagram of all points plus the 0–80 age line. Tap a point to read it.
@@ -116,8 +118,11 @@ export default function MatrixWheel({ m, birthDate }: { m: FullMatrix; birthDate
           <p className="eyebrow">{sel.label}</p>
           <p className="mx-big">{sel.n}</p>
           <h3>{name}</h3>
-          <p className="muted small">{ARCANA[name]}</p>
+          <p className="hook">{energy(sel.n).hook}</p>
           <p>{sel.text}</p>
+          <p className="small"><strong>Light side:</strong> {energy(sel.n).light}</p>
+          <p className="small"><strong>Shadow side:</strong> {energy(sel.n).shadow}</p>
+          <p className="small"><Link href={`/numbers/${sel.n}`}>Everything about {sel.n}</Link></p>
           <p className="hint">Tap any point on the wheel, a purpose or an age to read it.</p>
         </div>
       </div>

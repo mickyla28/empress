@@ -4,7 +4,8 @@ import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import { decodeShare } from "@/lib/share";
 import { arcanaName } from "@/lib/calc/numbers";
-import { ARCANA, ASPECT_TEXT, NUMBER, PLANET } from "@/lib/meanings";
+import { ASPECT_TEXT, NUMBER, PLANET } from "@/lib/meanings";
+import { energy } from "@/lib/energies";
 
 export async function generateMetadata({ params }: { params: Promise<{ code: string }> }): Promise<Metadata> {
   const s = decodeShare((await params).code);
@@ -51,7 +52,8 @@ async function Shared({ params }: { params: Promise<{ code: string }> }) {
         {s.tricky.length > 0 && <section className="rsec"><h2>What&apos;s tricky</h2><ul className="card alist">{s.tricky.map(line)}</ul></section>}
         <section className="rsec">
           <h2>Couple matrix center: {s.center}</h2>
-          <p><strong>{center}</strong>. {ARCANA[center]}</p>
+          <p className="hook">{energy(s.center).hook}</p>
+          <p><strong>{center}</strong>. Together, in love: {energy(s.center).love}</p>
           <p className="muted small">Marseille numbering, one of several couple-matrix methods.</p>
         </section>
         <div className="card share">

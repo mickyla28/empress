@@ -3,6 +3,7 @@ import MatrixWheel from "@/components/MatrixWheel";
 import ShareCard from "@/components/ShareCard";
 import type { Report } from "@/lib/report";
 import { arcanaName } from "@/lib/calc/numbers";
+import { energy, energyByCard } from "@/lib/energies";
 import { ARCANA, BIG3, HOUSE, KARMIC_DEBT, MATRIX_POINT, MOON_PHASE, NODE_SIGN, NUMBER, NUMBER_ROLE, PLANET, SIGN } from "@/lib/meanings";
 
 const ord = (n: number) => `${n}${n === 1 ? "st" : n === 2 ? "nd" : n === 3 ? "rd" : "th"}`;
@@ -154,7 +155,7 @@ export default function ReadingReport({ r }: { r: Report }) {
                   <tr key={k}>
                     <th scope="row">{MATRIX_POINT[k].label}<br /><span className="muted small">from {MATRIX_POINT[k].from}</span></th>
                     <td className="num">{v}</td>
-                    <td><strong>{name}</strong><br /><span className="muted small">{MATRIX_POINT[k].text} {ARCANA[name]}</span></td>
+                    <td><strong>{name}</strong><br /><span className="muted small">{MATRIX_POINT[k].text}</span><br /><span className="hook small">{energy(v).hook}</span></td>
                   </tr>
                 );
               })}
@@ -171,6 +172,7 @@ export default function ReadingReport({ r }: { r: Report }) {
               <li key={c} className="card">
                 <p className="eyebrow">{c}</p>
                 <h3>{name}</h3>
+                <p className="hook small">{energyByCard(name)?.hook}</p>
                 <p className="muted small">{ARCANA[name]}</p>
               </li>
             );

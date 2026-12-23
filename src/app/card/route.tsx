@@ -2,6 +2,7 @@ import { SIGNS, type Sign } from "@/lib/calc/astro";
 import { arcanaName } from "@/lib/calc/numbers";
 import { NUMBER } from "@/lib/meanings";
 import { storyImage } from "@/lib/story";
+import { energy } from "@/lib/energies";
 
 // Personal story image: /card?n=Shan&s=Capricorn&m=Sagittarius&r=Cancer&lp=4&e=4
 // Results only (signs and numbers). Every value is checked, because anyone can edit the URL.
@@ -23,6 +24,7 @@ export async function GET(req: Request) {
       { label: "Life Path", value: String(lp), note: NUMBER[lp].split(":")[0] },
       { label: "Matrix center", value: String(e), note: arcanaName(e, "marseille") },
     ],
+    quote: energy(e).hook,
     footer: "Find yours at Empress", mark: "星", site: new URL(req.url).host,
   });
 }

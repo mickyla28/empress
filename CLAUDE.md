@@ -23,7 +23,7 @@ Env vars (Vercel and `.env.local`, both public by design): `NEXT_PUBLIC_SUPABASE
 - **Never deploy unless Shan says to.** That includes Vercel deployments and applying Supabase migrations to the live database. Build and test locally, then report what's ready.
 - Before any other outward or hard-to-undo action (new paid resource, delete), say what and where in one question.
 - Readings are for reflection. Present astrology claims as "astrology says", never as fact, and never as predictions with certainty.
-- Do not write in a TikTok voice. Earlier readings were styled that way by mistake; Shan asked for plain, clear readings.
+- Chart readings stay plain (no TikTok voice). **Exception (Shan approved 2026-12-24):** the 22 Destiny Matrix energies use the Empress voice (sharp, funny friend; blunt then kind; never mean or scary). Single source: `src/lib/energies.ts` (hook, light, shadow, love, money, work, stop), used by number pages, the matrix wheel, reading matrix table, birth cards (by card name), compatibility, `/c/` shared page and both story cards. Inspiration: Shan's Moonlight study; never copy their text, names or art.
 
 ## Approved decisions
 

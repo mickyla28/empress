@@ -12,7 +12,7 @@ export type StoryRow = { label: string; value: string; note?: string };
 
 // mark: one brush character at the foot of the arch (爱 compatibility, 星 personal). Its slot is where custom
 // illustration would go later.
-export async function storyImage({ kicker, title, rows, footer, mark, site }: { kicker: string; title: string; rows: StoryRow[]; footer: string; mark: string; site: string }) {
+export async function storyImage({ kicker, title, rows, footer, mark, site, quote }: { kicker: string; title: string; rows: StoryRow[]; footer: string; mark: string; site: string; quote?: string }) {
   const [zcool, zen, zen5, brush] = await Promise.all([font("zcool.ttf"), font("zen.ttf"), font("zen-500.ttf"), font("brush.ttf")]);
   return new ImageResponse(
     (
@@ -35,6 +35,7 @@ export async function storyImage({ kicker, title, rows, footer, mark, site }: { 
               </div>
             ))}
           </div>
+          {quote && <span style={{ marginTop: 48, fontSize: 44, lineHeight: 1.3, color: C.bone, textAlign: "center", padding: "0 40px" }}>{`\u201C${quote}\u201D`}</span>}
           <div style={{ flex: 1, display: "flex", alignItems: "flex-end", justifyContent: "center" }}>
             <span style={{ fontFamily: "Brush", fontSize: 240, lineHeight: 1, color: C.mauve, opacity: 0.85 }}>{mark}</span>
           </div>

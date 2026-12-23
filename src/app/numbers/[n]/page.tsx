@@ -1,3 +1,4 @@
+import { energy } from "@/lib/energies";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -26,6 +27,7 @@ export default async function NumberPage({ params }: { params: Promise<{ n: stri
   const n = parse((await params).n);
   if (!n) notFound();
   const i = numberInfo(n);
+  const en = energy(n);
   const idx = NUMBERS.indexOf(n), prev = NUMBERS[idx - 1], next = NUMBERS[idx + 1];
 
   return (
@@ -62,7 +64,16 @@ export default async function NumberPage({ params }: { params: Promise<{ n: stri
         {i.matrix && (
           <>
             <h2>{n} in the Destiny Matrix</h2>
-            <p>The Destiny Matrix uses the 22 Major Arcana as energies. Energy {n} is <strong>{i.matrix}</strong>: {i.matrixText}{n === 22 && " The Fool is card 0 in tarot, so the matrix counts it as 22."}</p>
+            <p>The Destiny Matrix uses the 22 Major Arcana as energies. Energy {n} is <strong>{i.matrix}</strong>.{n === 22 && " The Fool is card 0 in tarot, so the matrix counts it as 22."}</p>
+            <p className="hook">{en.hook}</p>
+            <h3 className="mt">The light side</h3><p>{en.light}</p>
+            <h3 className="mt">The shadow side</h3><p>{en.shadow}</p>
+            <ul className="plain">
+              <li><strong>In love:</strong> {en.love}</li>
+              <li><strong>In money:</strong> {en.money}</li>
+              <li><strong>In work:</strong> {en.work}</li>
+            </ul>
+            <p className="card stop"><strong>If this is your number, stop</strong> {en.stop}</p>
             {i.numberingDiffers && <p className="muted">Why the different card? The matrix uses the older Marseille order (8 = Justice, 11 = Strength). Rider-Waite swapped them.</p>}
           </>
         )}

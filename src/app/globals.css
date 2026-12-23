@@ -267,3 +267,9 @@ input[type="date"], input[type="time"] { color-scheme: dark; }
 @keyframes hw-shimmer { 0% { transform: translateX(0) skewX(-18deg); } 55%, 100% { transform: translateX(980px) skewX(-18deg); } }
 @keyframes hw-twinkle { 0%, 100% { opacity: .35; transform: scale(.8); } 50% { opacity: 1; transform: scale(1.1); } }
 @keyframes hw-drift { 0%, 100% { transform: translate(0, 0); opacity: .2; } 50% { transform: translate(8px, -26px); opacity: .9; } }
+
+/* Empress voice: the one-line hook people screenshot, and the "stop" callout (src/lib/energies.ts) */
+.hook { font-family: var(--head); color: var(--mauve); font-size: 1.3em; line-height: 1.35; margin: .4em 0; }
+.hook.small { font-size: 16px; }
+.card.stop { border-left: 3px solid var(--oxblood); padding: 16px 20px; margin-top: 20px; }
+.doc h3.mt, h3.mt { margin-top: 1.4em; }

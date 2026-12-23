@@ -1,6 +1,7 @@
 import ArchMark from "@/components/ArchMark";
 import type { Compat } from "@/lib/compat";
 import { arcanaName } from "@/lib/calc/numbers";
+import { energy } from "@/lib/energies";
 import { ARCANA, ASPECT_TEXT, HOUSE, MATRIX_POINT, MATRIX_WHEEL, NUMBER, OVERLAY_VERB, PLANET } from "@/lib/meanings";
 import ShareCompat from "@/components/ShareCompat";
 
@@ -109,7 +110,7 @@ export default function CompatReport({ c }: { c: Compat }) {
               <tr>
                 <th scope="row">Couple matrix center<br /><span className="muted small">Marseille numbering</span></th>
                 <td className="num">{c.coupleCenter}</td>
-                <td><strong>{arcanaName(c.coupleCenter, "marseille")}</strong><br /><span className="muted small">{ARCANA[arcanaName(c.coupleCenter, "marseille")]} This uses one of several competing couple-matrix methods.</span></td>
+                <td><strong>{arcanaName(c.coupleCenter, "marseille")}</strong><br /><span className="hook">{energy(c.coupleCenter).hook}</span><br /><span className="muted small">{energy(c.coupleCenter).love} This uses one of several competing couple-matrix methods.</span></td>
               </tr>
             </tbody>
           </table>

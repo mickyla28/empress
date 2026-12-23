@@ -1,6 +1,7 @@
 import { decodeShare } from "@/lib/share";
 import { arcanaName } from "@/lib/calc/numbers";
 import { storyImage } from "@/lib/story";
+import { energy } from "@/lib/energies";
 
 // Story image for a shared compatibility result. Same results-only data as the /c/[code] page.
 export async function GET(req: Request, { params }: { params: Promise<{ code: string }> }) {
@@ -17,6 +18,7 @@ export async function GET(req: Request, { params }: { params: Promise<{ code: st
       ...(top ? [{ label: "Easiest link", value: top.kind, note: `${A}'s ${top.a} and ${B}'s ${top.b}` }] : []),
       { label: "Couple matrix", value: String(s.center), note: arcanaName(s.center, "marseille") },
     ],
+    quote: energy(s.center).hook,
     footer: "Read together at Empress", mark: "爱", site: new URL(req.url).host,
   });
 }
