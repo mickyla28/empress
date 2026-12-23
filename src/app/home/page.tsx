@@ -5,10 +5,9 @@ import ResultPreview from "@/components/ResultPreview";
 import { Suspense } from "react";
 import { redirect } from "next/navigation";
 import { getUser } from "@/lib/supabase/server";
-import RemoveProfile from "@/components/RemoveProfile";
-import { signOut } from "@/app/auth/actions";
 import PendingGuest from "@/components/PendingGuest";
 import CompareForm from "@/components/CompareForm";
+import ProfileCard from "@/components/ProfileCard";
 
 export const metadata: Metadata = { title: "Home · Empress" };
 
@@ -16,19 +15,6 @@ const SOON = [
   ["牌", "Tarot", "All 78 cards and spreads"],
   ["愿", "Manifestation", "Intentions and a journal"],
 ];
-
-const REL: Record<string, string> = { self: "Me", partner: "Partner", friend: "Friend", family: "Family", other: "Other" };
-
-function fmtDate(d: string) {
-  const [y, m, day] = d.split("-").map(Number);
-  return new Date(y, m - 1, day).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" });
-}
-
-function fmtTime(t: string | null) {
-  if (!t) return null;
-  const [h, m] = t.split(":").map(Number);
-  return `${((h + 11) % 12) + 1}:${String(m).padStart(2, "0")} ${h < 12 ? "AM" : "PM"}`;
-}
 
 async function Dashboard() {
   const { supabase, user } = await getUser();
@@ -45,31 +31,22 @@ async function Dashboard() {
           <span className="k" aria-hidden="true">家</span>
           <div>
             <h1>Your profiles</h1>
-            <p className="muted">Signed in as {user.email}</p>
+            <p className="muted">Everyone you read for, in one place.</p>
           </div>
         </div>
         <div className="row">
           <Link className="btn fill" href="/profiles/new">Add a profile</Link>
-          <form action={signOut}><button className="btn">Sign out</button></form>
         </div>
       </div>
 
       {profiles && profiles.length > 0 ? (
         <ul className="plist">
-          {profiles.map((p) => (
-            <li key={p.id} className="card pcard arch">
-              <span className="rel">{REL[p.relationship] ?? p.relationship}</span>
-              <h2>{p.nickname || p.full_name || "Unnamed"}</h2>
-              {p.nickname && p.full_name && <p className="muted small">{p.full_name}</p>}
-              <p>
-                {fmtDate(p.birth_date)}
-                {fmtTime(p.birth_time) && ` · ${fmtTime(p.birth_time)}`}
-              </p>
-              {p.birth_place && <p className="muted">{p.birth_place}</p>}
-              <div className="row"><Link className="btn fill small-btn" href={`/reading/${p.id}`}>Open reading</Link><Link className="btn small-btn" href={`/today/${p.id}`}>Today</Link></div>
-              <RemoveProfile id={p.id} name={p.nickname || p.full_name || ""} />
+          {profiles.map((p) => <ProfileCard key={p.id} p={p} />)}
+          {profiles.length === 1 && (
+            <li className="pcard-add">
+              <Link href="/profiles/new"><span aria-hidden="true">+</span>Add someone<small>A partner, a friend, family</small></Link>
             </li>
-          ))}
+          )}
         </ul>
       ) : (
         <div className="empty">
@@ -96,13 +73,13 @@ export default function HomePage() {
 
       <section className="soon">
         <h2>Coming next</h2>
-        <p className="muted">Your chart, numerology, Destiny Matrix and birth cards are ready: open any profile. Compatibility is ready too: compare two profiles above, or use the Compatibility page. These come next.</p>
-        <ul className="sgrid">
+        <p className="muted">Readings, Today and Compatibility are ready. These are next.</p>
+        <ul className="soon-list">
           {SOON.map(([k, t, d]) => (
-            <li key={t} className="card arch">
+            <li key={t} className="card soon-card">
               <ArchMark char={k} />
-              <h3>{t}</h3>
-              <p className="muted small">{d}</p>
+              <div><h3>{t}</h3><p className="muted small">{d}</p></div>
+              <span className="soon-tag">Soon</span>
             </li>
           ))}
         </ul>

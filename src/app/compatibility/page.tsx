@@ -3,6 +3,8 @@ import { Suspense } from "react";
 import CompatView from "@/components/CompatView";
 import CompatReport from "@/components/CompatReport";
 import { buildCompat } from "@/lib/compat";
+import { checkBirth, type BirthInput } from "@/lib/birth";
+import { getUser } from "@/lib/supabase/server";
 
 export const metadata: Metadata = { title: "Compatibility · Empress" };
 
@@ -17,7 +19,24 @@ async function sample() {
   );
 }
 
-export default async function CompatibilityPage() {
+// ?a=<profile id>: prefill "you" with one of the signed-in person's saved profiles (RLS: owner only).
+async function Yours({ searchParams }: { searchParams: Promise<{ a?: string | string[] }> }) {
+  const { a } = await searchParams;
+  let me: BirthInput | null = null;
+  if (typeof a === "string" && /^[0-9a-f-]{36}$/i.test(a)) {
+    const { supabase, user } = await getUser();
+    if (user) {
+      const { data: p } = await supabase.from("birth_profiles").select("full_name, nickname, birth_date, birth_time, birth_place, latitude, longitude, timezone").eq("id", a).maybeSingle();
+      if (p) {
+        const res = checkBirth({ ...p, full_name: p.nickname || p.full_name, birth_time: p.birth_time?.slice(0, 5) ?? "" });
+        if (res.ok) me = res.data;
+      }
+    }
+  }
+  return <CompatView initialMe={me} />;
+}
+
+export default async function CompatibilityPage({ searchParams }: { searchParams: Promise<{ a?: string | string[] }> }) {
   const c = await sample();
   return (
     <main className="wrap page">
@@ -41,7 +60,7 @@ export default async function CompatibilityPage() {
           <div><h2>Now try yours</h2><p className="muted">Two birth dates and places. Times make it sharper.</p></div>
         </div>
         <Suspense fallback={<p className="muted">Opening…</p>}>
-          <CompatView />
+          <Yours searchParams={searchParams} />
         </Suspense>
       </section>
     </main>

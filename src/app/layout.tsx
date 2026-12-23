@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import NavAccount from "@/components/NavAccount";
 import { Ma_Shan_Zheng, ZCOOL_XiaoWei, Zen_Kaku_Gothic_New, Pinyon_Script } from "next/font/google";
 import { Suspense } from "react";
 import Motion from "@/components/Motion";
@@ -33,7 +34,9 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
             <Link href="/today">Today</Link>
             <Link href="/compatibility">Compatibility</Link>
             <Link href="/home">Profiles</Link>
-            <Link href="/login" className="push">Sign in</Link>
+            <Suspense fallback={<span className="push acct-wait" aria-hidden="true" />}>
+              <NavAccount />
+            </Suspense>
           </div>
         </nav>
         {children}

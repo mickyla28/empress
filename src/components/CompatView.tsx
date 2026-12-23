@@ -20,9 +20,11 @@ function readPartner(): BirthInput | null {
   }
 }
 
-export default function CompatView() {
+// initialMe: a saved profile passed in by /compatibility?a=<id> (the "Compare" button on a profile card).
+// It is not copied into the guest slot in localStorage.
+export default function CompatView({ initialMe = null }: { initialMe?: BirthInput | null }) {
   use(browser("Guest birth details are kept in localStorage."));
-  const [me, setMe] = useState(readGuest);
+  const [me, setMe] = useState<BirthInput | null>(() => initialMe ?? readGuest());
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
   const [compat, setCompat] = useState<Compat | null>(null);
@@ -44,7 +46,7 @@ export default function CompatView() {
     const res = await getCompat(a, rb.data, [first(a, "You"), first(rb.data, "Them")]).catch(() => ({ error: "Couldn't reach the server. Try again." }) as { error: string; compat?: Compat });
     setBusy(false);
     if (res.error || !res.compat) return setError(res.error ?? "Something went wrong.");
-    if (!me) {
+    if (!me && !initialMe) {
       localStorage.setItem(GUEST_KEY, JSON.stringify(a));
       setMe(a);
     }

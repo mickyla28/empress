@@ -11,19 +11,7 @@ import { ARCANA, MATRIX_PURPOSE, MATRIX_WHEEL } from "@/lib/meanings";
 // this wheel and the chakra table below, nowhere else on the site. Number ink per colour is picked for WCAG AA
 // (checked: ivory on violet 4.6, indigo 5.9, oxblood 5.7; ink on sky 7.0, sage 5.0, butter 11.1, orange 4.6).
 // Sacral is #B9642F, a hair lighter than the asked #B5622E, which failed AA with both inks (3.4 / 4.4).
-const IVORY = "#E8E0D2", INK = "#0E0C0D";
-export const CHAKRA = [
-  { n: 7, name: "Sahasrara", en: "Crown", body: "head, brain, sleep", color: "#7B4F9E", ink: IVORY, phys: "A", energy: "B" },
-  { n: 6, name: "Ajna", en: "Third eye", body: "eyes, brow, headaches", color: "#3E4F8F", ink: IVORY, phys: "A1", energy: "B1" },
-  { n: 5, name: "Vishuddha", en: "Throat", body: "throat, neck, thyroid", color: "#6FA3B5", ink: INK, phys: "A2", energy: "B2" },
-  { n: 4, name: "Anahata", en: "Heart", body: "heart, lungs, arms", color: "#5E8C61", ink: INK, phys: "A3", energy: "B3" },
-  { n: 3, name: "Manipura", en: "Solar plexus", body: "stomach, digestion", color: "#D9C27A", ink: INK, phys: "E", energy: "E" },
-  { n: 2, name: "Svadhisthana", en: "Sacral", body: "lower belly, hips", color: "#B9642F", ink: INK, phys: "C2", energy: "D2" },
-  { n: 1, name: "Muladhara", en: "Root", body: "spine base, legs, bones", color: "#9E2A2B", ink: IVORY, phys: "C", energy: "D" },
-] as const;
-type Chakra = (typeof CHAKRA)[number];
-const CHAKRA_OF = {} as Partial<Record<MatrixKey, Chakra>>;
-for (const ch of CHAKRA) { CHAKRA_OF[ch.phys] = ch; CHAKRA_OF[ch.energy] = ch; }
+import { CHAKRA, CHAKRA_OF, IVORY, INK, type Chakra } from "@/lib/chakra";
 const red22 = (n: number) => { while (n > 22) n = String(n).split("").reduce((a, d) => a + Number(d), 0); return n; };
 
 const S = 640, c = 320, R = 214;
