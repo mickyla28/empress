@@ -43,7 +43,7 @@ Env vars (Vercel and `.env.local`, both public by design): `NEXT_PUBLIC_SUPABASE
 - Shapes: corners 2px or a full arch (`--arch`), nothing in between. Arch cards (`.card.arch`) for grids of items; section marks are a brush character inside a silver arch gate (`ArchMark.tsx`, `.sh .k`).
 - Hero art: `HeroArt.tsx`, line-art arch gate with the III card, lotus, crescent moon, dragonfly.
 - Destiny Matrix wheel: silver rings, ZCOOL numbers, active point mauve stroke + oxblood fill.
-- **Decision (Shan, 2026-12-23): drop Inter and most spaced-capital eyebrow labels** (AI-look signs, see `docs/template.md`). Apply in the redesign. Until then: Labels, buttons and nav: Inter 500, 12px, uppercase, wide tracking. Body Zen Kaku Gothic New weight 300 (muted text 400 so it stays readable).
+- **Decision (Shan, 2026-12-23): drop Inter and most spaced-capital eyebrow labels** (AI-look signs, see `docs/template.md`). Replacement UI font: **Zen Kaku Gothic New 500** (Shan, 2026-12-23). Until the redesign ships: Labels, buttons and nav: Inter 500, 12px, uppercase, wide tracking. Body Zen Kaku Gothic New weight 300 (muted text 400 so it stays readable).
 - Pinyon Script: one line per page at most (landing: "ancient grace, quiet power").
 - Patterns: Shoji Shadow = CSS lattice on rice paper + Shan's plum-branch ink image (`public/patterns/plum-branch.webp`, multiply, blurred, behind the `.light` section). Zebra Grain = thin band above the footer on every page (`public/patterns/zebra.webp`, cut from Shan's zebra photo, mirrored so it repeats without seams). Leopard Bloom and Carved Tile not built (no images yet). Shan's shoji photo isn't used (wall and floor in frame, can't repeat). Image rights: Shan was told the plum art may be stock and chose to deploy (2026-12-13).
 - Type sizes from the template are desktop sizes; they scale down on phones.
@@ -53,7 +53,7 @@ Fonts (Google Fonts via `next/font`):
 - Headings: **ZCOOL XiaoWei**
 - Paragraph text: **Zen Kaku Gothic New** (Shan rejected Zen Old Mincho and LXGW WenKai TC)
 - Accent line: **Pinyon Script**
-- Small UI labels, buttons: **Inter**
+- Small UI labels, buttons: **Inter** → switching to **Zen Kaku Gothic New 500** in the redesign
 
 Decorations: brush characters for section headings in arch gates (星 数 阵 牌 爱 愿 道 家 生), accent 女帝 seal, vertical text column on the hero.
 
