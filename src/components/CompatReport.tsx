@@ -24,7 +24,7 @@ function Section({ k, title, sub, children }: { k: string; title: string; sub?: 
   );
 }
 
-export default function CompatReport({ c }: { c: Compat }) {
+export default function CompatReport({ c, sample = false }: { c: Compat; sample?: boolean }) {
   const A = c.a.label, B = c.b.label;
   const easy = c.aspects.filter((x) => x.kind === "easy");
   const tricky = c.aspects.filter((x) => x.kind === "tricky");
@@ -43,9 +43,17 @@ export default function CompatReport({ c }: { c: Compat }) {
 
   return (
     <div className="report">
-      <p className="muted">Every pair of charts has easy links and tricky ones. This shows how you two interact, not whether you &quot;match&quot;.</p>
+      <p className="muted">Every pair of charts has easy links and tricky ones. The score sums them up; the sections below show what they are.</p>
 
       <Section k="爱" title="At a glance">
+        <div className="card score">
+          <p className="score-n"><span>{c.score}</span><small>/100</small></p>
+          <div>
+            <p className="eyebrow">Match score</p>
+            <p className="hook">{c.score >= 75 ? "Easy chemistry. Don't get lazy with it." : c.score >= 55 ? "Real spark, real friction. The good kind of work." : "You rub each other the wrong way first. That's where the growth is."}</p>
+            <p className="muted small">How much of your closest links flow rather than rub, tighter links counting more. A mood, not a verdict.</p>
+          </div>
+        </div>
         <ul className="sgrid two">
           {[c.a, c.b].map((p) => (
             <li key={p.label} className="card">
@@ -139,7 +147,21 @@ export default function CompatReport({ c }: { c: Compat }) {
         <p className="muted small note">Same numbers on a point mean you meet that part of life the same way. Different ones show what each of you brings.</p>
       </Section>
 
-      <ShareCompat code={c.share} names={[A, B]} />
+      <Section k="钱" title="Love and money" sub="From your couple matrix (Marseille numbering).">
+        <ul className="sgrid two">
+          {(["love", "money"] as const).map((k) => {
+            const n = c.matrix.find((r) => r.key === k)!.together, e = energy(n);
+            return (
+              <li key={k} className="card">
+                <p className="eyebrow">{k === "love" ? "In love" : "In money"} · {n} {arcanaName(n, "marseille")}</p>
+                <p>{k === "love" ? e.love : e.money}</p>
+              </li>
+            );
+          })}
+        </ul>
+      </Section>
+
+      {!sample && <ShareCompat code={c.share} names={[A, B]} />}
 
       {c.moonUncertain && <p className="muted small note">Without a birth time the Moon's exact position isn't known, so its links and houses are left out for that person.</p>}
       <p className="muted small note">Astrology is for reflection. How you treat each other matters more than any chart.</p>

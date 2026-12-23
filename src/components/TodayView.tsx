@@ -7,6 +7,7 @@ import { getDaily, getDailyForProfile, type DailyResult } from "@/app/today/acti
 import { readGuest } from "@/components/ReadingView";
 import { HOUSE, MOON_DAY, PERSONAL_DAY, PLANET, TRANSIT_TEXT, TRANSIT_TONE } from "@/lib/meanings";
 import type { Transit } from "@/lib/daily";
+import { ForYourChart } from "@/components/DayEnergy";
 
 const localDay = () => new Date().toLocaleDateString("en-CA"); // YYYY-MM-DD in the visitor's zone
 const pretty = (d: string) => { const [y, m, day] = d.split("-").map(Number); return new Date(y, m - 1, day).toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric" }); };
@@ -36,19 +37,13 @@ export default function TodayView({ profileId }: { profileId?: string }) {
   }, [profileId, guest]);
 
   if (!profileId && !guest)
-    return (
-      <div className="card empty">
-        <h2>Your day starts with your chart</h2>
-        <p className="muted">Enter your birth date and place once. Then come back here each day.</p>
-        <Link className="btn fill" href="/start">Start a reading</Link>
-      </div>
-    );
+    return <ForYourChart />;
   if (state.error) return <p className="err" role="alert">{state.error}</p>;
   const d = state.daily;
   if (!d) return <p className="muted note" role="status">Reading today&apos;s sky…</p>;
 
   return (
-    <div className="report today">
+    <div className="today-personal">
       <section className="rsec">
         <p className="eyebrow">{pretty(d.date)}{first(state.name) ? ` · ${first(state.name)}` : ""}</p>
         <div className="card prose">

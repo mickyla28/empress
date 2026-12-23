@@ -301,3 +301,24 @@ body::after { content: ""; position: fixed; inset: 0; z-index: 40; pointer-event
 .foot { border-top: 1px solid rgba(107,62,38,.5); } /* cognac, the one rare accent */
 @media (prefers-reduced-motion: reduce) { .shoji-shade svg, .ss-branch, .mist span { animation: none !important; } }
 .card.stop { background-image: none; }
+
+/* Value first (Shan, 2026-12-24): today's energy, sample readings, previews */
+.today-personal { display: grid; gap: 80px; }
+.day-card { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 8px 36px; align-items: start; padding: 36px; }
+.day-num { font: 400 clamp(88px, 11vw, 140px)/1 var(--head); color: var(--mauve); min-width: 1.1ch; text-align: center; }
+.day-card h2 { margin-bottom: 4px; }
+.for-chart { display: grid; gap: 14px; justify-items: start; }
+.small-field { max-width: 240px; width: 100%; }
+.pd { border-left: 2px solid var(--oxblood); padding-left: 16px; }
+.pd p:last-child { margin: 0; }
+.score { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 8px 32px; align-items: center; margin-bottom: 24px; }
+.score-n { margin: 0; font: 400 clamp(64px, 8vw, 96px)/1 var(--head); color: var(--bone); }
+.score-n small { font-size: .3em; color: var(--muted); margin-left: 4px; }
+.sample-head { display: flex; gap: 16px; align-items: baseline; flex-wrap: wrap; margin: 40px 0 0; }
+.sample-tag { display: inline-block; margin: 0 0 12px; padding: 4px 12px; border: 1px solid var(--oxblood); background: var(--glow); color: var(--bone); font: 500 13px var(--ui); border-radius: var(--radius); }
+.yours { margin-top: 96px; }
+.preview { display: grid; gap: 14px; justify-items: start; margin: 32px 0 48px; max-width: 760px; }
+.pv-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 130px), 1fr)); gap: 16px 24px; margin: 0; width: 100%; }
+.pv-grid dt { font: 500 13px var(--ui); color: var(--muted); }
+.pv-grid dd { margin: 2px 0 0; font: 400 22px/1.2 var(--head); }
+@media (max-width: 600px) { .day-card, .score { grid-template-columns: 1fr; } .day-num, .score-n { text-align: left; } }

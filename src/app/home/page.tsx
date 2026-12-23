@@ -1,6 +1,7 @@
 import ArchMark from "@/components/ArchMark";
 import type { Metadata } from "next";
 import Link from "next/link";
+import ResultPreview from "@/components/ResultPreview";
 import { Suspense } from "react";
 import { redirect } from "next/navigation";
 import { getUser } from "@/lib/supabase/server";
@@ -71,11 +72,9 @@ async function Dashboard() {
           ))}
         </ul>
       ) : (
-        <div className="card empty">
-          <span className="seal" aria-hidden="true">女帝</span>
-          <h2>Start with yourself</h2>
-          <p className="muted">Add your birth date and place, plus your name and birth time if you have them. Then add a partner, friends and family.</p>
-          <Link className="btn fill" href="/profiles/new">Add your profile</Link>
+        <div className="empty">
+          <p className="muted">No profiles yet. Here&apos;s what each one opens up. Start with yourself, then add a partner, friends and family.</p>
+          <ResultPreview href="/profiles/new" label="Add your profile" />
         </div>
       )}
       {profiles && profiles.length > 1 && (

@@ -30,7 +30,22 @@ export type Compat = {
   moonUncertain: boolean;
   matrix: { key: MatrixRow; a: number; b: number; together: number }[];
   share: string; // results-only code for /c/[code]
+  score: number; // 0–100: how much of the closest links flow vs rub (see scoreOf). Not a verdict.
 };
+
+// Match score (Shan asked for one, 2026-12-24). Astrology has no standard score, so this one is simple and
+// explainable: each close link counts more the tighter it is (1 / (1 + orb)); easy links count for, tricky
+// against, conjunctions half for. Score = easy share of the total, squeezed into 35–95 so no couple reads as
+// doomed or perfect.
+export function scoreOf(aspects: Aspect[]) {
+  let good = 0, all = 0;
+  for (const x of aspects) {
+    const w = 1 / (1 + x.orb);
+    all += w;
+    good += x.kind === "easy" ? w : x.kind === "intense" ? w / 2 : 0;
+  }
+  return all ? Math.round(35 + 60 * (good / all)) : 65;
+}
 
 // Side-by-side Destiny Matrix: each person's point, and the couple point (both added, reduced to 1–22).
 const MATRIX_ROWS = ["A", "B", "C", "D", "E", "love", "money"] as const;
@@ -98,6 +113,7 @@ export function buildCompat(A: BirthInput, B: BirthInput, labels: [string, strin
   return {
     matrix: MATRIX_ROWS.map((key) => ({ key, a: fa[key], b: fb[key], together: arcana(fa[key] + fb[key]) })),
     share,
+    score: scoreOf(best),
     a: pa2, b: pb2,
     elements: { a: ea, b: eb, shared },
     aspects: best,

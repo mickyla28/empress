@@ -13,6 +13,7 @@ export type Energy = {
   money: string;
   work: string;
   stop: string;
+  day: string; // one or two lines for /today when this is the day's energy
 };
 
 export const ENERGY: Record<number, Energy> = {
@@ -25,6 +26,7 @@ export const ENERGY: Record<number, Energy> = {
     money: "You can earn from almost any skill you have. Pick one and charge for it properly.",
     work: "Your era is building your own thing. Bosses who micromanage will slowly drain you.",
     stop: "waiting until you feel ready. You were ready three ideas ago.",
+    day: "Start the thing. Today rewards the first move, not the perfect one.",
   },
   2: {
     card: "The High Priestess",
@@ -35,6 +37,7 @@ export const ENERGY: Record<number, Energy> = {
     money: "Trust the bad feeling about a deal. It's usually right.",
     work: "You shine in research, healing, advice and anything behind the scenes. Loud open offices are your villain.",
     stop: "ignoring the first feeling and then saying \"I knew it\" later.",
+    day: "Listen more than you talk. The answer shows up in what people don't say.",
   },
   3: {
     card: "The Empress",
@@ -45,6 +48,7 @@ export const ENERGY: Record<number, Energy> = {
     money: "Money comes through things you make, style or care for. Price it like it's worth something, because it is.",
     work: "Creative fields, beauty, food, design, anything you can touch. Spreadsheets all day will dim you.",
     stop: "pouring into people who never refill your cup.",
+    day: "Make something, cook something, wear the nice thing. Beauty is productive today.",
   },
   4: {
     card: "The Emperor",
@@ -55,6 +59,7 @@ export const ENERGY: Record<number, Energy> = {
     money: "You're built for long-term wealth. Boring, steady, compounding. Lean into it.",
     work: "Leadership, structure, owning the plan. You'll clash with chaos and with people who skip steps.",
     stop: "acting like asking for help is a weakness.",
+    day: "Boring tasks pay off today. Sort the money, the plan, the calendar.",
   },
   5: {
     card: "The Hierophant",
@@ -65,6 +70,7 @@ export const ENERGY: Record<number, Energy> = {
     money: "Learn the system, then use it. Courses, mentors and credentials pay off for you.",
     work: "Teaching, coaching, mentoring, any role where you pass something on. You're the one people ask how.",
     stop: "following rules that were never yours.",
+    day: "Ask someone who knows. Or be the one who teaches. Either way, learn one thing.",
   },
   6: {
     card: "The Lovers",
@@ -75,6 +81,7 @@ export const ENERGY: Record<number, Energy> = {
     money: "Spend on what you love, not on what looks good to others. Know the difference.",
     work: "People-facing work, partnerships, beauty, anything with a heart. Pick work you'd defend at dinner.",
     stop: "saying \"I don't mind\" when you very much mind.",
+    day: "A choice wants your honest answer. Pick with your heart, then check it with your values.",
   },
   7: {
     card: "The Chariot",
@@ -85,6 +92,7 @@ export const ENERGY: Record<number, Energy> = {
     money: "Goals make you rich. Give your money a target and a deadline.",
     work: "Sales, sport, travel, launches, anything with a finish line. Stuck jobs feel like jail to you.",
     stop: "treating rest like losing.",
+    day: "Pick one goal and drive. Ignore the side quests until tonight.",
   },
   8: {
     card: "Justice",
@@ -95,6 +103,7 @@ export const ENERGY: Record<number, Energy> = {
     money: "Contracts, records, paperwork. Read the small print. It's your friend.",
     work: "Law, finance, rules, anything where the truth matters. Shady workplaces won't hold you.",
     stop: "punishing yourself for things you already paid for.",
+    day: "Say the fair thing, even if it's awkward. Sign nothing you haven't read.",
   },
   9: {
     card: "The Hermit",
@@ -105,6 +114,7 @@ export const ENERGY: Record<number, Energy> = {
     money: "Expert pay. Go deep on one thing and become the person people pay to ask.",
     work: "Research, writing, study, solo work. Constant meetings will fry you.",
     stop: "waiting until you know everything before you share anything.",
+    day: "Take an hour alone. Your best idea today comes in the quiet.",
   },
   10: {
     card: "Wheel of Fortune",
@@ -115,6 +125,7 @@ export const ENERGY: Record<number, Energy> = {
     money: "Money comes in waves, not drips. Save at high tide so low tide is boring, not scary.",
     work: "You do best where things move and change. A job that never changes will slowly eat you.",
     stop: "waiting for a sign. You are the sign.",
+    day: "Things shift fast today. Say yes to the open door you didn't plan for.",
   },
   11: {
     card: "Strength",
@@ -125,6 +136,7 @@ export const ENERGY: Record<number, Energy> = {
     money: "Slow and steady wins. Don't let fear make big money moves for you.",
     work: "Caring roles, training, animals, sport, any work that needs nerve. You're the steady one in a crisis.",
     stop: "proving you can handle it. We know. Put it down.",
+    day: "Stay calm when someone pushes. Soft and steady wins this one.",
   },
   12: {
     card: "The Hanged Man",
@@ -135,6 +147,7 @@ export const ENERGY: Record<number, Energy> = {
     money: "Your money flips when you change how you see it. Stop giving away your work for free.",
     work: "Art, healing, spiritual work, anything that needs a new view. Rat-race jobs feel pointless to you.",
     stop: "sacrificing for people who would never do it back.",
+    day: "If it's stuck, stop forcing it. Look at it from the other side.",
   },
   13: {
     card: "Death",
@@ -145,6 +158,7 @@ export const ENERGY: Record<number, Energy> = {
     money: "Cut what drains you: subscriptions, debts, bad deals. Clearing space is how money comes back.",
     work: "Change work, crisis work, transformation, restarts. You're great at ending what's broken.",
     stop: "keeping things alive that have already left.",
+    day: "End one small thing: a tab, a habit, a chat. Make room.",
   },
   14: {
     card: "Temperance",
@@ -155,6 +169,7 @@ export const ENERGY: Record<number, Energy> = {
     money: "Little and often. Balanced budgets, slow growth, no wild bets.",
     work: "Healing, health, mediation, mixing skills. You're great between teams.",
     stop: "making yourself small so everyone else feels balanced.",
+    day: "Don't overdo anything today. Half the coffee, half the drama.",
   },
   15: {
     card: "The Devil",
@@ -165,6 +180,7 @@ export const ENERGY: Record<number, Energy> = {
     money: "You can make serious money. Watch the spending, the debt and the \"just one more\".",
     work: "Business, sales, influence, money. Just make sure you own the deal and the deal doesn't own you.",
     stop: "calling it a habit when you know it's a trap.",
+    day: "Notice what's pulling at you. One temptation today is a test. Pass it.",
   },
   16: {
     card: "The Tower",
@@ -175,6 +191,7 @@ export const ENERGY: Record<number, Energy> = {
     money: "Don't put everything on one job, one client or one app. Build plan B while it's still boring.",
     work: "You're great at fixing broken systems. Just don't stay where people only call you when it's on fire.",
     stop: "rebuilding the thing that already fell down.",
+    day: "Something might wobble. Let it. The truth is cheaper today than tomorrow.",
   },
   17: {
     card: "The Star",
@@ -185,6 +202,7 @@ export const ENERGY: Record<number, Energy> = {
     money: "Your talent is the asset. Show it publicly and let people pay for it.",
     work: "Art, media, wellness, anything with an audience. You're meant to be seen.",
     stop: "waiting to be discovered. Get discovered on purpose.",
+    day: "Share the dream out loud today. Someone is ready to help.",
   },
   18: {
     card: "The Moon",
@@ -195,6 +213,7 @@ export const ENERGY: Record<number, Energy> = {
     money: "Get clear numbers. Fog around money is where the mistakes hide.",
     work: "Creative, psychic, spiritual, healing or night-owl work. Too much fluorescent light dims you.",
     stop: "believing every story your fear tells you.",
+    day: "Don't trust the 3am version of anything. Check the facts by daylight.",
   },
   19: {
     card: "The Sun",
@@ -205,6 +224,7 @@ export const ENERGY: Record<number, Energy> = {
     money: "Visibility pays. Your face, your name, your brand.",
     work: "Leadership, kids, performance, anything that needs energy. Dark, joyless workplaces will drain your light.",
     stop: "dimming yourself so others feel comfortable.",
+    day: "Show up as yourself and be seen. Joy is the plan today.",
   },
   20: {
     card: "Judgement",
@@ -215,6 +235,7 @@ export const ENERGY: Record<number, Energy> = {
     money: "Money follows your real calling. The safe job you hate costs more than it pays.",
     work: "Speaking, teaching, family or ancestral work, anything that wakes people up.",
     stop: "replaying the past and calling it reflection.",
+    day: "An old thing comes back for a second chance. Answer it honestly.",
   },
   21: {
     card: "The World",
@@ -225,6 +246,7 @@ export const ENERGY: Record<number, Energy> = {
     money: "Global, online, travel or wide-reach work. Think bigger than your postcode.",
     work: "International work, travel, big systems, anything that ties things together.",
     stop: "starting a new chapter before you finish this one.",
+    day: "Finish what's almost done. Closing a loop feels better than opening a new one.",
   },
   22: {
     card: "The Fool",
@@ -235,6 +257,7 @@ export const ENERGY: Record<number, Energy> = {
     money: "You spend like future you is rich. Future you would like a savings account.",
     work: "You shine at beginnings. Team up with someone who loves finishing.",
     stop: "calling it freedom when it's running away.",
+    day: "Try something new, small and a little silly. Look before you leap, then leap.",
   },
 };
 
