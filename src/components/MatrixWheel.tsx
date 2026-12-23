@@ -7,7 +7,24 @@ import Link from "next/link";
 import { ARCANA, MATRIX_PURPOSE, MATRIX_WHEEL } from "@/lib/meanings";
 
 // Destiny Matrix wheel: octagram of all points plus the 0–80 age line. Tap a point to read it.
-// Colours: Empress brand (templates.md). Silver hairline rings on obsidian; active point mauve stroke + oxblood fill (CSS).
+// Colours: Empress brand (templates.md), plus chakra colours (Shan, 2026-12-24): muted jewel tones, used ONLY in
+// this wheel and the chakra table below, nowhere else on the site. Number ink per colour is picked for WCAG AA
+// (checked: ivory on violet 4.6, indigo 5.9, oxblood 5.7; ink on sky 7.0, sage 5.0, butter 11.1, orange 4.6).
+// Sacral is #B9642F, a hair lighter than the asked #B5622E, which failed AA with both inks (3.4 / 4.4).
+const IVORY = "#E8E0D2", INK = "#0E0C0D";
+export const CHAKRA = [
+  { n: 7, name: "Sahasrara", en: "Crown", body: "head, brain, sleep", color: "#7B4F9E", ink: IVORY, phys: "A", energy: "B" },
+  { n: 6, name: "Ajna", en: "Third eye", body: "eyes, brow, headaches", color: "#3E4F8F", ink: IVORY, phys: "A1", energy: "B1" },
+  { n: 5, name: "Vishuddha", en: "Throat", body: "throat, neck, thyroid", color: "#6FA3B5", ink: INK, phys: "A2", energy: "B2" },
+  { n: 4, name: "Anahata", en: "Heart", body: "heart, lungs, arms", color: "#5E8C61", ink: INK, phys: "A3", energy: "B3" },
+  { n: 3, name: "Manipura", en: "Solar plexus", body: "stomach, digestion", color: "#D9C27A", ink: INK, phys: "E", energy: "E" },
+  { n: 2, name: "Svadhisthana", en: "Sacral", body: "lower belly, hips", color: "#B9642F", ink: INK, phys: "C2", energy: "D2" },
+  { n: 1, name: "Muladhara", en: "Root", body: "spine base, legs, bones", color: "#9E2A2B", ink: IVORY, phys: "C", energy: "D" },
+] as const;
+type Chakra = (typeof CHAKRA)[number];
+const CHAKRA_OF = {} as Partial<Record<MatrixKey, Chakra>>;
+for (const ch of CHAKRA) { CHAKRA_OF[ch.phys] = ch; CHAKRA_OF[ch.energy] = ch; }
+const red22 = (n: number) => { while (n > 22) n = String(n).split("").reduce((a, d) => a + Number(d), 0); return n; };
 
 const S = 640, c = 320, R = 214;
 const H = Math.SQRT1_2;
@@ -20,6 +37,8 @@ for (const k of Object.keys(DIR)) {
   P[`${k}1` as MatrixKey] = at(k, 0.78);
   P[`${k}2` as MatrixKey] = at(k, 0.58);
 }
+P.A3 = at("A", 0.38);
+P.B3 = at("B", 0.38);
 P.K = [(P.C2[0] + P.D2[0]) / 2, (P.C2[1] + P.D2[1]) / 2];
 P.money = [(P.C2[0] + P.K[0]) / 2, (P.C2[1] + P.K[1]) / 2];
 P.love = [(P.D2[0] + P.K[0]) / 2, (P.D2[1] + P.K[1]) / 2];
@@ -30,17 +49,21 @@ const RING = ["A", "F", "B", "G", "C", "H", "D", "I"] as const;
 
 type Look = { r: number; fill: string; stroke: string; ink: string; fs: number };
 const LOOK: Record<string, Look> = {
-  main: { r: 25, fill: "#3B131E", stroke: "#C9B8A3", ink: "#E8E0D2", fs: 22 },
-  center: { r: 33, fill: "#5A1A24", stroke: "#C9B8A3", ink: "#E8E0D2", fs: 28 },
-  corner: { r: 21, fill: "#0E0C0D", stroke: "#C9B8A3", ink: "#E8E0D2", fs: 18 },
-  mid: { r: 17, fill: "#0E0C0D", stroke: "#C9B8A333", ink: "#E8E0D2", fs: 15 },
-  inner: { r: 15, fill: "#0E0C0D", stroke: "#C9B8A333", ink: "#E8E0D2", fs: 14 },
-  lm: { r: 14, fill: "#0E0C0D", stroke: "#C9B8A3", ink: "#E8E0D2", fs: 13 },
+  main: { r: 25, fill: INK, stroke: IVORY, ink: IVORY, fs: 22 },
+  center: { r: 33, fill: INK, stroke: IVORY, ink: IVORY, fs: 28 },
+  corner: { r: 21, fill: INK, stroke: "#E8E0D2CC", ink: IVORY, fs: 18 },
+  mid: { r: 17, fill: INK, stroke: "#E8E0D266", ink: IVORY, fs: 15 },
+  inner: { r: 15, fill: INK, stroke: "#E8E0D266", ink: IVORY, fs: 14 },
+  lm: { r: 14, fill: INK, stroke: "#E8E0D299", ink: IVORY, fs: 13 },
 };
-const lookOf = (k: string): Look =>
-  "ABCD".includes(k) && k.length === 1 ? LOOK.main : k === "E" ? LOOK.center : "FGHI".includes(k) && k.length === 1 ? LOOK.corner
-  : k.endsWith("1") ? LOOK.mid : k.endsWith("2") ? LOOK.inner : LOOK.lm;
-const ORDER: MatrixKey[] = ["F1", "G1", "H1", "I1", "F2", "G2", "H2", "I2", "A1", "B1", "C1", "D1", "A2", "B2", "C2", "D2", "K", "money", "love", "F", "G", "H", "I", "A", "B", "C", "D", "E"];
+// Size by role; colour by chakra where the point has one (ivory outline on ink otherwise).
+const lookOf = (k: MatrixKey): Look & { ch?: Chakra } => {
+  const base = "ABCD".includes(k) && k.length === 1 ? LOOK.main : k === "E" ? LOOK.center : "FGHI".includes(k) && k.length === 1 ? LOOK.corner
+    : k.endsWith("1") ? LOOK.mid : LOOK.inner;
+  const l = k === "K" || k === "money" || k === "love" ? LOOK.lm : base, ch = CHAKRA_OF[k];
+  return ch ? { ...l, fill: ch.color, stroke: ch.color, ink: ch.ink, ch } : l;
+};
+const ORDER: MatrixKey[] = ["F1", "G1", "H1", "I1", "F2", "G2", "H2", "I2", "A1", "B1", "C1", "D1", "A2", "B2", "C2", "D2", "A3", "B3", "K", "money", "love", "F", "G", "H", "I", "A", "B", "C", "D", "E"];
 
 const fmtAge = (a: number) => String(+a.toFixed(2));
 
@@ -71,16 +94,22 @@ export default function MatrixWheel({ m, birthDate }: { m: FullMatrix; birthDate
     <div className="mx">
       <div className="mx-top">
         <svg className="mx-wheel" viewBox={`-24 -24 ${S + 48} ${S + 48}`} role="group" aria-label="Destiny Matrix wheel. Each point is a button.">
-          <circle cx={c} cy={c} r={RING_R} fill="none" stroke="#C9B8A3" />
-          <circle cx={c} cy={c} r={RING_R + 31} fill="none" stroke="#C9B8A3" strokeOpacity={0.5} />
-          <polygon points={oct} fill="none" stroke="#C9B8A333" />
-          <polygon points={sq(["F", "G", "H", "I"])} fill="none" stroke="#C9B8A3" />
-          <polygon points={sq(["A", "B", "C", "D"])} fill="none" stroke="#C9B8A3" />
-          <line x1={P.A[0]} y1={c} x2={P.C[0]} y2={c} stroke="#C9B8A333" />
-          <line x1={c} y1={P.B[1]} x2={c} y2={P.D[1]} stroke="#C9B8A333" />
-          <line x1={P.F[0]} y1={P.F[1]} x2={P.H[0]} y2={P.H[1]} stroke="#C9B8A333" strokeDasharray="3 5" />
-          <line x1={P.G[0]} y1={P.G[1]} x2={P.I[0]} y2={P.I[1]} stroke="#C9B8A333" strokeDasharray="3 5" />
-          <polyline points={sq(["C2", "K", "D2"])} fill="none" stroke="#C9B8A3" strokeOpacity={0.6} strokeDasharray="4 4" />
+          <defs>
+            <filter id="mx-glow" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="6" /></filter>
+          </defs>
+          <g stroke="#C9B8A3" fill="none">
+            <circle cx={c} cy={c} r={RING_R} strokeOpacity={0.35} />
+            <circle cx={c} cy={c} r={RING_R + 31} strokeOpacity={0.18} />
+            <polygon points={oct} strokeOpacity={0.14} />
+            <polygon points={sq(["F", "G", "H", "I"])} strokeOpacity={0.35} />
+            <polygon points={sq(["A", "B", "C", "D"])} strokeOpacity={0.35} />
+            <line x1={P.A[0]} y1={c} x2={P.C[0]} y2={c} strokeOpacity={0.14} />
+            <line x1={c} y1={P.B[1]} x2={c} y2={P.D[1]} strokeOpacity={0.14} />
+            <polyline points={sq(["C2", "K", "D2"])} strokeOpacity={0.35} strokeDasharray="4 4" />
+          </g>
+          {/* Generation lines: male (father's side, F to H) muted violet, female (mother's side, G to I) oxblood. */}
+          <line x1={P.F[0]} y1={P.F[1]} x2={P.H[0]} y2={P.H[1]} stroke="#7B4F9E" strokeOpacity={0.7} strokeWidth={1} />
+          <line x1={P.G[0]} y1={P.G[1]} x2={P.I[0]} y2={P.I[1]} stroke="#9E2A2B" strokeOpacity={0.8} strokeWidth={1} />
 
           {m.ages.map((s, i) => {
             if (s.point) {
@@ -92,7 +121,7 @@ export default function MatrixWheel({ m, birthDate }: { m: FullMatrix; birthDate
             return (
               <g key={i} className={`mx-pt${on ? " on" : ""}`} tabIndex={0} role="button" aria-label={`Age ${fmtAge(s.age)}: ${s.value}, ${arcanaName(s.value, "marseille")}${now ? ", your current age" : ""}`}
                 onClick={() => setPick({ kind: "age", i })} onKeyDown={(e) => onKey(e, { kind: "age", i })}>
-                <circle cx={x} cy={y} r={now ? 6 : 3} fill={now ? "#E8E0D2" : "#C9B8A3"} />
+                <circle cx={x} cy={y} r={now ? 6 : 3} fill={now ? IVORY : "#C9B8A3"} fillOpacity={now ? 1 : 0.6} />
                 <circle cx={tx} cy={ty} r={12} fill="transparent" />
                 <text x={tx} y={ty + 4} textAnchor="middle" className={now ? "mx-n now" : "mx-n"}>{s.value}</text>
               </g>
@@ -105,7 +134,8 @@ export default function MatrixWheel({ m, birthDate }: { m: FullMatrix; birthDate
               <g key={k} className={`mx-pt${on ? " on" : ""}`} tabIndex={0} role="button"
                 aria-label={`${MATRIX_WHEEL[k].label}: ${m.points[k]}, ${arcanaName(m.points[k], "marseille")}`}
                 onClick={() => setPick({ kind: "point", k })} onKeyDown={(e) => onKey(e, { kind: "point", k })}>
-                <circle className="mx-dot" cx={x} cy={y} r={l.r} fill={l.fill} stroke={l.stroke} strokeWidth={1.5} />
+                {l.ch && <circle cx={x} cy={y} r={l.r + 5} fill={l.ch.color} opacity={0.4} filter="url(#mx-glow)" className="mx-glow" />}
+                <circle className={l.ch ? "mx-dot ch" : "mx-dot"} cx={x} cy={y} r={l.r} fill={l.fill} stroke={l.stroke} strokeWidth={1.5} />
                 <text x={x} y={y + l.fs * 0.36} textAnchor="middle" fontSize={l.fs} fill={l.ink} className="mx-v">{m.points[k]}</text>
               </g>
             );
@@ -162,7 +192,43 @@ export default function MatrixWheel({ m, birthDate }: { m: FullMatrix; birthDate
           ))}
         </div>
       </div>
+      <ChakraTable m={m} />
       <p className="hint">The five main points (A to E) follow the standard method. The other points, especially love and money, are worked out differently by different schools.</p>
     </div>
+  );
+}
+
+// Physical and energy body chart: each chakra reads two points, physical from the horizontal line (A to C),
+// energy from the vertical line (B to D); emotions = both added. One common (Ladini-style) layout.
+function ChakraTable({ m }: { m: FullMatrix }) {
+  const rows = CHAKRA.map((ch) => { const p = m.points[ch.phys], e = m.points[ch.energy]; return { ch, p, e, em: red22(p + e) }; });
+  const sum = (f: (r: (typeof rows)[number]) => number) => red22(rows.reduce((a, r) => a + f(r), 0));
+  return (
+    <section className="mx-chakra">
+      <h3 className="mx-h">Physical &amp; Energy Body Chart</h3>
+      <p className="muted small">Each chakra reads two points of your matrix: physical from the left-to-right line, energy from the top-to-bottom line. Emotions is both added. This is one common layout; schools differ. For reflection, not medical advice.</p>
+      <div className="card table-wrap">
+        <table>
+          <thead><tr><th scope="col">Chakra</th><th scope="col">Physical</th><th scope="col">Energy</th><th scope="col">Emotions</th></tr></thead>
+          <tbody>
+            {rows.map(({ ch, p, e, em }) => (
+              <tr key={ch.n}>
+                <th scope="row">
+                  <span className="ck">
+                    <span className="ck-dot" style={{ background: ch.color, color: ch.ink, boxShadow: `0 0 14px ${ch.color}55` }} aria-hidden="true">{ch.n}</span>
+                    <span><strong>{ch.name}</strong><br /><span className="muted small">{ch.en} · {ch.body}</span></span>
+                  </span>
+                </th>
+                <td className="num">{p}</td><td className="num">{e}</td><td className="num">{em}</td>
+              </tr>
+            ))}
+            <tr className="ck-total">
+              <th scope="row">Total</th>
+              <td className="num">{sum((r) => r.p)}</td><td className="num">{sum((r) => r.e)}</td><td className="num">{sum((r) => r.em)}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
   );
 }

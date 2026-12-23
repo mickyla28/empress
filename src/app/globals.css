@@ -196,7 +196,7 @@ input[type="date"], input[type="time"] { color-scheme: dark; }
 .mx-n.now { fill: var(--bone); font-weight: 500; }
 .mx-pt { cursor: pointer; outline: none; }
 .mx-pt .mx-dot { transition: fill .15s var(--ease), stroke .15s var(--ease); }
-.mx-pt:hover .mx-dot, .mx-pt.on .mx-dot { stroke: var(--mauve); fill: var(--oxblood); }
+.mx-pt:hover .mx-dot:not(.ch), .mx-pt.on .mx-dot:not(.ch) { stroke: var(--mauve); fill: var(--oxblood); }
 .mx-pt:focus-visible .mx-dot { stroke: var(--mauve); stroke-dasharray: 4 3; }
 .mx-pt.on > circle:first-child:not(.mx-dot) { fill: var(--mauve); }
 .mx-detail { position: sticky; top: 92px; }
@@ -350,3 +350,14 @@ html[data-intro="seen"] .hero .intro, html[data-intro="seen"] .hz-stroke, html[d
     radial-gradient(ellipse 24% 16% at 58% 30%, rgba(90,26,36,.12), transparent 70%);
   animation: smoke 50s ease-in-out infinite alternate; }
 @keyframes smoke { from { transform: translate3d(-4%, 2%, 0) rotate(-3deg) scale(1); } to { transform: translate3d(4%, -3%, 0) rotate(4deg) scale(1.08); } }
+
+/* Chakra colours on the matrix wheel and chakra table only (Shan, 2026-12-24). Colours live in MatrixWheel.tsx. */
+.mx-wheel .mx-brush { fill: var(--bone); }
+.mx-age { fill-opacity: .7; }
+.mx-n { fill-opacity: .75; }
+.mx-glow { pointer-events: none; }
+.mx-pt:hover .mx-dot.ch, .mx-pt.on .mx-dot.ch { stroke: var(--bone); stroke-width: 3; }
+.mx-chakra { margin-top: 48px; }
+.ck { display: flex; gap: 14px; align-items: center; }
+.ck-dot { flex: none; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; font: 500 15px/1 var(--ui); }
+.ck-total th, .ck-total td { border-top: 1px solid rgba(201,184,163,.35); }

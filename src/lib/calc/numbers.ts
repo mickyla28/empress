@@ -50,11 +50,11 @@ export function birthCards(date: string) {
 // Full Destiny Matrix (Ladini octagram). Same A–E as matrix(); every other point is a sum of two
 // points, reduced to 1–22. Corners: F = A+B, G = B+C, H = C+D, I = D+A. On each line from an outer
 // point X to the center: X2 = X + E (inner), X1 = X + X2 (middle). Love/money line: K = C2 + D2,
-// money = C2 + K, love = D2 + K. Secondary points vary between schools; A–E don't.
+// money = C2 + K, love = D2 + K. Heart line (for the chakra chart): A3 = A2 + E, B3 = B2 + E. Secondary points vary between schools; A–E don't.
 export type MatrixKey =
   | "A" | "B" | "C" | "D" | "E" | "F" | "G" | "H" | "I"
   | `${"A" | "B" | "C" | "D" | "F" | "G" | "H" | "I"}${1 | 2}`
-  | "K" | "money" | "love";
+  | "A3" | "B3" | "K" | "money" | "love";
 export type FullMatrix = {
   points: Record<MatrixKey, number>;
   purposes: { sky: number; earth: number; personal: number; male: number; female: number; social: number; spiritual: number; planetary: number };
@@ -68,6 +68,8 @@ export function fullMatrix(date: string): FullMatrix {
     p[`${k}2`] = arcana(p[k] + E);
     p[`${k}1`] = arcana(p[k] + p[`${k}2`]);
   }
+  p.A3 = arcana(p.A2 + E);
+  p.B3 = arcana(p.B2 + E);
   p.K = arcana(p.C2 + p.D2);
   p.money = arcana(p.C2 + p.K);
   p.love = arcana(p.D2 + p.K);
