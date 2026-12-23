@@ -14,11 +14,11 @@ export default function Landing() {
     <main>
       <header className="wrap hero">
         <div>
-          <div className="wordmark">
-            <h1>Empress</h1>
-            <span className="hanzi" aria-hidden="true">女帝</span>
-          </div>
-          <p className="script">ancient grace, quiet power</p>
+          <h1 className="wordmark">Empress</h1>
+          <svg className="whiplash" viewBox="0 0 320 28" aria-hidden="true">
+            <path d="M2 14 C60 14 80 2 120 8 C150 13 140 24 160 24 C180 24 170 13 200 8 C240 2 260 14 318 14" />
+            <circle cx="160" cy="24" r="3" />
+          </svg>
           <p className="lede">Your stars, numbers and arcana, read together in one quiet place.</p>
           <div className="row">
             <Link className="btn fill" href="/start">Start a reading</Link>
