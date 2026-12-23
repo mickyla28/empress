@@ -201,7 +201,7 @@ theme: {
   <div class="wordmark">
     <h1>Empress</h1><span class="hanzi">女帝</span>
   </div>
-  <p class="script">ancient grace, quiet power</p>
+  <p class="script">the numbers already know.</p>
 </header>
 ```
 ```css

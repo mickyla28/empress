@@ -30,12 +30,12 @@ const RING = ["A", "F", "B", "G", "C", "H", "D", "I"] as const;
 
 type Look = { r: number; fill: string; stroke: string; ink: string; fs: number };
 const LOOK: Record<string, Look> = {
-  main: { r: 25, fill: "#3E3239", stroke: "#A9A49C", ink: "#EDE6D8", fs: 22 },
-  center: { r: 33, fill: "#5C2A33", stroke: "#B79AA8", ink: "#EDE6D8", fs: 28 },
-  corner: { r: 21, fill: "#16121A", stroke: "#A9A49C", ink: "#EDE6D8", fs: 18 },
-  mid: { r: 17, fill: "#16121A", stroke: "#34303A", ink: "#EDE6D8", fs: 15 },
-  inner: { r: 15, fill: "#16121A", stroke: "#34303A", ink: "#EDE6D8", fs: 14 },
-  lm: { r: 14, fill: "#16121A", stroke: "#B79AA8", ink: "#EDE6D8", fs: 13 },
+  main: { r: 25, fill: "#3B131E", stroke: "#C9B8A3", ink: "#E8E0D2", fs: 22 },
+  center: { r: 33, fill: "#5A1A24", stroke: "#C9B8A3", ink: "#E8E0D2", fs: 28 },
+  corner: { r: 21, fill: "#0E0C0D", stroke: "#C9B8A3", ink: "#E8E0D2", fs: 18 },
+  mid: { r: 17, fill: "#0E0C0D", stroke: "#C9B8A333", ink: "#E8E0D2", fs: 15 },
+  inner: { r: 15, fill: "#0E0C0D", stroke: "#C9B8A333", ink: "#E8E0D2", fs: 14 },
+  lm: { r: 14, fill: "#0E0C0D", stroke: "#C9B8A3", ink: "#E8E0D2", fs: 13 },
 };
 const lookOf = (k: string): Look =>
   "ABCD".includes(k) && k.length === 1 ? LOOK.main : k === "E" ? LOOK.center : "FGHI".includes(k) && k.length === 1 ? LOOK.corner
@@ -71,16 +71,16 @@ export default function MatrixWheel({ m, birthDate }: { m: FullMatrix; birthDate
     <div className="mx">
       <div className="mx-top">
         <svg className="mx-wheel" viewBox={`-24 -24 ${S + 48} ${S + 48}`} role="group" aria-label="Destiny Matrix wheel. Each point is a button.">
-          <circle cx={c} cy={c} r={RING_R} fill="none" stroke="#A9A49C" />
-          <circle cx={c} cy={c} r={RING_R + 31} fill="none" stroke="#A9A49C" strokeOpacity={0.5} />
-          <polygon points={oct} fill="none" stroke="#3A3532" />
-          <polygon points={sq(["F", "G", "H", "I"])} fill="none" stroke="#A9A49C" />
-          <polygon points={sq(["A", "B", "C", "D"])} fill="none" stroke="#A9A49C" />
-          <line x1={P.A[0]} y1={c} x2={P.C[0]} y2={c} stroke="#3A3532" />
-          <line x1={c} y1={P.B[1]} x2={c} y2={P.D[1]} stroke="#3A3532" />
-          <line x1={P.F[0]} y1={P.F[1]} x2={P.H[0]} y2={P.H[1]} stroke="#3A3532" strokeDasharray="3 5" />
-          <line x1={P.G[0]} y1={P.G[1]} x2={P.I[0]} y2={P.I[1]} stroke="#3A3532" strokeDasharray="3 5" />
-          <polyline points={sq(["C2", "K", "D2"])} fill="none" stroke="#B79AA8" strokeOpacity={0.6} strokeDasharray="4 4" />
+          <circle cx={c} cy={c} r={RING_R} fill="none" stroke="#C9B8A3" />
+          <circle cx={c} cy={c} r={RING_R + 31} fill="none" stroke="#C9B8A3" strokeOpacity={0.5} />
+          <polygon points={oct} fill="none" stroke="#C9B8A333" />
+          <polygon points={sq(["F", "G", "H", "I"])} fill="none" stroke="#C9B8A3" />
+          <polygon points={sq(["A", "B", "C", "D"])} fill="none" stroke="#C9B8A3" />
+          <line x1={P.A[0]} y1={c} x2={P.C[0]} y2={c} stroke="#C9B8A333" />
+          <line x1={c} y1={P.B[1]} x2={c} y2={P.D[1]} stroke="#C9B8A333" />
+          <line x1={P.F[0]} y1={P.F[1]} x2={P.H[0]} y2={P.H[1]} stroke="#C9B8A333" strokeDasharray="3 5" />
+          <line x1={P.G[0]} y1={P.G[1]} x2={P.I[0]} y2={P.I[1]} stroke="#C9B8A333" strokeDasharray="3 5" />
+          <polyline points={sq(["C2", "K", "D2"])} fill="none" stroke="#C9B8A3" strokeOpacity={0.6} strokeDasharray="4 4" />
 
           {m.ages.map((s, i) => {
             if (s.point) {
@@ -92,7 +92,7 @@ export default function MatrixWheel({ m, birthDate }: { m: FullMatrix; birthDate
             return (
               <g key={i} className={`mx-pt${on ? " on" : ""}`} tabIndex={0} role="button" aria-label={`Age ${fmtAge(s.age)}: ${s.value}, ${arcanaName(s.value, "marseille")}${now ? ", your current age" : ""}`}
                 onClick={() => setPick({ kind: "age", i })} onKeyDown={(e) => onKey(e, { kind: "age", i })}>
-                <circle cx={x} cy={y} r={now ? 6 : 3} fill={now ? "#EDE6D8" : "#B79AA8"} />
+                <circle cx={x} cy={y} r={now ? 6 : 3} fill={now ? "#E8E0D2" : "#C9B8A3"} />
                 <circle cx={tx} cy={ty} r={12} fill="transparent" />
                 <text x={tx} y={ty + 4} textAnchor="middle" className={now ? "mx-n now" : "mx-n"}>{s.value}</text>
               </g>

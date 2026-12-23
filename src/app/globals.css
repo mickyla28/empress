@@ -1,10 +1,11 @@
-/* Empress brand (templates.md, Shan 2026-12-13). Dark Zen for layout, ornament as accent.
-   Contrast (checked 2026-12-24): bone on base #16121A 14.9:1, on cards #1E1E24 13.4:1, on hero glow #2D142C 13.6:1;
-   silver 7.5 / 6.7 / 6.8; mauve 7.2 / 6.5 / 6.6; bone on oxblood 9.2:1. Never pure white. */
+/* Empress look (Shan, 2026-12-24): Dark Zen base, Dark Nouveau ornament, Sade warmth and grain.
+   Palette only: ink #0E0C0D, charcoal #1F1C1D, burgundy #5A1A24 / #3B131E, ivory #E8E0D2, oatmeal #C9B8A3, cognac #6B3E26 (rare).
+   Contrast (checked): ivory on ink 14.9:1, on charcoal 12.9:1, on burgundy 10:1; oatmeal on ink 10.1:1, on charcoal 8.8:1,
+   on burgundy 6.8:1; ink on ivory (shoji section) 14.9:1. No gold, no purple, no bright colours. */
 :root {
   color-scheme: dark;
-  --obsidian: #16121A; --raised: #1E1E24; --glow: #2D142C; --bone: #EDE6D8; --plum: #3E3239; --mauve: #B79AA8; --oxblood: #5C2A33;
-  --silver: #A9A49C; --bronze: #7A5A43; --moss: #4C5638; --hairline: #34303A; --rice: #D9D2C0;
+  --obsidian: #0E0C0D; --raised: #1F1C1D; --glow: #3B131E; --bone: #E8E0D2; --plum: #3B131E; --mauve: #C9B8A3; --oxblood: #5A1A24;
+  --silver: #C9B8A3; --bronze: #6B3E26; --hairline: rgba(201,184,163,.18); --rice: #E8E0D2;
   --bg: var(--obsidian); --panel: var(--raised); --line: var(--hairline); --accent: var(--mauve);
   --text: var(--bone); --muted: var(--silver); --faint: var(--silver); --field: var(--silver);
   --radius: 2px; --arch: 999px 999px 2px 2px;
@@ -19,8 +20,9 @@
 html { scroll-behavior: smooth; }
 body {
   margin: 0; color: var(--text);
-  /* Cool plum-black base, dark vignette at the edges, ~3% film grain (Shan, 2026-12-24). Fixed so it stays put while scrolling. */
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.028'/%3E%3C/svg%3E"), radial-gradient(ellipse 120% 90% at 50% 40%, transparent 55%, rgba(4,2,6,.55) 100%) fixed, var(--bg); font: 300 17px/1.65 var(--body); overflow-x: clip; min-height: 100vh;
+  /* Ink base with a dark vignette at the edges. Grain sits on a separate overlay (body::after). */
+  background: radial-gradient(ellipse 120% 90% at 50% 40%, transparent 55%, rgba(0,0,0,.55) 100%) fixed, var(--bg);
+  font: 300 17px/1.65 var(--body); overflow-x: clip; min-height: 100vh;
   display: flex; flex-direction: column;
 }
 body > main { flex: 1; }
@@ -39,7 +41,7 @@ p { margin: 0 0 12px; max-width: 68ch; }
 .wrap { width: 100%; max-width: 1280px; margin: 0 auto; padding: 0 80px; }
 .row { display: flex; gap: 14px; flex-wrap: wrap; align-items: center; }
 
-.nav { position: sticky; top: 0; z-index: 5; background: rgba(22,18,26,.92); backdrop-filter: blur(8px); border-bottom: 1px solid var(--silver); }
+.nav { position: sticky; top: 0; z-index: 5; background: rgba(14,12,13,.88); backdrop-filter: blur(8px); border-bottom: 1px solid rgba(201,184,163,.22); }
 .nav .wrap { transition: height .25s var(--ease); }
 .nav .logo { transition: font-size .25s var(--ease); }
 .scrolled .nav .wrap { height: 54px; }
@@ -51,14 +53,14 @@ p { margin: 0 0 12px; max-width: 68ch; }
 .logo { font-family: var(--brush) !important; font-size: 28px !important; letter-spacing: .08em !important; text-transform: none !important; color: var(--bone) !important; text-decoration: none; }
 
 .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 28px; border-radius: var(--radius); border: 1px solid var(--silver); background: transparent; color: var(--bone); text-decoration: none; font: 500 15px var(--ui); letter-spacing: .02em; cursor: pointer; transition: background-color .2s var(--ease), border-color .2s var(--ease), color .2s var(--ease); }
-.btn:hover { border-color: var(--bone); background: rgba(237,230,216,.06); }
+.btn:hover { border-color: var(--bone); background: rgba(232,224,210,.06); }
 .btn.fill { background: var(--oxblood); border-color: var(--oxblood); color: var(--bone); }
-.btn.fill:hover { border-color: var(--mauve); background: #6a3240; }
+.btn.fill:hover { border-color: var(--mauve); background: #3B131E; }
 .btn:active { transform: translateY(1px); }
 .btn:disabled { opacity: .6; cursor: wait; }
 :focus-visible { outline: 1px solid var(--mauve); outline-offset: 3px; }
 
-.card { background: var(--panel); border: 1px solid rgba(169,164,156,.10); border-radius: var(--radius); padding: 28px; transition: border-color .25s var(--ease); }
+.card { background: var(--panel); border: 1px solid rgba(201,184,163,.10); border-radius: var(--radius); padding: 28px; transition: border-color .25s var(--ease); }
 .sgrid .card:hover, .pcard:hover { border-color: var(--silver); }
 /* Arch card: the signature shape */
 .arch { border-radius: var(--arch); border: 1px solid var(--silver); padding: 72px 28px 28px; min-height: 260px; display: flex; flex-direction: column; justify-content: flex-end; gap: 6px; }
@@ -71,14 +73,11 @@ p { margin: 0 0 12px; max-width: 68ch; }
 .hero .script { margin-top: 22px; }
 .hero .lede { font-size: 18px; margin: 22px 0 36px; max-width: 34ch; }
 .hero .row { justify-content: center; }
-/* Hero glow: deep plum behind the text, fading to the base. One plum wisp drifts slowly inside it. No green. */
-.mist { position: absolute; inset: 0; z-index: 0; pointer-events: none; background: radial-gradient(ellipse 55% 60% at 50% 48%, var(--glow) 0%, rgba(45,20,44,.55) 45%, transparent 75%); }
-.mist span { position: absolute; border-radius: 50%; filter: blur(50px); will-change: transform; }
-.mist span:nth-child(1) { width: 46%; height: 42%; left: 22%; top: 22%; background: radial-gradient(closest-side, rgba(74,37,69,.45), transparent); animation: mist-a 60s ease-in-out infinite alternate; }
-.mist span:nth-child(2) { width: 38%; height: 34%; left: 42%; top: 40%; background: radial-gradient(closest-side, rgba(45,20,44,.6), transparent); animation: mist-b 80s ease-in-out infinite alternate; }
-.mist span:nth-child(3) { display: none; }
-@keyframes mist-a { to { transform: translate(10%, -6%) scale(1.12); } }
-@keyframes mist-b { to { transform: translate(-12%, 6%) scale(1.1); } }
+/* Hero: paper-lantern glow (light only, no shape): warm oatmeal core into burgundy, breathing slowly. */
+.mist { position: absolute; inset: 0; z-index: 0; pointer-events: none; background: radial-gradient(ellipse 34% 40% at 50% 46%, rgba(201,184,163,.11) 0%, rgba(90,26,36,.30) 38%, rgba(59,19,30,.20) 60%, transparent 80%); }
+.mist span { position: absolute; left: 30%; top: 22%; width: 40%; height: 50%; border-radius: 50%; filter: blur(60px); background: radial-gradient(closest-side, rgba(201,184,163,.08), transparent); animation: lantern 9s ease-in-out infinite alternate; }
+.mist span + span { display: none; }
+@keyframes lantern { from { opacity: .6; transform: scale(.96); } to { opacity: 1; transform: scale(1.04); } }
 .lede { color: var(--silver); font-size: 18px; }
 
 .band { padding: 80px 0; border-top: 1px solid var(--line); }
@@ -89,11 +88,11 @@ p { margin: 0 0 12px; max-width: 68ch; }
 .sgrid { list-style: none; padding: 0; margin: 40px 0 0; display: grid; gap: 24px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); }
 
 /* Shoji: light section on rice paper with a lattice */
-.light { background: var(--rice) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='160'%3E%3Cpath d='M0 .5H120M.5 0V160' stroke='%2316121A' stroke-opacity='.14'/%3E%3C/svg%3E"); color: var(--obsidian); border-top: 0; }
-.light .lede, .light .label, .light .muted { color: #45403b; } /* 6.6:1 on rice paper */
+.light { background: var(--rice) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='160'%3E%3Cpath d='M0 .5H120M.5 0V160' stroke='%230E0C0D' stroke-opacity='.14'/%3E%3C/svg%3E"); color: var(--obsidian); border-top: 0; }
+.light .lede, .light .label, .light .muted { color: rgba(14,12,13,.78); } /* 8.5:1 on ivory */
 .light .lede { font-weight: 400; }
 .light .sh .k { border-color: var(--obsidian); color: var(--oxblood); }
-.light .card { background: rgba(237,230,216,.82); border: 1px solid rgba(14,13,12,.35); }
+.light .card { background: rgba(232,224,210,.82); border: 1px solid rgba(14,13,12,.35); }
 .light .sgrid .card:hover { border-color: var(--obsidian); }
 .light .arch-k { border-color: var(--obsidian); color: var(--oxblood); }
 
@@ -103,7 +102,7 @@ label { display: grid; gap: 8px; font: 500 15px var(--ui); color: var(--silver);
 input, select { font: 300 16px var(--body); letter-spacing: 0; text-transform: none; color: var(--bone); background: var(--obsidian); border: 1px solid var(--hairline); border-bottom-color: var(--silver); border-radius: var(--radius); min-height: 48px; padding: 0 14px; width: 100%; transition: border-color .2s var(--ease); }
 input:hover, select:hover { border-color: var(--silver); }
 input:focus, select:focus { outline: 1px solid var(--mauve); outline-offset: 0; border-color: var(--mauve); }
-input::placeholder { color: #8a857e; }
+input::placeholder { color: rgba(201,184,163,.62); }
 input[type="date"], input[type="time"] { color-scheme: dark; }
 .err { color: #E3A3A9; font: 14px var(--ui); margin: 0; } /* error/success keep their own colours */
 .ok { color: #B9C79A; font: 14px var(--ui); margin: 0; }
@@ -170,7 +169,7 @@ input[type="date"], input[type="time"] { color-scheme: dark; }
 .prose p:last-child { margin-bottom: 0; }
 .table-wrap { padding: 8px 0; overflow-x: auto; }
 .table-wrap table { width: 100%; border-collapse: collapse; font-size: 15px; }
-.table-wrap th, .table-wrap td { text-align: left; vertical-align: top; padding: 12px 22px; border-bottom: 1px solid rgba(169,164,156,.22); }
+.table-wrap th, .table-wrap td { text-align: left; vertical-align: top; padding: 12px 22px; border-bottom: 1px solid rgba(201,184,163,.22); }
 .table-wrap tr:last-child th, .table-wrap tr:last-child td { border-bottom: 0; }
 .table-wrap thead th { font: 500 14px var(--ui); color: var(--faint); }
 .table-wrap tbody th { font-weight: 500; white-space: nowrap; }
@@ -178,7 +177,7 @@ input[type="date"], input[type="time"] { color-scheme: dark; }
 .rsec .sgrid.two { margin-top: 20px; }
 .small-btn { min-height: 44px; padding: 0 18px; font-size: 14px; margin-top: 12px; border-radius: var(--radius); border: 1px solid var(--silver); background: transparent; color: var(--bone); font-family: var(--ui); cursor: pointer; }
 .alist { list-style: none; margin: 0; padding: 6px 0; display: grid; }
-.aline { padding: 14px 26px; border-bottom: 1px solid rgba(169,164,156,.22); }
+.aline { padding: 14px 26px; border-bottom: 1px solid rgba(201,184,163,.22); }
 .aline:last-child { border-bottom: 0; }
 .aline p { margin: 0 0 4px; }
 .fix { color: var(--text); }
@@ -228,8 +227,8 @@ input[type="date"], input[type="time"] { color-scheme: dark; }
 @media (max-width: 900px) { .light::after { width: 70%; opacity: .2; } }
 
 /* Landing: what's in a reading, as an editorial list (not icon cards). Brush char sits on the same left line as the section mark. */
-.read-list { list-style: none; padding: 0; margin: 40px 0 0; border-top: 1px solid rgba(169,164,156,.22); }
-.read-list li { display: grid; grid-template-columns: 56px minmax(0, 14rem) minmax(0, 1fr); gap: 8px 22px; align-items: baseline; padding: 28px 0; border-bottom: 1px solid rgba(169,164,156,.22); }
+.read-list { list-style: none; padding: 0; margin: 40px 0 0; border-top: 1px solid rgba(201,184,163,.22); }
+.read-list li { display: grid; grid-template-columns: 56px minmax(0, 14rem) minmax(0, 1fr); gap: 8px 22px; align-items: baseline; padding: 28px 0; border-bottom: 1px solid rgba(201,184,163,.22); }
 .read-list .brush { font-size: 32px; line-height: 1; color: var(--mauve); text-align: center; }
 .read-list p { margin: 0; }
 .read-cta { margin-top: 36px; }
@@ -265,3 +264,40 @@ input[type="date"], input[type="time"] { color-scheme: dark; }
 .hook.small { font-size: 16px; }
 .card.stop { border-left: 3px solid var(--oxblood); padding: 16px 20px; margin-top: 20px; }
 .doc h3.mt, h3.mt { margin-top: 1.4em; }
+
+/* ===== Moodboard pass (Shan, 2026-12-24) ===== */
+/* Film grain over everything, like a 90s photo. Above content, never catches clicks. */
+body::after { content: ""; position: fixed; inset: 0; z-index: 40; pointer-events: none; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .91 0 0 0 0 .88 0 0 0 0 .82 0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.05'/%3E%3C/svg%3E"); }
+
+/* Shoji window shadow behind every page (ShojiShade.tsx): drifts across slowly, the branch sways. */
+.shoji-shade { position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; }
+.shoji-shade svg { position: absolute; top: -5%; left: -10%; width: 120%; height: 110%; animation: shoji-drift 140s ease-in-out infinite alternate; }
+.ss-branch { transform-box: view-box; transform-origin: 1240px 980px; animation: sway 22s ease-in-out infinite alternate; }
+@keyframes shoji-drift { to { transform: translateX(8%); } }
+@keyframes sway { from { transform: rotate(-1.2deg); } to { transform: rotate(1.4deg); } }
+
+/* Folding fan behind the hero, partly off screen, very low contrast (Fan.tsx). */
+.hero .fan { position: absolute; z-index: 0; right: -16%; bottom: -14%; width: min(1100px, 86vw); height: auto; opacity: .45; transform: rotate(-14deg); pointer-events: none; }
+@media (max-width: 900px) { .hero .fan { right: -40%; bottom: -8%; width: 130vw; opacity: .6; } }
+
+/* Iron scroll ornament on section dividers. */
+.band { border-top: 0; position: relative; }
+.band::before { content: ""; position: absolute; left: 0; right: 0; top: -12px; height: 24px; pointer-events: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='24' viewBox='0 0 300 24' fill='none' stroke='%23C9B8A3' stroke-opacity='.5' stroke-width='1.3' stroke-linecap='round'%3E%3Cpath d='M157 12 C172 12 178 5 192 5 C206 5 209 17 199 18 C191 19 189 10 196 10 M192 5 C214 5 222 12 300 12 M163 12 C170 16 176 19 184 19'/%3E%3Cpath transform='translate(300 0) scale(-1 1)' d='M157 12 C172 12 178 5 192 5 C206 5 209 17 199 18 C191 19 189 10 196 10 M192 5 C214 5 222 12 300 12 M163 12 C170 16 176 19 184 19'/%3E%3Cpath d='M150 6 L156 12 L150 18 L144 12 Z' fill='%23C9B8A3' fill-opacity='.35'/%3E%3C/svg%3E") center / 300px 24px no-repeat,
+    linear-gradient(to right, transparent 4%, rgba(201,184,163,.22) 20%, rgba(201,184,163,.22) calc(50% - 150px), transparent calc(50% - 150px), transparent calc(50% + 150px), rgba(201,184,163,.22) calc(50% + 150px), rgba(201,184,163,.22) 80%, transparent 96%) center / 100% 1px no-repeat; }
+.band.light::before { display: none; }
+
+/* Black iron curls in card corners; arch cards keep only the bottom two (the top is the arch). */
+.card { background-color: var(--panel); }
+.card:not(.arch) { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='34' height='34' viewBox='0 0 34 34' fill='none' stroke='%23C9B8A3' stroke-opacity='.32' stroke-width='1.4' stroke-linecap='round'%3E%3Cpath transform='rotate(0 17 17)' d='M2 32 V15 C2 7 7 2 15 2 H32 M8 27 C8 15 15 8 27 8 C31 8 32 13 28 13 C25 13 25 10 27 10 M8 27 C8 29 6 30 5 28'/%3E%3C/svg%3E"), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='34' height='34' viewBox='0 0 34 34' fill='none' stroke='%23C9B8A3' stroke-opacity='.32' stroke-width='1.4' stroke-linecap='round'%3E%3Cpath transform='rotate(90 17 17)' d='M2 32 V15 C2 7 7 2 15 2 H32 M8 27 C8 15 15 8 27 8 C31 8 32 13 28 13 C25 13 25 10 27 10 M8 27 C8 29 6 30 5 28'/%3E%3C/svg%3E"), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='34' height='34' viewBox='0 0 34 34' fill='none' stroke='%23C9B8A3' stroke-opacity='.32' stroke-width='1.4' stroke-linecap='round'%3E%3Cpath transform='rotate(180 17 17)' d='M2 32 V15 C2 7 7 2 15 2 H32 M8 27 C8 15 15 8 27 8 C31 8 32 13 28 13 C25 13 25 10 27 10 M8 27 C8 29 6 30 5 28'/%3E%3C/svg%3E"), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='34' height='34' viewBox='0 0 34 34' fill='none' stroke='%23C9B8A3' stroke-opacity='.32' stroke-width='1.4' stroke-linecap='round'%3E%3Cpath transform='rotate(270 17 17)' d='M2 32 V15 C2 7 7 2 15 2 H32 M8 27 C8 15 15 8 27 8 C31 8 32 13 28 13 C25 13 25 10 27 10 M8 27 C8 29 6 30 5 28'/%3E%3C/svg%3E"); background-position: 5px 5px, calc(100% - 5px) 5px, calc(100% - 5px) calc(100% - 5px), 5px calc(100% - 5px); background-repeat: no-repeat; background-size: 22px 22px; }
+.card.arch { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='34' height='34' viewBox='0 0 34 34' fill='none' stroke='%23C9B8A3' stroke-opacity='.32' stroke-width='1.4' stroke-linecap='round'%3E%3Cpath transform='rotate(180 17 17)' d='M2 32 V15 C2 7 7 2 15 2 H32 M8 27 C8 15 15 8 27 8 C31 8 32 13 28 13 C25 13 25 10 27 10 M8 27 C8 29 6 30 5 28'/%3E%3C/svg%3E"), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='34' height='34' viewBox='0 0 34 34' fill='none' stroke='%23C9B8A3' stroke-opacity='.32' stroke-width='1.4' stroke-linecap='round'%3E%3Cpath transform='rotate(270 17 17)' d='M2 32 V15 C2 7 7 2 15 2 H32 M8 27 C8 15 15 8 27 8 C31 8 32 13 28 13 C25 13 25 10 27 10 M8 27 C8 29 6 30 5 28'/%3E%3C/svg%3E"); background-position: calc(100% - 6px) calc(100% - 6px), 6px calc(100% - 6px); background-repeat: no-repeat; background-size: 22px 22px; }
+.light .card { background-image: none; }
+
+/* Animal print: tiny accent only. A thin zebra edge appears under a card on hover. */
+.card:not(.mx-detail) { position: relative; }
+.card::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 3px; background: url(/patterns/zebra.webp) 0 50% / auto 26px repeat-x; opacity: 0; transition: opacity .3s var(--ease); pointer-events: none; }
+.card:hover::after { opacity: .8; }
+.zebra { height: 6px; background-size: auto 26px; opacity: .85; }
+.foot { border-top: 1px solid rgba(107,62,38,.5); } /* cognac, the one rare accent */
+@media (prefers-reduced-motion: reduce) { .shoji-shade svg, .ss-branch, .mist span { animation: none !important; } }
+.card.stop { background-image: none; }

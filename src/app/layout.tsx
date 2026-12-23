@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Ma_Shan_Zheng, ZCOOL_XiaoWei, Zen_Kaku_Gothic_New, Pinyon_Script } from "next/font/google";
 import { Suspense } from "react";
 import Motion from "@/components/Motion";
+import ShojiShade from "@/components/ShojiShade";
 import "./globals.css";
 
 const brush = Ma_Shan_Zheng({ weight: "400", preload: false, variable: "--f-brush", display: "swap" });
@@ -20,6 +21,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
   return (
     <html lang="en" className={`${brush.variable} ${head.variable} ${body.variable} ${script.variable}`}>
       <body>
+        <ShojiShade />
         <nav className="nav">
           <div className="wrap">
             <Link href="/" className="logo">Empress</Link>

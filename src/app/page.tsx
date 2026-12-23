@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Fan from "@/components/Fan";
 
 // What a reading actually contains, in plain words. A list, not a row of icon cards (docs/template.md).
 const SYSTEMS = [
@@ -12,11 +13,12 @@ export default function Landing() {
   return (
     <main>
       <header className="hero">
-        <div className="mist" aria-hidden="true"><span /><span /><span /></div>
+        <div className="mist" aria-hidden="true"><span /></div>
+        <Fan />
         <div className="wrap hero-in">
           <h1 className="wordmark">Empress</h1>
           <span className="hanzi" aria-hidden="true">女帝</span>
-          <p className="script">ancient grace, quiet power</p>
+          <p className="script">the numbers already know.</p>
           <p className="lede">Your stars, numbers and arcana, read together in one quiet place.</p>
           <div className="row">
             <Link className="btn fill" href="/start">Start a reading</Link>

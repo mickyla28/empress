@@ -5,7 +5,7 @@ import { ImageResponse } from "next/og";
 
 // 1080×1920 story images (Instagram/TikTok). Empress brand: obsidian, bone, silver arch, mauve, oxblood.
 // Never put birth dates, times or places on a card.
-const C = { bg: "#16121A", bone: "#EDE6D8", plum: "#3E3239", mauve: "#B79AA8", ox: "#5C2A33", silver: "#A9A49C" };
+const C = { bg: "#0E0C0D", bone: "#E8E0D2", plum: "#1F1C1D", mauve: "#C9B8A3", ox: "#5A1A24", silver: "#C9B8A3" };
 const font = (f: string) => readFile(join(process.cwd(), "assets/fonts", f));
 
 export type StoryRow = { label: string; value: string; note?: string };
@@ -24,9 +24,9 @@ export async function storyImage({ kicker, title, rows, footer, mark, site, quot
         <div style={{ marginTop: 64, flex: 1, width: "100%", display: "flex", flexDirection: "column", alignItems: "center", border: `2px solid ${C.silver}`, borderRadius: "460px 460px 4px 4px", padding: "150px 64px 64px" }}>
           <span style={{ fontSize: 34, color: C.mauve, fontWeight: 500 }}>{kicker}</span>
           <span style={{ fontFamily: "Zcool", fontSize: title.length > 18 ? 76 : 96, marginTop: 16, textAlign: "center", lineHeight: 1.1 }}>{title}</span>
-          <div style={{ display: "flex", flexDirection: "column", width: "100%", marginTop: 56, borderTop: "1px solid rgba(169,164,156,.35)" }}>
+          <div style={{ display: "flex", flexDirection: "column", width: "100%", marginTop: 56, borderTop: "1px solid rgba(201,184,163,.35)" }}>
             {rows.map((r) => (
-              <div key={r.label} style={{ display: "flex", flexDirection: "column", padding: "26px 8px", borderBottom: "1px solid rgba(169,164,156,.35)" }}>
+              <div key={r.label} style={{ display: "flex", flexDirection: "column", padding: "26px 8px", borderBottom: "1px solid rgba(201,184,163,.35)" }}>
                 <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline" }}>
                   <span style={{ fontSize: 30, color: C.silver }}>{r.label}</span>
                   <span style={{ fontFamily: "Zcool", fontSize: 48 }}>{r.value}</span>
