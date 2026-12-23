@@ -1,6 +1,7 @@
 import "server-only";
 import { GENERATIONAL, placidusHouse, signOf, type Body, type Sign } from "@/lib/calc/astro";
-import { dateNumbers, matrix } from "@/lib/calc/numbers";
+import { dateNumbers, fullMatrix, matrix } from "@/lib/calc/numbers";
+import { encodeShare } from "@/lib/share";
 import { SIGN } from "@/lib/meanings";
 import { chart } from "@/lib/report";
 import type { BirthInput } from "@/lib/birth";
@@ -27,7 +28,13 @@ export type Compat = {
   overlays: { who: "a" | "b"; body: Body; house: number }[]; // who's planet lands in the other's house
   coupleCenter: number;
   moonUncertain: boolean;
+  matrix: { key: MatrixRow; a: number; b: number; together: number }[];
+  share: string; // results-only code for /c/[code]
 };
+
+// Side-by-side Destiny Matrix: each person's point, and the couple point (both added, reduced to 1–22).
+const MATRIX_ROWS = ["A", "B", "C", "D", "E", "love", "money"] as const;
+export type MatrixRow = (typeof MATRIX_ROWS)[number];
 
 const digitsSum = (n: number) => String(n).split("").reduce((x, c) => x + Number(c), 0);
 const arcana = (n: number) => { while (n > 22) n = digitsSum(n); return n; };
@@ -78,12 +85,24 @@ export function buildCompat(A: BirthInput, B: BirthInput, labels: [string, strin
     label, sun: signOf(c.p.Sun), moon: signOf(c.p.Moon), rising: c.h ? signOf(c.h.asc) : null,
     lifePath: dateNumbers(b.birth_date).lifePath, timeKnown: c.timeKnown,
   });
+  const fa = fullMatrix(A.birth_date).points, fb = fullMatrix(B.birth_date).points;
+  const pa2 = person(ca, A, labels[0]), pb2 = person(cb, B, labels[1]);
+  const best = aspects.slice(0, 12);
+  const coupleCenter = arcana(s1 + s2 + s3 + s4);
+  const link = (x: Aspect) => ({ a: x.a, b: x.b, kind: x.name as "conjunct" });
+  const share = encodeShare({
+    names: [labels[0], labels[1]], sun: [pa2.sun, pb2.sun], moon: [pa2.moon, pb2.moon], rising: [pa2.rising, pb2.rising],
+    lifePath: [pa2.lifePath, pb2.lifePath], center: coupleCenter,
+    easy: best.filter((x) => x.kind === "easy").slice(0, 3).map(link), tricky: best.filter((x) => x.kind === "tricky").slice(0, 2).map(link),
+  });
   return {
-    a: person(ca, A, labels[0]), b: person(cb, B, labels[1]),
+    matrix: MATRIX_ROWS.map((key) => ({ key, a: fa[key], b: fb[key], together: arcana(fa[key] + fb[key]) })),
+    share,
+    a: pa2, b: pb2,
     elements: { a: ea, b: eb, shared },
-    aspects: aspects.slice(0, 12),
+    aspects: best,
     overlays,
-    coupleCenter: arcana(s1 + s2 + s3 + s4),
+    coupleCenter,
     moonUncertain: !ca.timeKnown || !cb.timeKnown,
   };
 }

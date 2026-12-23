@@ -63,7 +63,7 @@ export default function ReadingView() {
   return (
     <>
       <DetailsCard name={d.full_name} date={d.birth_date} time={d.birth_time} place={d.birth_place}>
-        <Link className="hint" href="/start">Change details</Link>
+        <div className="row"><Link className="btn fill small-btn" href="/today">Today&apos;s reading</Link><Link className="hint" href="/start">Change details</Link></div>
       </DetailsCard>
 
       {state.error && <p className="err" role="alert">{state.error}</p>}

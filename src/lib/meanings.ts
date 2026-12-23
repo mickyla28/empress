@@ -179,3 +179,59 @@ export const MATRIX_PURPOSE: Record<string, { label: string; text: string }> = {
   spiritual: { label: "Spiritual purpose", text: "Personal and social purpose together: the wider lesson." },
   planetary: { label: "Planetary purpose", text: "The broadest theme, beyond your own life." },
 };
+
+// Daily reading (/today). Plain and reflective: "astrology reads today as", never a forecast.
+export const MOON_DAY: Record<Sign, string> = {
+  Aries: "The Moon is in Aries: moods run quick and hot. Good for starting something small; slow down before you snap.",
+  Taurus: "The Moon is in Taurus: a steadier, slower day. Comfort, food and finishing things feel good.",
+  Gemini: "The Moon is in Gemini: restless and chatty. Messages, errands and short conversations flow.",
+  Cancer: "The Moon is in Cancer: feelings sit closer to the surface. Home, family and rest matter more today.",
+  Leo: "The Moon is in Leo: you want to be seen. Play, create, and give the praise you'd like to get.",
+  Virgo: "The Moon is in Virgo: a tidy-up day. Lists, health and small fixes feel satisfying.",
+  Libra: "The Moon is in Libra: you lean towards other people. Good for making peace and making plans together.",
+  Scorpio: "The Moon is in Scorpio: feelings run deep and private. Honest talks land; grudges grow if you let them.",
+  Sagittarius: "The Moon is in Sagittarius: you want space and something new. Learn, move, get outside.",
+  Capricorn: "The Moon is in Capricorn: serious and focused. Work and long-term plans get traction.",
+  Aquarius: "The Moon is in Aquarius: cooler, more detached. Friends, groups and odd ideas feel right.",
+  Pisces: "The Moon is in Pisces: soft and dreamy. Rest, art and quiet time help more than pushing.",
+};
+
+export const PERSONAL_DAY: Record<number, string> = {
+  1: "Personal day 1: begin. Start the thing you've been putting off.",
+  2: "Personal day 2: cooperate. Listen more than you push.",
+  3: "Personal day 3: express. Talk, write, make something.",
+  4: "Personal day 4: build. Steady work pays off today.",
+  5: "Personal day 5: change. Say yes to something different.",
+  6: "Personal day 6: care. Home, family and the people who need you.",
+  7: "Personal day 7: reflect. Time alone, study, rest.",
+  8: "Personal day 8: act on goals. Money, work and decisions.",
+  9: "Personal day 9: let go. Finish, clear out, forgive.",
+};
+
+// Transit aspect wording: "transiting X [verb] your natal Y".
+export const TRANSIT_TEXT: Record<string, string> = {
+  conjunct: "joins", sextile: "opens a door for", square: "presses on", trine: "supports", opposite: "pulls against",
+};
+export const TRANSIT_TONE: Record<string, string> = {
+  conjunct: "This is the loudest theme: it's switched on, for better or worse.",
+  sextile: "A small opening. It helps if you act on it.",
+  square: "Some friction here. Treat it as a nudge to adjust, not a sign that something's wrong.",
+  trine: "This flows easily. A good area to lean into.",
+  opposite: "Other people or outside events may mirror this back to you. Look for the middle ground.",
+};
+
+// Number pages (/numbers/[n]): fuller numerology text for the core numbers.
+export const NUMBER_DEEP: Record<number, { gifts: string; watch: string; love: string; work: string }> = {
+  1: { gifts: "Initiative, independence, the nerve to go first.", watch: "Stubbornness, impatience, doing everything alone.", love: "Needs a partner who respects their space and doesn't compete for the lead.", work: "Founding, leading, any role where they set the direction." },
+  2: { gifts: "Tact, patience, reading a room before anyone speaks.", watch: "People-pleasing, over-sensitivity, losing themselves in others.", love: "Devoted and attentive; needs gentleness and reassurance back.", work: "Mediation, support, partnerships, counselling, design." },
+  3: { gifts: "Words, humour, creativity, lifting a room.", watch: "Scattered energy, starting more than they finish, hiding hurt behind jokes.", love: "Playful and affectionate; needs fun and conversation to stay close.", work: "Writing, performing, teaching, social media, anything creative." },
+  4: { gifts: "Discipline, loyalty, building things that last.", watch: "Rigidity, overwork, resisting change.", love: "Steady and dependable; shows love through effort more than words.", work: "Building, planning, finance, engineering, systems." },
+  5: { gifts: "Adaptability, curiosity, courage to try new things.", watch: "Restlessness, excess, avoiding commitment.", love: "Needs freedom and variety; feels trapped by routine.", work: "Travel, sales, media, anything fast-moving." },
+  6: { gifts: "Care, responsibility, making a place feel like home.", watch: "Over-giving, control, carrying everyone else's problems.", love: "Warm and protective; needs to feel appreciated, not just needed.", work: "Teaching, healing, design, family business, hospitality." },
+  7: { gifts: "Depth, analysis, intuition, a love of truth.", watch: "Isolation, suspicion, living in their head.", love: "Slow to open up; needs a partner who respects their quiet.", work: "Research, writing, spirituality, technology, investigation." },
+  8: { gifts: "Ambition, judgement, handling money and power.", watch: "Workaholism, control, measuring worth by success.", love: "Loyal and providing; needs to learn that softness isn't weakness.", work: "Business, management, law, finance, leadership." },
+  9: { gifts: "Compassion, wisdom, a wide view of the world.", watch: "Martyrdom, holding on to the past, scattered giving.", love: "Generous and idealistic; needs a partner who also cares about the bigger picture.", work: "Humanitarian work, the arts, teaching, healing." },
+  11: { gifts: "Intuition, inspiration, sensing what others miss.", watch: "Nervous tension, self-doubt, feeling everything at once.", love: "Deeply connected; needs a calm partner who grounds them.", work: "Counselling, spiritual work, art, teaching, anything that inspires." },
+  22: { gifts: "Turning big visions into real, practical results.", watch: "Pressure, perfectionism, feeling the dream is too big.", love: "Committed builders; need a partner who shares the long-term plan.", work: "Large projects, organisations, architecture, leadership." },
+  33: { gifts: "Compassion and teaching on a large scale.", watch: "Self-sacrifice, taking on too much responsibility.", love: "Nurturing and devoted; must learn to receive as well as give.", work: "Teaching, healing, service, creative work that helps others." },
+};

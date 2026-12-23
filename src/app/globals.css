@@ -238,3 +238,14 @@ input[type="date"], input[type="time"] { color-scheme: dark; }
 .check { display: flex; gap: 12px; align-items: flex-start; font: 400 15px/1.5 var(--ui); color: var(--bone); }
 .check input { width: 20px; min-height: 20px; height: 20px; margin-top: 2px; flex: none; accent-color: var(--oxblood); }
 @media print { .rv-on [data-reveal] { opacity: 1 !important; transform: none !important; } .to-top, .nav, .zebra { display: none; } }
+.lede-in { font-size: 19px; color: var(--bone); }
+
+/* Number pages */
+.num-hero { display: flex; gap: 32px; align-items: center; margin: 24px 0 8px; flex-wrap: wrap; }
+.num-big { font: 400 clamp(96px, 14vw, 180px)/1 var(--head); color: var(--mauve); min-width: 1.2ch; }
+.num-sm { font: 400 30px/1 var(--head); color: var(--mauve); text-align: center; }
+.read-list h3 a { color: var(--bone); text-decoration: none; }
+.read-list h3 a:hover { text-decoration: underline; }
+.share { display: grid; gap: 12px; justify-items: start; }
+.btn.off { opacity: .45; pointer-events: none; }
+.btn:disabled { cursor: not-allowed; }

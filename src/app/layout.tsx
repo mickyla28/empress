@@ -11,6 +11,7 @@ const body = Zen_Kaku_Gothic_New({ weight: ["300", "400", "500"], preload: false
 const script = Pinyon_Script({ weight: "400", subsets: ["latin"], preload: false, variable: "--f-script", display: "swap" });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "https://empress-rust.vercel.app"),
   title: "Empress",
   description: "Your stars, numbers and arcana, read together in one quiet place.",
 };
@@ -23,6 +24,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           <div className="wrap">
             <Link href="/" className="logo">Empress</Link>
             <Link href="/start">Start a reading</Link>
+            <Link href="/today">Today</Link>
             <Link href="/compatibility">Compatibility</Link>
             <Link href="/home">Profiles</Link>
             <Link href="/login" className="push">Sign in</Link>
@@ -34,6 +36,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           <div className="wrap">
             <span className="logo">Empress</span>
             <p>Astrology and divination here are for reflection, not fixed predictions.</p>
+            <Link href="/numbers">Number meanings</Link>
             <Link href="/privacy">Privacy</Link>
           </div>
         </footer>

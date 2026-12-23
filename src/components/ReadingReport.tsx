@@ -1,5 +1,6 @@
 import ArchMark from "@/components/ArchMark";
 import MatrixWheel from "@/components/MatrixWheel";
+import ShareCard from "@/components/ShareCard";
 import type { Report } from "@/lib/report";
 import { arcanaName } from "@/lib/calc/numbers";
 import { ARCANA, BIG3, HOUSE, KARMIC_DEBT, MATRIX_POINT, MOON_PHASE, NODE_SIGN, NUMBER, NUMBER_ROLE, PLANET, SIGN } from "@/lib/meanings";
@@ -21,6 +22,8 @@ function Section({ k, title, sub, children }: { k: string; title: string; sub?: 
     </section>
   );
 }
+
+const firstName = (n: string | null) => { const w = n?.trim().split(/\s+/)[0] ?? ""; return w ? w[0].toUpperCase() + w.slice(1).toLowerCase() : ""; };
 
 export default function ReadingReport({ r }: { r: Report }) {
   const sun = r.placements.find((p) => p.body === "Sun")!;
@@ -175,6 +178,15 @@ export default function ReadingReport({ r }: { r: Report }) {
         </ul>
         {r.birthCards.length > 1 && <p className="muted small note">Your two cards work as a pair: the first is the outer expression, the second the inner root.</p>}
       </Section>
+
+      <ShareCard
+        name={firstName(r.name)}
+        sun={r.placements.find((p) => p.body === "Sun")!.sign}
+        moon={r.moonSigns.length === 1 ? r.moonSigns[0] : null}
+        rising={r.asc?.sign ?? null}
+        lifePath={r.numbers.lifePath}
+        center={r.matrix.E}
+      />
 
       <p className="muted small note">Astrology and numerology are for reflection. Your real choices matter more than any chart.</p>
     </div>

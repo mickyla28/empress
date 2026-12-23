@@ -65,7 +65,7 @@ async function Dashboard() {
                 {fmtTime(p.birth_time) && ` · ${fmtTime(p.birth_time)}`}
               </p>
               {p.birth_place && <p className="muted">{p.birth_place}</p>}
-              <Link className="btn fill small-btn" href={`/reading/${p.id}`}>Open reading</Link>
+              <div className="row"><Link className="btn fill small-btn" href={`/reading/${p.id}`}>Open reading</Link><Link className="btn small-btn" href={`/today/${p.id}`}>Today</Link></div>
               <RemoveProfile id={p.id} name={p.nickname || p.full_name || ""} />
             </li>
           ))}

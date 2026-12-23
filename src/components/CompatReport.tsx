@@ -1,7 +1,8 @@
 import ArchMark from "@/components/ArchMark";
 import type { Compat } from "@/lib/compat";
 import { arcanaName } from "@/lib/calc/numbers";
-import { ARCANA, ASPECT_TEXT, HOUSE, NUMBER, OVERLAY_VERB, PLANET } from "@/lib/meanings";
+import { ARCANA, ASPECT_TEXT, HOUSE, MATRIX_POINT, MATRIX_WHEEL, NUMBER, OVERLAY_VERB, PLANET } from "@/lib/meanings";
+import ShareCompat from "@/components/ShareCompat";
 
 const ord = (n: number) => `${n}${n === 1 ? "st" : n === 2 ? "nd" : n === 3 ? "rd" : "th"}`;
 const kw = (p: string) => (p === "Rising" ? "outer style" : PLANET[p]);
@@ -115,6 +116,29 @@ export default function CompatReport({ c }: { c: Compat }) {
         </div>
         {c.a.lifePath === c.b.lifePath && <p className="muted small note">Same Life Path: you understand each other&apos;s drive, and share the same blind spots.</p>}
       </Section>
+
+      <Section k="阵" title="Your matrices side by side" sub="Marseille numbering. Together = both points added, one of several couple-matrix methods.">
+        <div className="card table-wrap">
+          <table>
+            <thead><tr><th scope="col">Point</th><th scope="col">{A}</th><th scope="col">{B}</th><th scope="col">Together</th></tr></thead>
+            <tbody>
+              {c.matrix.map((r) => {
+                const label = r.key in MATRIX_POINT ? MATRIX_POINT[r.key as keyof typeof MATRIX_POINT].label : MATRIX_WHEEL[r.key].label;
+                const cell = (n: number) => <td><span className="num">{n}</span><br /><span className="muted small">{arcanaName(n, "marseille")}</span></td>;
+                return (
+                  <tr key={r.key}>
+                    <th scope="row">{label}{r.a === r.b && <><br /><span className="muted small">Same energy</span></>}</th>
+                    {cell(r.a)}{cell(r.b)}{cell(r.together)}
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        </div>
+        <p className="muted small note">Same numbers on a point mean you meet that part of life the same way. Different ones show what each of you brings.</p>
+      </Section>
+
+      <ShareCompat code={c.share} names={[A, B]} />
 
       {c.moonUncertain && <p className="muted small note">Without a birth time the Moon's exact position isn't known, so its links and houses are left out for that person.</p>}
       <p className="muted small note">Astrology is for reflection. How you treat each other matters more than any chart.</p>
