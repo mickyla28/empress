@@ -204,3 +204,10 @@ python3 tools/numerology.py --couple 2005-12-28 2006-08-16
 - [x] Chart maths verified against Swiss Ephemeris (2026-12-12). True node still not implemented.
 - [ ] Check "Empress" name and domain availability.
 - [ ] Phase 2 scope decision (full vs. trimmed).
+
+## Feature backlog (Shan, 2026-12-23). Not started. Redesign comes first.
+
+1. **Daily reading.** Short daily text from the user's chart (today's transits to natal). Needs a "come back" hook (email or push) or people won't return. Templated text unless AI readings are approved (cost).
+2. **Compatibility check + send to a friend.** Astrology synastry and couple-matrix center already live. To do: full side-by-side matrix compare, and a share link. Share link must not put birth data in the URL. Store the result server-side with a random id, and ask both people's consent.
+3. **Shareable result card.** 1080×1920 Instagram story image (next/og `ImageResponse`) in the Empress brand. Show no birth date, time or place on the card.
+4. **Number pages.** One static page per number (1–22, 11/22/33) e.g. `/numbers/22`, for Google. Cheapest, no data, can ship first.
