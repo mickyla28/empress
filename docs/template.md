@@ -65,10 +65,10 @@ A single item proves nothing. **Three or four together** is when people notice.
 | # | AI tell | Empress now |
 |---|---------|-------------|
 | 1 | Cream + orange, or a purple gradient. One headline word in italics or another colour. | ✅ Own palette |
-| 2 | Tiny spaced CAPITAL labels ("eyebrows") above every heading, often with a pulsing dot. | ⚠️ Yes. "Stars · Numbers · Arcana", "01 · How it works". Shan's brand file asks for these. Use fewer. |
+| 2 | Tiny spaced CAPITAL labels ("eyebrows") above every heading, often with a pulsing dot. | ⚠️ Yes. "Stars · Numbers · Arcana", "01 · How it works". Shan: drop most (2026-12-23). Apply in redesign. |
 | 3 | Centered headline + pill badge + row of 3–4 icon cards. | ⚠️ The readings section is a row of 4 cards. Rebuild it around real content. |
 | 4 | Coloured stripe down the left of a box. | ✅ None |
-| 5 | Inter font. | ⚠️ Used for buttons and nav, because the brand file says so. Swap for a less common UI font. |
+| 5 | Inter font. | ⚠️ Used for buttons and nav, because the brand file says so. Shan: drop (2026-12-23). Apply in redesign. |
 
 ### Layout rules
 - **Concentric corners:** inner radius = outer radius − padding − border. Never go below half the outer radius. (Empress uses 2px corners, so this barely applies.)
