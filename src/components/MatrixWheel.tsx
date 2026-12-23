@@ -32,10 +32,10 @@ type Look = { r: number; fill: string; stroke: string; ink: string; fs: number }
 const LOOK: Record<string, Look> = {
   main: { r: 25, fill: "#3E3239", stroke: "#A9A49C", ink: "#EDE6D8", fs: 22 },
   center: { r: 33, fill: "#5C2A33", stroke: "#B79AA8", ink: "#EDE6D8", fs: 28 },
-  corner: { r: 21, fill: "#0E0D0C", stroke: "#A9A49C", ink: "#EDE6D8", fs: 18 },
-  mid: { r: 17, fill: "#0E0D0C", stroke: "#3A3532", ink: "#EDE6D8", fs: 15 },
-  inner: { r: 15, fill: "#0E0D0C", stroke: "#3A3532", ink: "#EDE6D8", fs: 14 },
-  lm: { r: 14, fill: "#0E0D0C", stroke: "#B79AA8", ink: "#EDE6D8", fs: 13 },
+  corner: { r: 21, fill: "#16121A", stroke: "#A9A49C", ink: "#EDE6D8", fs: 18 },
+  mid: { r: 17, fill: "#16121A", stroke: "#34303A", ink: "#EDE6D8", fs: 15 },
+  inner: { r: 15, fill: "#16121A", stroke: "#34303A", ink: "#EDE6D8", fs: 14 },
+  lm: { r: 14, fill: "#16121A", stroke: "#B79AA8", ink: "#EDE6D8", fs: 13 },
 };
 const lookOf = (k: string): Look =>
   "ABCD".includes(k) && k.length === 1 ? LOOK.main : k === "E" ? LOOK.center : "FGHI".includes(k) && k.length === 1 ? LOOK.corner

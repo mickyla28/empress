@@ -5,7 +5,7 @@ import { ImageResponse } from "next/og";
 
 // 1080×1920 story images (Instagram/TikTok). Empress brand: obsidian, bone, silver arch, mauve, oxblood.
 // Never put birth dates, times or places on a card.
-const C = { bg: "#0E0D0C", bone: "#EDE6D8", plum: "#3E3239", mauve: "#B79AA8", ox: "#5C2A33", silver: "#A9A49C" };
+const C = { bg: "#16121A", bone: "#EDE6D8", plum: "#3E3239", mauve: "#B79AA8", ox: "#5C2A33", silver: "#A9A49C" };
 const font = (f: string) => readFile(join(process.cwd(), "assets/fonts", f));
 
 export type StoryRow = { label: string; value: string; note?: string };

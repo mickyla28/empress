@@ -1,11 +1,11 @@
 /* Empress brand (templates.md, Shan 2026-12-13). Dark Zen for layout, ornament as accent.
-   Contrast (checked): bone on obsidian 15:1, on plum 9.8:1; silver on obsidian 7.8:1, on plum 4.9:1;
-   mauve on obsidian 7.5:1, on plum 4.8:1; bone on oxblood 9.2:1. Never pure white. */
+   Contrast (checked 2026-12-24): bone on base #16121A 14.9:1, on cards #1E1E24 13.4:1, on hero glow #2D142C 13.6:1;
+   silver 7.5 / 6.7 / 6.8; mauve 7.2 / 6.5 / 6.6; bone on oxblood 9.2:1. Never pure white. */
 :root {
   color-scheme: dark;
-  --obsidian: #0E0D0C; --bone: #EDE6D8; --plum: #3E3239; --mauve: #B79AA8; --oxblood: #5C2A33;
-  --silver: #A9A49C; --bronze: #7A5A43; --moss: #4C5638; --hairline: #3A3532; --rice: #D9D2C0;
-  --bg: var(--obsidian); --panel: var(--plum); --line: var(--hairline); --accent: var(--mauve);
+  --obsidian: #16121A; --raised: #1E1E24; --glow: #2D142C; --bone: #EDE6D8; --plum: #3E3239; --mauve: #B79AA8; --oxblood: #5C2A33;
+  --silver: #A9A49C; --bronze: #7A5A43; --moss: #4C5638; --hairline: #34303A; --rice: #D9D2C0;
+  --bg: var(--obsidian); --panel: var(--raised); --line: var(--hairline); --accent: var(--mauve);
   --text: var(--bone); --muted: var(--silver); --faint: var(--silver); --field: var(--silver);
   --radius: 2px; --arch: 999px 999px 2px 2px;
   --ease: cubic-bezier(.2,.7,.2,1);
@@ -14,12 +14,13 @@
   --body: var(--f-body), "Zen Kaku Gothic New", sans-serif;
   --ui: var(--f-body), "Zen Kaku Gothic New", system-ui, sans-serif; /* Inter dropped (Shan, 2026-12-23) */
   --script: var(--f-script), "Pinyon Script", cursive;
-  --ink-plum: #4A2545; --ink-green: #1F5C4A; /* Dark Nouveau tones, used by the hero mist */
 }
 * { box-sizing: border-box; min-width: 0; }
 html { scroll-behavior: smooth; }
 body {
-  margin: 0; color: var(--text); background: var(--bg); font: 300 17px/1.65 var(--body); overflow-x: clip; min-height: 100vh;
+  margin: 0; color: var(--text);
+  /* Cool plum-black base, dark vignette at the edges, ~3% film grain (Shan, 2026-12-24). Fixed so it stays put while scrolling. */
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.028'/%3E%3C/svg%3E"), radial-gradient(ellipse 120% 90% at 50% 40%, transparent 55%, rgba(4,2,6,.55) 100%) fixed, var(--bg); font: 300 17px/1.65 var(--body); overflow-x: clip; min-height: 100vh;
   display: flex; flex-direction: column;
 }
 body > main { flex: 1; }
@@ -38,7 +39,7 @@ p { margin: 0 0 12px; max-width: 68ch; }
 .wrap { width: 100%; max-width: 1280px; margin: 0 auto; padding: 0 80px; }
 .row { display: flex; gap: 14px; flex-wrap: wrap; align-items: center; }
 
-.nav { position: sticky; top: 0; z-index: 5; background: var(--obsidian); border-bottom: 1px solid var(--silver); }
+.nav { position: sticky; top: 0; z-index: 5; background: rgba(22,18,26,.92); backdrop-filter: blur(8px); border-bottom: 1px solid var(--silver); }
 .nav .wrap { transition: height .25s var(--ease); }
 .nav .logo { transition: font-size .25s var(--ease); }
 .scrolled .nav .wrap { height: 54px; }
@@ -57,7 +58,7 @@ p { margin: 0 0 12px; max-width: 68ch; }
 .btn:disabled { opacity: .6; cursor: wait; }
 :focus-visible { outline: 1px solid var(--mauve); outline-offset: 3px; }
 
-.card { background: var(--panel); border: 1px solid transparent; border-radius: var(--radius); padding: 28px; transition: border-color .25s var(--ease); }
+.card { background: var(--panel); border: 1px solid rgba(169,164,156,.10); border-radius: var(--radius); padding: 28px; transition: border-color .25s var(--ease); }
 .sgrid .card:hover, .pcard:hover { border-color: var(--silver); }
 /* Arch card: the signature shape */
 .arch { border-radius: var(--arch); border: 1px solid var(--silver); padding: 72px 28px 28px; min-height: 260px; display: flex; flex-direction: column; justify-content: flex-end; gap: 6px; }
@@ -70,14 +71,14 @@ p { margin: 0 0 12px; max-width: 68ch; }
 .hero .script { margin-top: 22px; }
 .hero .lede { font-size: 18px; margin: 22px 0 36px; max-width: 34ch; }
 .hero .row { justify-content: center; }
-.mist { position: absolute; inset: -15%; z-index: 0; pointer-events: none; filter: blur(60px); }
-.mist span { position: absolute; border-radius: 50%; opacity: .32; will-change: transform; }
-.mist span:nth-child(1) { width: 62%; height: 52%; left: 4%; top: 18%; background: radial-gradient(closest-side, var(--ink-plum), transparent); animation: mist-a 60s ease-in-out infinite alternate; }
-.mist span:nth-child(2) { width: 58%; height: 50%; right: 2%; top: 34%; background: radial-gradient(closest-side, var(--ink-green), transparent); animation: mist-b 75s ease-in-out infinite alternate; }
-.mist span:nth-child(3) { width: 46%; height: 38%; left: 30%; top: 4%; background: radial-gradient(closest-side, var(--ink-plum), transparent); opacity: .22; animation: mist-c 90s ease-in-out infinite alternate; }
-@keyframes mist-a { to { transform: translate(14%, -6%) scale(1.15); } }
-@keyframes mist-b { to { transform: translate(-16%, 8%) scale(1.1); } }
-@keyframes mist-c { to { transform: translate(-8%, 14%) scale(1.2); } }
+/* Hero glow: deep plum behind the text, fading to the base. One plum wisp drifts slowly inside it. No green. */
+.mist { position: absolute; inset: 0; z-index: 0; pointer-events: none; background: radial-gradient(ellipse 55% 60% at 50% 48%, var(--glow) 0%, rgba(45,20,44,.55) 45%, transparent 75%); }
+.mist span { position: absolute; border-radius: 50%; filter: blur(50px); will-change: transform; }
+.mist span:nth-child(1) { width: 46%; height: 42%; left: 22%; top: 22%; background: radial-gradient(closest-side, rgba(74,37,69,.45), transparent); animation: mist-a 60s ease-in-out infinite alternate; }
+.mist span:nth-child(2) { width: 38%; height: 34%; left: 42%; top: 40%; background: radial-gradient(closest-side, rgba(45,20,44,.6), transparent); animation: mist-b 80s ease-in-out infinite alternate; }
+.mist span:nth-child(3) { display: none; }
+@keyframes mist-a { to { transform: translate(10%, -6%) scale(1.12); } }
+@keyframes mist-b { to { transform: translate(-12%, 6%) scale(1.1); } }
 .lede { color: var(--silver); font-size: 18px; }
 
 .band { padding: 80px 0; border-top: 1px solid var(--line); }
@@ -88,7 +89,7 @@ p { margin: 0 0 12px; max-width: 68ch; }
 .sgrid { list-style: none; padding: 0; margin: 40px 0 0; display: grid; gap: 24px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); }
 
 /* Shoji: light section on rice paper with a lattice */
-.light { background: var(--rice) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='160'%3E%3Cpath d='M0 .5H120M.5 0V160' stroke='%230E0D0C' stroke-opacity='.14'/%3E%3C/svg%3E"); color: var(--obsidian); border-top: 0; }
+.light { background: var(--rice) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='160'%3E%3Cpath d='M0 .5H120M.5 0V160' stroke='%2316121A' stroke-opacity='.14'/%3E%3C/svg%3E"); color: var(--obsidian); border-top: 0; }
 .light .lede, .light .label, .light .muted { color: #45403b; } /* 6.6:1 on rice paper */
 .light .lede { font-weight: 400; }
 .light .sh .k { border-color: var(--obsidian); color: var(--oxblood); }
