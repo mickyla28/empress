@@ -205,6 +205,8 @@ python3 tools/numerology.py --couple 2005-12-28 2006-08-16
 - [ ] Check "Empress" name and domain availability.
 - [ ] Phase 2 scope decision (full vs. trimmed).
 
+Quality bar for every feature: `docs/template.md` (security, legal, stress test, anti-AI-look). Check against it before "done".
+
 ## Feature backlog (Shan, 2026-12-23). Not started. Redesign comes first.
 
 1. **Daily reading.** Short daily text from the user's chart (today's transits to natal). Needs a "come back" hook (email or push) or people won't return. Templated text unless AI readings are approved (cost).
