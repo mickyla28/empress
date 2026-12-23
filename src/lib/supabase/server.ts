@@ -1,5 +1,6 @@
 import "server-only";
 import { cookies } from "next/headers";
+import { connection } from "next/server";
 import { createServerClient } from "@supabase/ssr";
 
 export async function createClient() {
@@ -24,7 +25,10 @@ export async function createClient() {
   );
 }
 
+// Pages: wait for the real request first. Supabase reads the clock (Date.now) while loading the session,
+// which Cache Components forbids during prerendering (runtime error on /home, Dec 2026).
 export async function getUser() {
+  await connection();
   const supabase = await createClient();
   const { data } = await supabase.auth.getUser();
   return { supabase, user: data.user };
