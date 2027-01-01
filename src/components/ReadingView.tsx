@@ -29,16 +29,8 @@ export function savedIsStale(key: string) {
   try { return localStorage.getItem(key) !== null && readSaved(key) === null; } catch { return false; }
 }
 
-export function fmtDate(d: string) {
-  const [y, m, day] = d.split("-").map(Number);
-  return new Date(y, m - 1, day).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" });
-}
-
-export function fmtTime(t: string | null) {
-  if (!t) return null;
-  const [h, m] = t.split(":").map(Number);
-  return `${((h + 11) % 12) + 1}:${String(m).padStart(2, "0")} ${h < 12 ? "AM" : "PM"}`;
-}
+export { fmtDate, fmtTime } from "@/lib/fmt";
+import { fmtDate, fmtTime, whoLine } from "@/lib/fmt";
 
 export function DetailsCard({ name, date, time, place, children }: { name: string | null; date: string; time: string | null; place: string; children?: React.ReactNode }) {
   return (
@@ -75,13 +67,16 @@ export default function ReadingView() {
 
   return (
     <>
-      <DetailsCard name={d.full_name} date={d.birth_date} time={d.birth_time} place={d.birth_place}>
-        <div className="row"><Link className="btn fill small-btn" href="/today">Today&apos;s reading</Link><Link className="hint" href="/start">Change details</Link></div>
-      </DetailsCard>
+      {!state.report && <DetailsCard name={d.full_name} date={d.birth_date} time={d.birth_time} place={d.birth_place} />}
 
       {state.error && <p className="err" role="alert">{state.error}</p>}
       {!state.report && !state.error && <p className="muted note" role="status">Reading your chart…</p>}
-      {state.report && <ReadingReport r={state.report} />}
+      {state.report && (
+        <ReadingReport r={state.report} open={{
+          name: d.full_name, who: whoLine(d.birth_date, d.birth_time, d.birth_place), change: "/start",
+          action: <Link className="btn fill" href="/today">Today&apos;s reading</Link>,
+        }} />
+      )}
 
       <section className="card save">
         <h2>Keep this?</h2>

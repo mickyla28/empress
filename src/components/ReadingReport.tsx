@@ -27,7 +27,28 @@ function Section({ id, k, title, sub, children }: { id: string; k: string; title
 
 const firstName = (n: string | null) => { const w = n?.trim().split(/\s+/)[0] ?? ""; return w ? w[0].toUpperCase() + w.slice(1).toLowerCase() : ""; };
 
-export default function ReadingReport({ r }: { r: Report }) {
+// The reading opens on its one wild accent: the matrix center in a tall arch, with a low oxblood glow
+// (Shan picked option A, 2027-01-01). Birth details sit in one line under it.
+type Open = { name: string | null; who: string; change: string; action?: React.ReactNode };
+function Portal({ r, open }: { r: Report; open: Open }) {
+  const e = r.matrix.E, first = firstName(open.name);
+  return (
+    <section className="portal" aria-label="Your matrix center">
+      <p className="p-name">{open.name || "Your reading"}</p>
+      <div className="p-arch">
+        <p className="p-k">{first ? `${first}'s matrix center` : "Your matrix center"}</p>
+        <p className="p-n">{e}</p>
+        <p className="p-card">{arcanaName(e, "marseille")}</p>
+        <p className="p-hook">{energy(e).hook}</p>
+        <a className="p-more" href="#matrix">Read your matrix</a>
+      </div>
+      <p className="p-who">{open.who} · <a href={open.change}>Change</a></p>
+      <div className="p-act">{open.action}<a className="btn" href="#share">Share your card</a></div>
+    </section>
+  );
+}
+
+export default function ReadingReport({ r, open }: { r: Report; open?: Open }) {
   const sun = r.placements.find((p) => p.body === "Sun")!;
   const moon = r.placements.find((p) => p.body === "Moon")!;
   const node = r.placements.find((p) => p.body === "Node")!;
@@ -40,12 +61,13 @@ export default function ReadingReport({ r }: { r: Report }) {
     { id: "big3", label: "Moon", value: r.moonSigns.join(" or "), note: r.moonSigns.length > 1 ? "needs birth time" : SIGN[moon.sign].words },
     { id: "big3", label: "Rising", value: r.asc?.sign ?? "–", note: r.asc ? SIGN[r.asc.sign].words : "needs birth time" },
     { id: "numbers", label: "Life Path", value: String(n.lifePath), note: word(NUMBER[n.lifePath]) },
-    { id: "matrix", label: "Matrix center", value: String(r.matrix.E), note: arcanaName(r.matrix.E, "marseille") },
+    { id: "node", label: "North Node", value: node.sign, note: "where you're growing" },
     { id: "cards", label: rws.length > 1 ? "Birth cards" : "Birth card", value: rws.join(" & "), note: "tarot" },
   ];
 
   return (
     <div className="report">
+      {open && <Portal r={r} open={open} />}
       <section className="glance" aria-label="Your reading at a glance">
         <ul>
           {glance.map((g) => (

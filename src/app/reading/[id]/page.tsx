@@ -6,7 +6,7 @@ import { getUser } from "@/lib/supabase/server";
 import { checkBirth } from "@/lib/birth";
 import { buildReport } from "@/lib/report";
 import ReadingReport from "@/components/ReadingReport";
-import { DetailsCard } from "@/components/ReadingView";
+import { whoLine } from "@/lib/fmt";
 
 export const metadata: Metadata = { title: "Reading · Empress" };
 
@@ -34,8 +34,10 @@ async function SavedReading({ params }: { params: Promise<{ id: string }> }) {
 
   return (
     <>
-      <DetailsCard name={p.nickname || p.full_name} date={p.birth_date} time={res.data.birth_time} place={p.birth_place ?? ""} />
-      <ReadingReport r={buildReport(res.data)} />
+      <ReadingReport r={buildReport(res.data)} open={{
+        name: p.nickname || p.full_name, who: whoLine(p.birth_date, res.data.birth_time, p.birth_place ?? ""), change: "/home",
+        action: <Link className="btn fill" href="/today">Today&apos;s reading</Link>,
+      }} />
     </>
   );
 }

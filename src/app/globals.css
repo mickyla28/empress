@@ -566,3 +566,23 @@ body { font-weight: 400; }
 .mx-n { font-size: 14px; }
 .table-wrap th, .table-wrap td { border-bottom-color: rgba(232,224,210,.2); }
 @media (max-width: 700px) { .sh { align-items: center; } }
+
+/* Reading opener (option A, Shan 2027-01-01): matrix center in a tall arch with a low oxblood glow. */
+.portal { display: grid; justify-items: center; text-align: center; gap: 0; position: relative; isolation: isolate; }
+.portal::before { content: ""; position: absolute; z-index: -1; left: 50%; top: 80px; width: min(760px, 150vw); height: 520px; transform: translateX(-50%);
+  background: radial-gradient(closest-side, rgba(90,26,36,.5), rgba(59,19,30,.22) 55%, transparent 100%); pointer-events: none; }
+.p-name { font: 400 clamp(30px, 4vw, 44px)/1.1 var(--head); margin: 0 0 20px; max-width: none; }
+.p-arch { width: min(100%, 340px); min-height: 400px; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: flex-end;
+  padding: 0 28px 30px; border: 1.5px solid rgba(232,224,210,.55); border-radius: var(--arch);
+  background: linear-gradient(to bottom, rgba(14,12,13,0), rgba(31,28,29,.55)); box-shadow: inset 0 0 80px -40px rgba(90,26,36,.9); }
+.p-arch p { margin: 0; max-width: none; }
+.p-k { font: 500 14px var(--ui); color: var(--silver); }
+.p-n { font: 400 128px/1 var(--head); margin-top: 8px !important; }
+.p-card { font: 400 28px/1.2 var(--head); margin-top: 6px !important; }
+.p-hook { font: 400 19px/1.45 var(--head); color: var(--silver); margin-top: 14px !important; }
+.p-more { margin-top: 18px; min-height: 44px; display: inline-flex; align-items: center; font: 500 15px var(--ui); color: var(--bone); }
+.p-who { margin: 22px 0 0; font-size: 15px; color: var(--silver); max-width: 52ch; }
+.p-who a { color: var(--bone); }
+.p-act { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 20px; }
+.report > .portal + .glance { margin-top: 0; }
+@media (max-width: 520px) { .p-arch { min-height: 360px; } .p-n { font-size: 112px; } .p-act { width: 100%; } .p-act > * { flex: 1 1 0; padding: 0 12px; } }
