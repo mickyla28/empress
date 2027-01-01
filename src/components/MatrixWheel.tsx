@@ -14,7 +14,7 @@ import { ARCANA, MATRIX_PURPOSE, MATRIX_WHEEL } from "@/lib/meanings";
 import { CHAKRA, CHAKRA_OF, IVORY, INK, type Chakra } from "@/lib/chakra";
 const red22 = (n: number) => { while (n > 22) n = String(n).split("").reduce((a, d) => a + Number(d), 0); return n; };
 
-const S = 640, c = 320, R = 214;
+const c = 320, R = 214;
 const H = Math.SQRT1_2;
 const DIR: Record<string, [number, number]> = { A: [-1, 0], B: [0, -1], C: [1, 0], D: [0, 1], F: [-H, -H], G: [H, -H], H: [H, H], I: [-H, H] };
 const at = (k: string, f: number): [number, number] => [c + DIR[k][0] * R * f, c + DIR[k][1] * R * f];
@@ -30,9 +30,39 @@ P.B3 = at("B", 0.38);
 P.K = [(P.C2[0] + P.D2[0]) / 2, (P.C2[1] + P.D2[1]) / 2];
 P.money = [(P.C2[0] + P.K[0]) / 2, (P.C2[1] + P.K[1]) / 2];
 P.love = [(P.D2[0] + P.K[0]) / 2, (P.D2[1] + P.K[1]) / 2];
-// Age ring sits on a circle outside the octagram, clockwise from A (left) in 45° decades.
-const RING_R = R + 24;
-const ringAt = (i: number, rad: number): [number, number] => { const a = Math.PI + (i / 64) * 2 * Math.PI; return [c + Math.cos(a) * rad, c + Math.sin(a) * rad]; };
+// Age ring: an octagon outside the octagram, clockwise from A (left), one side per decade.
+// octAt(i, off) = the i-th of 64 age marks along the octagon, pushed `off` units outward from that side.
+const RING_R = R + 30;
+const OV = Array.from({ length: 9 }, (_, d) => { const a = Math.PI + (d * Math.PI) / 4; return [c + Math.cos(a) * RING_R, c + Math.sin(a) * RING_R]; });
+const octAt = (i: number, off: number): [number, number] => {
+  const d = Math.floor(i / 8) % 8, t = (i % 8) / 8, n = Math.PI + ((d + 0.5) * Math.PI) / 4;
+  const x = OV[d][0] + (OV[d + 1][0] - OV[d][0]) * t, y = OV[d][1] + (OV[d + 1][1] - OV[d][1]) * t;
+  return [x + Math.cos(n) * off, y + Math.sin(n) * off];
+};
+const vAt = (d: number, off: number): [number, number] => { const a = Math.PI + (d * Math.PI) / 4; return [c + Math.cos(a) * (RING_R + off), c + Math.sin(a) * (RING_R + off)]; };
+
+// Named lines through the wheel. Tap one to light its points and read them in order.
+type LineKey = "love" | "money" | "tail" | "talents" | "father" | "mother" | "sky" | "earth";
+const LINES: Record<LineKey, { label: string; icon: string; pts: MatrixKey[]; text: string }> = {
+  love: { label: "Love", icon: "heart", pts: ["D2", "love", "K"], text: "What you need in love and what you bring. It starts where your karmic lesson meets other people and ends where love and money cross." },
+  money: { label: "Money", icon: "coin", pts: ["C2", "money", "K"], text: "How money comes to you. It starts where the material world meets relationships and ends where love and money cross." },
+  tail: { label: "Karmic tail", icon: "tail", pts: ["D", "D1", "D2"], text: "A pattern carried in from before, read from the bottom point inward: the old habit, how it shows up, and the way out." },
+  talents: { label: "Talents", icon: "star", pts: ["B", "B1", "B2"], text: "Your gifts, read from the top point inward: the talent, how it grows with practice, and where it draws its energy." },
+  father: { label: "Father's line", icon: "tree", pts: ["F", "F1", "F2", "E", "H2", "H1", "H"], text: "What your father's side passes down: values and beliefs at the top left, work and money at the bottom right." },
+  mother: { label: "Mother's line", icon: "tree", pts: ["G", "G1", "G2", "E", "I2", "I1", "I"], text: "What your mother's side passes down: values and beliefs at the top right, home and family at the bottom left." },
+  sky: { label: "Sky", icon: "sky", pts: ["B", "B1", "B2", "B3", "E", "D2", "D1", "D"], text: "The spiritual line, top to bottom: talents through to the karmic task. Its sum is your Sky line purpose." },
+  earth: { label: "Earth", icon: "earth", pts: ["A", "A1", "A2", "A3", "E", "C2", "C1", "C"], text: "The material line, left to right: personality through to the material world. Its sum is your Earth line purpose." },
+};
+const ICON: Record<string, React.ReactNode> = {
+  heart: <path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z" />,
+  coin: <><circle cx="12" cy="12" r="8" /><path d="M12 7v10M14.5 9.5h-4a1.6 1.6 0 0 0 0 3.2h3a1.6 1.6 0 0 1 0 3.2h-4" /></>,
+  tail: <><path d="M12 4v6a4 4 0 1 0 4 4" /><path d="M14 12l2 2 2-2" /></>,
+  star: <path d="M12 4l2.3 5 5.2.5-4 3.5 1.2 5.2L12 15.6 7.3 18.2 8.5 13l-4-3.5 5.2-.5z" />,
+  tree: <path d="M12 20v-8M12 12l-5-4M12 12l5-4M7 8V5M17 8V5" />,
+  sky: <path d="M12 21V3M8 7l4-4 4 4" />,
+  earth: <path d="M21 12H3M7 8l-4 4 4 4" />,
+};
+const Icon = ({ n }: { n: string }) => <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{ICON[n]}</svg>;
 const RING = ["A", "F", "B", "G", "C", "H", "D", "I"] as const;
 
 type Look = { r: number; fill: string; stroke: string; ink: string; fs: number };
@@ -55,7 +85,7 @@ const ORDER: MatrixKey[] = ["F1", "G1", "H1", "I1", "F2", "G2", "H2", "I2", "A1"
 
 const fmtAge = (a: number) => String(+a.toFixed(2));
 
-type Pick = { kind: "point"; k: MatrixKey } | { kind: "purpose"; k: keyof FullMatrix["purposes"] } | { kind: "age"; i: number };
+type Pick = { kind: "point"; k: MatrixKey } | { kind: "purpose"; k: keyof FullMatrix["purposes"] } | { kind: "age"; i: number } | { kind: "line"; k: LineKey };
 
 export default function MatrixWheel({ m, birthDate }: { m: FullMatrix; birthDate: string }) {
   const [pick, setPick] = useState<Pick>({ kind: "point", k: "E" });
@@ -69,7 +99,9 @@ export default function MatrixWheel({ m, birthDate }: { m: FullMatrix; birthDate
   }, [birthDate]);
   const nowIdx = age === null ? -1 : m.ages.findIndex((s, i) => age >= s.age && age < (m.ages[i + 1]?.age ?? 80));
 
-  const sel = pick.kind === "point" ? { n: m.points[pick.k], ...MATRIX_WHEEL[pick.k] }
+  const line = pick.kind === "line" ? LINES[pick.k] : null, lit = new Set<MatrixKey>(line?.pts ?? []);
+  const sel = pick.kind === "line" ? { n: m.points.E, label: "", text: "" }
+    : pick.kind === "point" ? { n: m.points[pick.k], ...MATRIX_WHEEL[pick.k] }
     : pick.kind === "purpose" ? { n: m.purposes[pick.k], ...MATRIX_PURPOSE[pick.k] }
     : { n: m.ages[pick.i].value, label: `Age ${fmtAge(m.ages[pick.i].age)}`, text: "The energy leading this stretch of the age line, on the outer ring of the wheel." };
   const name = arcanaName(sel.n, "marseille");
@@ -80,36 +112,53 @@ export default function MatrixWheel({ m, birthDate }: { m: FullMatrix; birthDate
 
   return (
     <div className="mx">
+      <div className="mx-lines" role="group" aria-label="Lines of the matrix">
+        {(Object.keys(LINES) as LineKey[]).map((k) => (
+          <button key={k} type="button" aria-pressed={pick.kind === "line" && pick.k === k} className={`mx-line${pick.kind === "line" && pick.k === k ? " on" : ""}`}
+            onClick={() => setPick(pick.kind === "line" && pick.k === k ? { kind: "point", k: "E" } : { kind: "line", k })}>
+            <Icon n={LINES[k].icon} />{LINES[k].label}
+          </button>
+        ))}
+      </div>
       <div className="mx-top">
-        <svg className="mx-wheel" viewBox={`-24 -24 ${S + 48} ${S + 48}`} role="group" aria-label="Destiny Matrix wheel. Each point is a button.">
+        <svg className="mx-wheel" viewBox="18 18 604 604" role="group" aria-label="Destiny Matrix wheel. Each point is a button.">
           <defs>
             <filter id="mx-glow" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="6" /></filter>
           </defs>
           <g stroke="#C9B8A3" fill="none">
-            <circle cx={c} cy={c} r={RING_R} strokeOpacity={0.35} />
-            <circle cx={c} cy={c} r={RING_R + 31} strokeOpacity={0.18} />
-            <polygon points={oct} strokeOpacity={0.14} />
-            <polygon points={sq(["F", "G", "H", "I"])} strokeOpacity={0.35} />
-            <polygon points={sq(["A", "B", "C", "D"])} strokeOpacity={0.35} />
-            <line x1={P.A[0]} y1={c} x2={P.C[0]} y2={c} strokeOpacity={0.14} />
-            <line x1={c} y1={P.B[1]} x2={c} y2={P.D[1]} strokeOpacity={0.14} />
-            <polyline points={sq(["C2", "K", "D2"])} strokeOpacity={0.35} strokeDasharray="4 4" />
+            <polygon points={OV.slice(0, 8).map((v) => v.join(",")).join(" ")} strokeOpacity={0.55} strokeWidth={1.5} />
+            <polygon points={oct} strokeOpacity={0.3} />
+            <polygon points={sq(["F", "G", "H", "I"])} strokeOpacity={0.6} strokeWidth={1.5} />
+            <polygon points={sq(["A", "B", "C", "D"])} strokeOpacity={0.6} strokeWidth={1.5} />
+            <line x1={P.A[0]} y1={c} x2={P.C[0]} y2={c} strokeOpacity={0.3} />
+            <line x1={c} y1={P.B[1]} x2={c} y2={P.D[1]} strokeOpacity={0.3} />
+            <polyline points={sq(["C2", "K", "D2"])} strokeOpacity={0.7} strokeDasharray="5 5" strokeWidth={1.5} />
           </g>
-          {/* Generation lines: male (father's side, F to H) muted violet, female (mother's side, G to I) oxblood. */}
-          <line x1={P.F[0]} y1={P.F[1]} x2={P.H[0]} y2={P.H[1]} stroke="#7B4F9E" strokeOpacity={0.7} strokeWidth={1} />
-          <line x1={P.G[0]} y1={P.G[1]} x2={P.I[0]} y2={P.I[1]} stroke="#9E2A2B" strokeOpacity={0.8} strokeWidth={1} />
+          {/* Generation lines: arrows from the center out. Male (father's side) muted violet to F and H,
+              female (mother's side) oxblood-red to G and I. Colours as before, brighter for contrast. */}
+          <defs>
+            <marker id="mx-ar-m" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#9B6FC0" /></marker>
+            <marker id="mx-ar-f" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#C2413F" /></marker>
+          </defs>
+          {([["F2", "m"], ["H2", "m"], ["G2", "f"], ["I2", "f"]] as const).map(([k, g]) => {
+            const [x, y] = P[k], dx = x - c, dy = y - c, L = Math.hypot(dx, dy), a = 40 / L, b = (L - 22) / L;
+            return <line key={k} x1={c + dx * a} y1={c + dy * a} x2={c + dx * b} y2={c + dy * b} stroke={g === "m" ? "#9B6FC0" : "#C2413F"} strokeWidth={2} markerEnd={`url(#mx-ar-${g})`} />;
+          })}
+          <text className="mx-gen" transform={`translate(${c - 40} ${c - 60}) rotate(45)`} textAnchor="middle">father&apos;s</text>
+          <text className="mx-gen" transform={`translate(${c + 40} ${c - 60}) rotate(-45)`} textAnchor="middle">mother&apos;s</text>
+          {line && <polyline points={sq(line.pts)} fill="none" stroke={IVORY} strokeWidth={4} strokeLinejoin="round" strokeLinecap="round" opacity={0.9} />}
 
           {m.ages.map((s, i) => {
             if (s.point) {
-              const [x, y] = ringAt(i, RING_R + 44);
-              return <text key={i} x={x} y={y + 5} textAnchor="middle" className="mx-age">{s.age}</text>;
+              const d = i / 8, [x, y] = vAt(d, 30);
+              return <text key={i} x={x} y={y - 2} textAnchor="middle" className="mx-age">{s.age}<tspan x={x} dy={14} className="mx-yrs">years</tspan></text>;
             }
-            const [x, y] = ringAt(i, RING_R), [tx, ty] = ringAt(i, RING_R + 18);
+            const [x, y] = octAt(i, 0), [tx, ty] = octAt(i, 18), five = i % 8 === 4;
             const now = i === nowIdx, on = pick.kind === "age" && pick.i === i;
             return (
               <g key={i} className={`mx-pt${on ? " on" : ""}`} tabIndex={0} role="button" aria-label={`Age ${fmtAge(s.age)}: ${s.value}, ${arcanaName(s.value, "marseille")}${now ? ", your current age" : ""}`}
                 onClick={() => setPick({ kind: "age", i })} onKeyDown={(e) => onKey(e, { kind: "age", i })}>
-                <circle cx={x} cy={y} r={now ? 6 : 3} fill={now ? IVORY : "#C9B8A3"} fillOpacity={now ? 1 : 0.6} />
+                <circle cx={x} cy={y} r={now ? 6 : five ? 4.5 : 3} fill={now ? IVORY : five ? "#0E0C0D" : "#D6C8B4"} stroke={five && !now ? "#D6C8B4" : "none"} strokeWidth={1.5} />
                 <circle cx={tx} cy={ty} r={12} fill="transparent" />
                 <text x={tx} y={ty + 4} textAnchor="middle" className={now ? "mx-n now" : "mx-n"}>{s.value}</text>
               </g>
@@ -119,7 +168,7 @@ export default function MatrixWheel({ m, birthDate }: { m: FullMatrix; birthDate
           {ORDER.map((k) => {
             const l = lookOf(k), [x, y] = P[k], on = pick.kind === "point" && pick.k === k;
             return (
-              <g key={k} className={`mx-pt${on ? " on" : ""}`} tabIndex={0} role="button"
+              <g key={k} className={`mx-pt${on ? " on" : ""}${line ? (lit.has(k) ? " lit" : " dim") : ""}`} tabIndex={0} role="button"
                 aria-label={`${MATRIX_WHEEL[k].label}: ${m.points[k]}, ${arcanaName(m.points[k], "marseille")}`}
                 onClick={() => setPick({ kind: "point", k })} onKeyDown={(e) => onKey(e, { kind: "point", k })}>
                 {l.ch && <circle cx={x} cy={y} r={l.r + 5} fill={l.ch.color} opacity={0.4} filter="url(#mx-glow)" className="mx-glow" />}
@@ -128,10 +177,25 @@ export default function MatrixWheel({ m, birthDate }: { m: FullMatrix; birthDate
               </g>
             );
           })}
-          <text x={P.money[0] + 20} y={P.money[1] + 24} className="mx-brush">钱</text>
-          <text x={P.love[0] + 6} y={P.love[1] + 34} className="mx-brush">爱</text>
+          {/* Love and money icons, as on most matrix charts: $ above the dashed line, heart below it. */}
+          <text x={c + 72} y={c + 14} className="mx-ico money" textAnchor="middle" aria-hidden="true">$</text>
+          <path aria-hidden="true" transform={`translate(${c - 14} ${c + 56}) scale(1.2)`} fill="#C2413F"
+            d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z" />
         </svg>
 
+        {line ? (
+        <div className="card mx-detail" aria-live="polite">
+          <p className="eyebrow mx-eb"><Icon n={line.icon} />{line.label}{line.label.endsWith("line") ? "" : " line"}</p>
+          <div className="mx-seq">
+            {line.pts.map((k, j) => (
+              <span key={k} className="mx-seq-i">{j > 0 && <span className="mx-arrow" aria-hidden="true">→</span>}
+                <button type="button" onClick={() => setPick({ kind: "point", k })} aria-label={`${MATRIX_WHEEL[k].label}: ${m.points[k]}`}>{m.points[k]}</button></span>
+            ))}
+          </div>
+          <p>{line.text}</p>
+          <p className="hint">Tap a number to read it.</p>
+        </div>
+        ) : (
         <div className="card mx-detail" aria-live="polite">
           <p className="eyebrow">{sel.label}</p>
           <p className="mx-big">{sel.n}</p>
@@ -141,8 +205,9 @@ export default function MatrixWheel({ m, birthDate }: { m: FullMatrix; birthDate
           <p className="small"><strong>Light side:</strong> {energy(sel.n).light}</p>
           <p className="small"><strong>Shadow side:</strong> {energy(sel.n).shadow}</p>
           <p className="small"><Link href={`/numbers/${sel.n}`}>Everything about {sel.n}</Link></p>
-          <p className="hint">Tap any point on the wheel, a purpose or an age to read it.</p>
+          <p className="hint">Tap any point on the wheel, a line, a purpose or an age to read it.</p>
         </div>
+        )}
       </div>
 
       <div>

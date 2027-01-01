@@ -510,3 +510,34 @@ html[data-intro="seen"] .hero .intro, html[data-intro="seen"] .hz-stroke, html[d
 .report > .glance ul { margin-top: 0; }
 .report > .jump { margin-top: -56px; }
 @media (max-width: 700px) { .report > .glance { margin-top: -28px; } .report > .jump { margin-top: -60px; } }
+
+/* Contrast pass (Shan, 2027-01-01): same colours, clearer. Body one weight up, muted text and lines brighter. */
+:root { --silver: #D6C8B4; --muted: #D6C8B4; --hairline: rgba(232,224,210,.3); --outline: rgba(232,224,210,.45); }
+body { font-weight: 400; }
+/* Card hover: no zebra strip. The border brightens, the card lifts 2px and its links underline. */
+.card::after { content: none; }
+.card { transition: border-color .2s var(--ease), transform .2s var(--ease); }
+.sgrid .card:hover, .pcard:hover { border-color: var(--bone); transform: translateY(-2px); }
+.sgrid .card:hover a, .pcard:hover a { text-decoration: underline; text-decoration-thickness: 1.5px; }
+@media (prefers-reduced-motion: reduce) { .sgrid .card:hover, .pcard:hover { transform: none; } }
+
+/* Matrix wheel: octagon age ring, generation arrows, love/money icons, named lines. */
+.mx-age { font: 500 14px var(--ui); fill: var(--bone); fill-opacity: 1; }
+.mx-yrs { font: 400 11px var(--ui); fill: var(--silver); }
+.mx-n { font-size: 13px; fill: var(--bone); fill-opacity: .9; }
+.mx-gen { font: 500 16px var(--ui); fill: var(--silver); letter-spacing: .02em; }
+.mx-ico.money { font: 600 30px var(--ui); fill: #6FA36F; }
+.mx-pt.dim { opacity: .3; }
+.mx-pt.lit .mx-dot { stroke: var(--bone); stroke-width: 3; }
+.mx-lines { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 18px; }
+.mx-line { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 14px; background: none; border: 1px solid var(--outline); border-radius: var(--radius); color: var(--bone); font: 500 14px var(--ui); cursor: pointer; }
+.mx-line:hover { border-color: var(--bone); }
+.mx-line.on { background: var(--bone); color: var(--obsidian); border-color: var(--bone); }
+.mx-eb { display: flex; align-items: center; gap: 6px; }
+.mx-seq { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 10px 0 14px; }
+.mx-seq-i { display: inline-flex; align-items: center; gap: 6px; }
+.mx-seq button { display: grid; place-items: center; width: 44px; height: 44px; border: 1.5px solid var(--bone); border-radius: 50%; background: none; color: var(--bone); font: 400 19px var(--head); cursor: pointer; }
+.mx-seq button:hover { background: var(--oxblood); }
+.mx-arrow { color: var(--silver); }
+.mx-lines { margin-bottom: -16px; }
+.mx-pt.dim { opacity: .4; }
