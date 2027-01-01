@@ -232,3 +232,5 @@ Built:
 - Saved details are validated (`readSaved` in `ReadingView.tsx`, uses `checkBirth`); stale data shows "Let's enter your details again".
 - Compatibility: `YoursShortcut` at the top for returning visitors ("Compare now" → #yours). Sample stays first.
 Result: phone reading about 9,400px (−27%), desktop −21%. Batch 2 = font subsetting (speed). Batch 3 = "more interesting" options, shown to Shan first.
+
+**Batch 2, speed (2027-01-01):** fonts are self-hosted subsets via `next/font/local` in `src/app/fonts/` (README there has the exact `pyftsubset` command and character list). Font CSS 167 KB → 9 KB; fonts per page 150–450 KB → 91–118 KB; first paint ~1.7s → ~1.1s; reading main content 3.9s → 2.5s (slow 4G, 4x CPU). Home "largest paint" is ~2.6s because it waits for the hero intro animation, not loading. **Adding a new Chinese character anywhere means re-running the subset**, or it renders in a fallback font. Deployed together with batch 1 on 2027-01-01.
