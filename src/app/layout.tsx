@@ -2,16 +2,27 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import NavAccount from "@/components/NavAccount";
 import { NavToggle, ReadingLink } from "@/components/NavMenu";
-import { Ma_Shan_Zheng, ZCOOL_XiaoWei, Zen_Kaku_Gothic_New, Pinyon_Script } from "next/font/google";
+import localFont from "next/font/local";
 import { Suspense } from "react";
 import Motion from "@/components/Motion";
 import ShojiShade from "@/components/ShojiShade";
 import "./globals.css";
 
-const brush = Ma_Shan_Zheng({ weight: "400", preload: false, variable: "--f-brush", display: "swap" });
-const head = ZCOOL_XiaoWei({ weight: "400", preload: false, variable: "--f-head", display: "swap" });
-const body = Zen_Kaku_Gothic_New({ weight: ["300", "400", "500"], preload: false, variable: "--f-body", display: "swap" });
-const script = Pinyon_Script({ weight: "400", subsets: ["latin"], preload: false, variable: "--f-script", display: "swap" });
+// Fonts are self-hosted subsets (SIL OFL 1.1, from github.com/google/fonts), cut with fonttools pyftsubset to
+// Latin, Latin-1, Latin Extended-A, common punctuation and arrows, plus the Chinese characters the site uses.
+// The full Google versions of the Chinese fonts made the browser fetch many large slices. Add characters:
+// see src/app/fonts/README.md.
+const brush = localFont({ src: "./fonts/brush.woff2", variable: "--f-brush", display: "swap", adjustFontFallback: false });
+const head = localFont({ src: "./fonts/head.woff2", variable: "--f-head", display: "swap", adjustFontFallback: false });
+const body = localFont({
+  src: [
+    { path: "./fonts/body-300.woff2", weight: "300" },
+    { path: "./fonts/body-400.woff2", weight: "400" },
+    { path: "./fonts/body-500.woff2", weight: "500" },
+  ],
+  variable: "--f-body", display: "swap", adjustFontFallback: false,
+});
+const script = localFont({ src: "./fonts/script.woff2", variable: "--f-script", display: "swap", preload: false, adjustFontFallback: false });
 
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "https://empress-rust.vercel.app"),
