@@ -72,3 +72,14 @@ export function zonedToUtc(date: string, time: string, timeZone: string) {
   t = guess - offsetAt(t);
   return new Date(t);
 }
+
+// Moon right now, for /journal: phase name, Sun–Moon angle (0 new, 180 full), and the next new and full moon.
+export function moonNow(d: Date) {
+  const angle = A.MoonPhase(d);
+  return {
+    name: moonPhase(d), angle,
+    nextNew: A.SearchMoonPhase(0, d, 35)!.date.toISOString(),
+    nextFull: A.SearchMoonPhase(180, d, 35)!.date.toISOString(),
+  };
+}
+export type MoonNow = ReturnType<typeof moonNow>;

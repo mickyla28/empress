@@ -11,9 +11,9 @@ import ProfileCard from "@/components/ProfileCard";
 
 export const metadata: Metadata = { title: "Home · Empress" };
 
-const SOON = [
-  ["牌", "Tarot", "All 78 cards and spreads"],
-  ["愿", "Manifestation", "Intentions and a journal"],
+const MORE = [
+  ["牌", "Ask the cards", "Draw one tarot card for a question", "/tarot"],
+  ["愿", "Moon and journal", "Moon intentions and a private journal", "/journal"],
 ];
 
 async function Dashboard() {
@@ -72,14 +72,12 @@ export default function HomePage() {
       </Suspense>
 
       <section className="soon">
-        <h2>Coming next</h2>
-        <p className="muted">Readings, Today and Compatibility are ready. These are next.</p>
+        <h2>Also on Empress</h2>
         <ul className="soon-list">
-          {SOON.map(([k, t, d]) => (
+          {MORE.map(([k, t, d, href]) => (
             <li key={t} className="card soon-card">
               <ArchMark char={k} />
-              <div><h3>{t}</h3><p className="muted small">{d}</p></div>
-              <span className="soon-tag">Soon</span>
+              <div><h3><Link href={href}>{t}</Link></h3><p className="muted small">{d}</p></div>
             </li>
           ))}
         </ul>

@@ -19,12 +19,14 @@ export default function PrivacyPage() {
         <ul>
           <li>Your birth details stay in this browser only (local storage). They are not sent to our database.</li>
           <li>Your reading is worked out on our server from those details and is not stored.</li>
+          <li>Journal entries you write without an account stay in this browser only.</li>
           <li>When you search for a birthplace, the place name you type goes to Open-Meteo, a free map service, to find its coordinates and time zone.</li>
         </ul>
 
         <h2>With an account</h2>
         <ul>
           <li>We keep your email address and the birth profiles you save: name, birth date, time, place and its coordinates.</li>
+          <li>Journal entries you save are kept with your account. Only you can read them.</li>
           <li>Passwords are stored scrambled (hashed) by our sign-in provider. Nobody can read them, including us.</li>
           <li>Data is stored with Supabase in Singapore. Each account can only read its own profiles.</li>
           <li>We use one cookie to keep you signed in. No ad or tracking cookies.</li>
@@ -48,10 +50,11 @@ export default function PrivacyPage() {
         <ul>
           <li>Guest details: clear this site&apos;s data in your browser, or use &ldquo;Forget these details&rdquo; on your reading.</li>
           <li>Saved profiles: remove them any time from <Link href="/home">Profiles</Link>.</li>
+          <li>Journal entries: delete any entry from <Link href="/journal">Journal</Link>.</li>
           <li>To delete your whole account, contact us and we&apos;ll remove it.</li>
         </ul>
 
-        <p className="muted small">Our hosting provider (Vercel) keeps short-lived server logs, including IP addresses, to keep the site running. Last updated 23 December 2026.</p>
+        <p className="muted small">Our hosting provider (Vercel) keeps short-lived server logs, including IP addresses, to keep the site running. Last updated 1 January 2027.</p>
       </div>
     </main>
   );

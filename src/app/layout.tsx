@@ -48,6 +48,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
               <Link href="/today">Today</Link>
               <Link href="/compatibility">Compatibility</Link>
               <Link href="/tarot">Tarot</Link>
+              <Link href="/journal">Journal</Link>
               <Link href="/numbers">Numbers</Link>
               <Suspense fallback={<span className="push acct-wait" aria-hidden="true" />}>
                 <NavAccount />

@@ -58,8 +58,9 @@ export default function TarotDraw() {
           <p className="tr-do"><strong>Try this</strong>{card.act}</p>
           <div className="tr-act">
             <button type="button" className="btn fill" onClick={again}>Draw for a new question</button>
-            {card.matrix && <Link className="btn" href={`/numbers/${card.matrix}`}>More about {card.name}</Link>}
+            <Link className="btn" href={`/journal?card=${card.id}`}>Write about this card</Link>
           </div>
+          {card.matrix && <p className="tr-more"><Link href={`/numbers/${card.matrix}`}>More about {card.name}</Link></p>}
         </div>
       </div>
     );
