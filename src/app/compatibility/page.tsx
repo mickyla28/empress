@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
-import CompatView from "@/components/CompatView";
+import CompatView, { YoursShortcut } from "@/components/CompatView";
 import CompatReport from "@/components/CompatReport";
 import { buildCompat } from "@/lib/compat";
 import { checkBirth, type BirthInput } from "@/lib/birth";
@@ -48,6 +48,7 @@ export default async function CompatibilityPage({ searchParams }: { searchParams
         </div>
       </div>
 
+      <YoursShortcut />
       <div className="sample-head">
         <p className="sample-tag">Sample reading</p>
         <p className="muted small">Maya and Leo are made up. This is exactly what you&apos;ll get for the two of you. <a href="#yours">Skip to yours</a></p>

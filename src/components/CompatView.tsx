@@ -1,10 +1,10 @@
 "use client";
 
-import { use, useState } from "react";
+import { use, useEffect, useState } from "react";
 import { browser } from "react-dom";
 import BirthFields from "@/components/BirthFields";
 import CompatReport from "@/components/CompatReport";
-import { DetailsCard, readGuest } from "@/components/ReadingView";
+import { DetailsCard, readGuest, readSaved } from "@/components/ReadingView";
 import { getCompat } from "@/app/compatibility/actions";
 import { checkBirth, GUEST_KEY, PARTNER_KEY, withPrefix, type BirthInput } from "@/lib/birth";
 import type { Compat } from "@/lib/compat";
@@ -12,13 +12,7 @@ import type { Compat } from "@/lib/compat";
 const cap = (w: string) => w.charAt(0).toUpperCase() + w.slice(1).toLowerCase();
 const first = (d: BirthInput | null, fallback: string) => (d?.full_name ? cap(d.full_name.split(/\s+/)[0]) : fallback);
 
-function readPartner(): BirthInput | null {
-  try {
-    return JSON.parse(localStorage.getItem(PARTNER_KEY) ?? "null");
-  } catch {
-    return null;
-  }
-}
+const readPartner = () => readSaved(PARTNER_KEY);
 
 // initialMe: a saved profile passed in by /compatibility?a=<id> (the "Compare" button on a profile card).
 // It is not copied into the guest slot in localStorage.
@@ -85,5 +79,18 @@ export default function CompatView({ initialMe = null }: { initialMe?: BirthInpu
         <span className="hint">No account needed. Their details stay in this browser.</span>
       </div>
     </form>
+  );
+}
+
+// Top-of-page shortcut for returning visitors: their details are already saved, so point them past the sample.
+export function YoursShortcut() {
+  const [me, setMe] = useState<BirthInput | null>(null);
+  useEffect(() => setMe(readGuest()), []);
+  if (!me) return null;
+  return (
+    <p className="yours-jump">
+      <span>You&apos;re saved as <strong>{first(me, "you")}</strong>. Only their details needed.</span>
+      <a className="btn fill small-btn" href="#yours">Compare now</a>
+    </p>
   );
 }

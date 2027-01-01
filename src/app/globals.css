@@ -413,3 +413,100 @@ html[data-intro="seen"] .hero .intro, html[data-intro="seen"] .hz-stroke, html[d
 .soon-card h3 { margin: 0; font-size: 20px; }
 .soon-card p { margin: 0; }
 .soon-tag { margin-left: auto; padding: 3px 10px; border: 1px solid var(--outline); border-radius: var(--radius); font: 500 12px var(--ui); color: var(--silver); }
+
+/* Navigation, batch 1 (2027-01-01): links sit in .nav-links; on phones they fold into a sheet behind "Menu",
+   and the bar slides away while scrolling down (Motion.tsx sets .nav-up). */
+.nav-links { display: contents; }
+.nav-toggle { display: none; }
+.nav { transition: transform .3s var(--ease); }
+@media (max-width: 700px) {
+  .nav .wrap { flex-wrap: nowrap; height: 56px; min-height: 0; padding-top: 0; padding-bottom: 0; }
+  .scrolled .nav .wrap { height: 56px; }
+  .nav-toggle { display: inline-flex; align-items: center; margin-left: auto; min-height: 44px; padding: 0 16px; border: 1px solid var(--outline); border-radius: var(--radius); background: none; color: var(--bone); font: 500 15px var(--ui); cursor: pointer; }
+  .nav-links { display: none; }
+  .menu-open .nav-links { display: flex; flex-direction: column; position: fixed; top: 56px; left: 0; right: 0; max-height: calc(100dvh - 56px); overflow-y: auto; padding: 8px 24px 28px; background: var(--obsidian); border-bottom: 1px solid var(--outline); }
+  .menu-open .nav-links > a, .menu-open .nav-links .acct summary { display: flex; align-items: center; min-height: 52px; font-size: 18px; color: var(--bone); border-bottom: 1px solid rgba(201,184,163,.16); }
+  .menu-open .nav-links .push { margin-left: 0; }
+  .menu-open .acct-menu { position: static; margin-top: 8px; }
+  .menu-open body { overflow: hidden; }
+  .nav-up .nav { transform: translateY(-100%); }
+  .to-top { right: 16px; bottom: 16px; width: 44px; height: 44px; }
+}
+
+/* Reading: at-a-glance summary and sticky section links */
+.glance ul { list-style: none; margin: 32px 0 0; padding: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); border: 1px solid var(--outline); border-radius: var(--radius); }
+.glance li + li { border-left: 1px solid rgba(201,184,163,.22); }
+.glance a { display: grid; gap: 2px; height: 100%; padding: 16px 18px; color: inherit; text-decoration: none; transition: background-color .2s var(--ease); }
+.glance a:hover, .glance a:focus-visible { background: rgba(232,224,210,.05); }
+.g-l { font: 500 13px var(--ui); color: var(--silver); }
+.g-v { font-family: var(--head); font-size: 22px; line-height: 1.2; color: var(--bone); }
+.g-n { font-size: 13px; line-height: 1.35; color: var(--silver); }
+@media (max-width: 1000px) {
+  .glance ul { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .glance li + li { border-left: 0; }
+  .glance li { border-bottom: 1px solid rgba(201,184,163,.22); }
+  .glance li:not(:nth-child(3n + 1)) { border-left: 1px solid rgba(201,184,163,.22); }
+  .glance li:nth-last-child(-n + 3) { border-bottom: 0; }
+}
+@media (max-width: 520px) {
+  .glance ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .glance li { border-left: 0 !important; border-bottom: 1px solid rgba(201,184,163,.22) !important; }
+  .glance li:nth-child(even) { border-left: 1px solid rgba(201,184,163,.22) !important; }
+  .glance li:nth-last-child(-n + 2) { border-bottom: 0 !important; }
+  .glance a { padding: 14px 16px; }
+  .g-v { font-size: 20px; }
+}
+
+.jump { position: sticky; top: 54px; z-index: 4; display: flex; gap: 6px; margin: 24px -8px 0; padding: 10px 8px; overflow-x: auto; scrollbar-width: none; background: rgba(14,12,13,.92); backdrop-filter: blur(8px); border-bottom: 1px solid rgba(201,184,163,.16); transition: top .3s var(--ease); }
+.jump::-webkit-scrollbar { display: none; }
+.jump a { flex: none; display: inline-flex; align-items: center; min-height: 40px; padding: 0 14px; border-radius: var(--radius); border: 1px solid transparent; color: var(--silver); font: 500 14px var(--ui); text-decoration: none; white-space: nowrap; transition: color .2s var(--ease), border-color .2s var(--ease); }
+.jump a:hover { color: var(--bone); }
+.jump a[aria-current] { color: var(--bone); border-color: var(--outline); }
+.rsec, .share-anchor { scroll-margin-top: 130px; }
+@media (max-width: 700px) {
+  .jump { top: 56px; margin: 20px -24px 0; padding: 8px 18px; }
+  .nav-up .jump { top: 0; }
+  .rsec, .share-anchor { scroll-margin-top: 80px; }
+}
+
+/* Phone tables: rows stack instead of scrolling sideways. Title and value on one line, text below. */
+@media (max-width: 700px) {
+  .table-wrap.stack { overflow: visible; padding: 0; }
+  .stack table, .stack tbody { display: block; }
+  .stack thead { display: none; }
+  .stack tr { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; padding: 16px 20px; border-bottom: 1px solid rgba(201,184,163,.22); }
+  .stack tr:last-child { border-bottom: 0; }
+  .stack th, .stack td { display: block; padding: 0 !important; border: 0 !important; }
+  .stack tbody th { flex: 1 1 auto; white-space: normal; font-size: 16px; }
+  .stack td.num { margin-left: auto; text-align: right; }
+  .stack td[data-label] { font-size: 14px; color: var(--silver); }
+  .stack td[data-label]::before { content: attr(data-label) " "; }
+  .stack td.full { flex: 1 1 100%; }
+}
+.yours-jump { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: center; justify-content: space-between; margin: 28px 0 0; padding: 16px 20px; border: 1px solid var(--outline); border-radius: var(--radius); }
+@media (max-width: 700px) {
+  .table-wrap th, .table-wrap td { padding: 10px 12px; }
+  .table-wrap table { font-size: 14px; }
+}
+.yours-jump .small-btn { margin-top: 0; }
+
+/* Folded detail (reference tables): one quiet row, opens in place. */
+.fold { margin-top: 24px; border-top: 1px solid rgba(201,184,163,.22); border-bottom: 1px solid rgba(201,184,163,.22); }
+.fold > summary { list-style: none; cursor: pointer; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; min-height: 56px; padding: 16px 36px 16px 0; position: relative; font: 500 16px var(--ui); color: var(--bone); }
+.fold > summary::-webkit-details-marker { display: none; }
+.fold > summary::after { content: ""; position: absolute; right: 8px; top: 24px; width: 8px; height: 8px; border: solid var(--silver); border-width: 0 1.5px 1.5px 0; transform: rotate(45deg); transition: transform .2s var(--ease); }
+.fold[open] > summary::after { transform: translateY(4px) rotate(-135deg); }
+.fold > summary:hover, .fold > summary:focus-visible { color: var(--mauve); }
+.fold[open] { padding-bottom: 20px; }
+.fold > .card { margin-top: 4px; }
+/* Phone tables with a title and three values (body chart, matrices side by side): three small columns. */
+@media (max-width: 700px) {
+  .stack.trio tbody th { flex-basis: 100%; }
+  .stack.trio td { flex: 1 1 0; margin-left: 0 !important; text-align: left; font-size: inherit; color: var(--bone); }
+  .stack.trio td[data-label]::before { display: block; content: attr(data-label); font: 500 13px var(--ui); color: var(--silver); margin-bottom: 2px; }
+}
+/* Summary and section bar sit close to the details card; the 80px rhythm starts at the first section. */
+.report > .glance { margin-top: -24px; }
+.report > .glance ul { margin-top: 0; }
+.report > .jump { margin-top: -56px; }
+@media (max-width: 700px) { .report > .glance { margin-top: -28px; } .report > .jump { margin-top: -60px; } }

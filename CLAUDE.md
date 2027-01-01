@@ -219,3 +219,16 @@ Quality bar for every feature: `docs/template.md` (security, legal, stress test,
 4. **Number pages** `/numbers` and `/numbers/[n]` (1–22 and 33, static): numerology (deep text `NUMBER_DEEP`), karmic debt, tarot (Rider-Waite, 0–21), Destiny Matrix (Marseille, 22 = Fool), numbering note. `sitemap.ts`, `robots.ts` (private routes and `/c/` disallowed), `metadataBase` = `NEXT_PUBLIC_SITE_URL` or the vercel.app URL. Update it when a real domain is set.
 
 Art direction (Shan, 2026-12-24): wants black-and-white Art Nouveau ink illustration (like a reference Empress card) for cards and graphics. The reference image is someone else's art and shows a real person's likeness: **don't copy or trace it**. Options: commission an illustrator, or use public-domain art (Pamela Colman Smith's 1909 tarot, Aubrey Beardsley). Slots: tarot cards (Phase 5), story-image mark (`mark` in `story.tsx`), number pages hero, landing hero art, daily reading header.
+
+## Navigation and phone pass, batch 1 (2027-01-01, on `dev`, not deployed)
+
+Audit first (phone 390px, slow 4G + 4x CPU): reading was 12,850px (15 phone screens) with no way to jump; tables scrolled sideways and hid meanings; 2-row nav stuck on top (13% of screen); back-to-top covered text; compatibility form ~12 screens down; broken `empress.guest` crashed /reading and /compatibility; LCP home 1.9s, today 3.3s, reading 3.9s (fonts: ~167 KB font CSS + 150–450 KB font files; batch 2).
+
+Built:
+- Nav: links in `.nav-links`; phones (≤700px) show one row with a Menu button (`NavToggle` in `NavMenu.tsx`) opening a sheet; nav slides away while scrolling down (`.nav-up`, set in `Motion.tsx`). `ReadingLink`: "My reading" when readable guest details exist, else "Start a reading". Numbers added to the nav. Profiles shows only when signed in (in `NavAccount`).
+- Back-to-top shows only while scrolling up.
+- Reading: at-a-glance row (`.glance`: Sun, Moon, Rising, Life Path, matrix center, birth card, each links to its section) and a sticky section bar (`SectionNav.tsx`, highlights the current section). Reference tables fold into `details.fold`: all placements, age line, body chart.
+- Phone tables: `.table-wrap.stack` stacks rows (title + value on one line, text below); `.stack.trio` for title + three values (body chart, compatibility matrices). No table scrolls sideways on phones.
+- Saved details are validated (`readSaved` in `ReadingView.tsx`, uses `checkBirth`); stale data shows "Let's enter your details again".
+- Compatibility: `YoursShortcut` at the top for returning visitors ("Compare now" → #yours). Sample stays first.
+Result: phone reading about 9,400px (−27%), desktop −21%. Batch 2 = font subsetting (speed). Batch 3 = "more interesting" options, shown to Shan first.

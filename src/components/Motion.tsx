@@ -3,8 +3,8 @@
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 
-// Calm motion from docs/template.md: sections fade up once, the nav shrinks on scroll, and a back-to-top button
-// appears on long pages. Content is only hidden after this runs, so the page still reads with JS off.
+// Calm motion from docs/template.md: sections fade up once, the nav shrinks on scroll (and hides while scrolling
+// down on phones), and a back-to-top button appears on long pages while scrolling up. Content is only hidden after this runs, so the page still reads with JS off.
 const SEL = ".band, .rsec, .read-list > li, .plist > li, .soon";
 
 export default function Motion() {
@@ -13,9 +13,17 @@ export default function Motion() {
 
   useEffect(() => {
     const root = document.documentElement;
+    // Scrolling down hides the phone nav and the back-to-top button so they don't sit on the text;
+    // scrolling up brings both back. Small jitters (under 8px) are ignored.
+    let last = scrollY;
     const onScroll = () => {
-      root.classList.toggle("scrolled", scrollY > 24);
-      setTop(scrollY > 1200);
+      const y = scrollY, d = y - last;
+      root.classList.toggle("scrolled", y > 24);
+      if (Math.abs(d) < 8) return;
+      const down = d > 0 && y > 160 && !root.classList.contains("menu-open");
+      root.classList.toggle("nav-up", down);
+      setTop(!down && y > 1200);
+      last = y;
     };
     onScroll();
     addEventListener("scroll", onScroll, { passive: true });

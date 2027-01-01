@@ -109,16 +109,16 @@ export default function CompatReport({ c, sample = false }: { c: Compat; sample?
       </Section>
 
       <Section k="数" title="Numbers together">
-        <div className="card table-wrap">
+        <div className="card table-wrap stack">
           <table>
             <tbody>
               {[c.a, c.b].map((p) => (
-                <tr key={p.label}><th scope="row">{p.label}: Life Path</th><td className="num">{p.lifePath}</td><td>{NUMBER[p.lifePath]}</td></tr>
+                <tr key={p.label}><th scope="row">{p.label}: Life Path</th><td className="num">{p.lifePath}</td><td className="full">{NUMBER[p.lifePath]}</td></tr>
               ))}
               <tr>
                 <th scope="row">Couple matrix center<br /><span className="muted small">Marseille numbering</span></th>
                 <td className="num">{c.coupleCenter}</td>
-                <td><strong>{arcanaName(c.coupleCenter, "marseille")}</strong><br /><span className="hook">{energy(c.coupleCenter).hook}</span><br /><span className="muted small">{energy(c.coupleCenter).love} This uses one of several competing couple-matrix methods.</span></td>
+                <td className="full"><strong>{arcanaName(c.coupleCenter, "marseille")}</strong><br /><span className="hook">{energy(c.coupleCenter).hook}</span><br /><span className="muted small">{energy(c.coupleCenter).love} This uses one of several competing couple-matrix methods.</span></td>
               </tr>
             </tbody>
           </table>
@@ -127,17 +127,17 @@ export default function CompatReport({ c, sample = false }: { c: Compat; sample?
       </Section>
 
       <Section k="阵" title="Your matrices side by side" sub="Marseille numbering. Together = both points added, one of several couple-matrix methods.">
-        <div className="card table-wrap">
+        <div className="card table-wrap stack trio">
           <table>
             <thead><tr><th scope="col">Point</th><th scope="col">{A}</th><th scope="col">{B}</th><th scope="col">Together</th></tr></thead>
             <tbody>
               {c.matrix.map((r) => {
                 const label = r.key in MATRIX_POINT ? MATRIX_POINT[r.key as keyof typeof MATRIX_POINT].label : MATRIX_WHEEL[r.key].label;
-                const cell = (n: number) => <td><span className="num">{n}</span><br /><span className="muted small">{arcanaName(n, "marseille")}</span></td>;
+                const cell = (n: number, who: string) => <td data-label={who}><span className="num">{n}</span><br /><span className="muted small">{arcanaName(n, "marseille")}</span></td>;
                 return (
                   <tr key={r.key}>
                     <th scope="row">{label}{r.a === r.b && <><br /><span className="muted small">Same energy</span></>}</th>
-                    {cell(r.a)}{cell(r.b)}{cell(r.together)}
+                    {cell(r.a, A)}{cell(r.b, B)}{cell(r.together, "Together")}
                   </tr>
                 );
               })}

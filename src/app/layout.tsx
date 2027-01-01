@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import NavAccount from "@/components/NavAccount";
+import { NavToggle, ReadingLink } from "@/components/NavMenu";
 import { Ma_Shan_Zheng, ZCOOL_XiaoWei, Zen_Kaku_Gothic_New, Pinyon_Script } from "next/font/google";
 import { Suspense } from "react";
 import Motion from "@/components/Motion";
@@ -30,13 +31,16 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <nav className="nav">
           <div className="wrap">
             <Link href="/" className="logo">Empress</Link>
-            <Link href="/start">Start a reading</Link>
-            <Link href="/today">Today</Link>
-            <Link href="/compatibility">Compatibility</Link>
-            <Link href="/home">Profiles</Link>
-            <Suspense fallback={<span className="push acct-wait" aria-hidden="true" />}>
-              <NavAccount />
-            </Suspense>
+            <div className="nav-links" id="nav-links">
+              <Suspense fallback={<Link href="/start">Start a reading</Link>}><ReadingLink /></Suspense>
+              <Link href="/today">Today</Link>
+              <Link href="/compatibility">Compatibility</Link>
+              <Link href="/numbers">Numbers</Link>
+              <Suspense fallback={<span className="push acct-wait" aria-hidden="true" />}>
+                <NavAccount />
+              </Suspense>
+            </div>
+            <Suspense fallback={<button type="button" className="nav-toggle" aria-hidden="true" tabIndex={-1}>Menu</button>}><NavToggle /></Suspense>
           </div>
         </nav>
         {children}

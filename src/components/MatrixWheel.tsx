@@ -157,8 +157,8 @@ export default function MatrixWheel({ m, birthDate }: { m: FullMatrix; birthDate
         </div>
       </div>
 
-      <div>
-        <h3 className="mx-h">Age line, 0 to 80</h3>
+      <details className="fold">
+        <summary><span>Age line, 0 to 80</span><span className="muted small">What each stage of life carries</span></summary>
         <p className="muted small">The outer ring, read clockwise from the left point. Ages between the main points are approximate.</p>
         <div className="mx-tl">
           {Array.from({ length: 8 }, (_, d) => (
@@ -179,7 +179,7 @@ export default function MatrixWheel({ m, birthDate }: { m: FullMatrix; birthDate
             </div>
           ))}
         </div>
-      </div>
+      </details>
       <ChakraTable m={m} />
       <p className="hint">The five main points (A to E) follow the standard method. The other points, especially love and money, are worked out differently by different schools.</p>
     </div>
@@ -192,10 +192,10 @@ function ChakraTable({ m }: { m: FullMatrix }) {
   const rows = CHAKRA.map((ch) => { const p = m.points[ch.phys], e = m.points[ch.energy]; return { ch, p, e, em: red22(p + e) }; });
   const sum = (f: (r: (typeof rows)[number]) => number) => red22(rows.reduce((a, r) => a + f(r), 0));
   return (
-    <section className="mx-chakra">
-      <h3 className="mx-h">Physical &amp; Energy Body Chart</h3>
+    <details className="fold mx-chakra">
+      <summary><span>Physical &amp; Energy Body Chart</span><span className="muted small">Your seven chakras in numbers</span></summary>
       <p className="muted small">Each chakra reads two points of your matrix: physical from the left-to-right line, energy from the top-to-bottom line. Emotions is both added. This is one common layout; schools differ. For reflection, not medical advice.</p>
-      <div className="card table-wrap">
+      <div className="card table-wrap stack trio">
         <table>
           <thead><tr><th scope="col">Chakra</th><th scope="col">Physical</th><th scope="col">Energy</th><th scope="col">Emotions</th></tr></thead>
           <tbody>
@@ -207,16 +207,16 @@ function ChakraTable({ m }: { m: FullMatrix }) {
                     <span><strong>{ch.name}</strong><br /><span className="muted small">{ch.en} · {ch.body}</span></span>
                   </span>
                 </th>
-                <td className="num">{p}</td><td className="num">{e}</td><td className="num">{em}</td>
+                <td className="num" data-label="Physical">{p}</td><td className="num" data-label="Energy">{e}</td><td className="num" data-label="Emotions">{em}</td>
               </tr>
             ))}
             <tr className="ck-total">
               <th scope="row">Total</th>
-              <td className="num">{sum((r) => r.p)}</td><td className="num">{sum((r) => r.e)}</td><td className="num">{sum((r) => r.em)}</td>
+              <td className="num" data-label="Physical">{sum((r) => r.p)}</td><td className="num" data-label="Energy">{sum((r) => r.e)}</td><td className="num" data-label="Emotions">{sum((r) => r.em)}</td>
             </tr>
           </tbody>
         </table>
       </div>
-    </section>
+    </details>
   );
 }

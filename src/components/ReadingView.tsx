@@ -6,15 +6,27 @@ import { browser } from "react-dom";
 import GuestSave from "@/components/GuestSave";
 import ReadingReport from "@/components/ReadingReport";
 import { getReport } from "@/app/reading/actions";
-import { GUEST_KEY, type BirthInput } from "@/lib/birth";
+import { checkBirth, GUEST_KEY, type BirthInput } from "@/lib/birth";
 import type { Report } from "@/lib/report";
 
-export function readGuest(): BirthInput | null {
+// Saved details are checked with the same rules as the form, so old or broken data never crashes a page:
+// it reads as "no details" and the page asks for them again.
+export function readSaved(key: string): BirthInput | null {
   try {
-    return JSON.parse(localStorage.getItem(GUEST_KEY) ?? "null");
+    const raw = JSON.parse(localStorage.getItem(key) ?? "null");
+    if (!raw || typeof raw !== "object") return null;
+    const res = checkBirth(raw);
+    return res.ok ? res.data : null;
   } catch {
     return null;
   }
+}
+
+export const readGuest = () => readSaved(GUEST_KEY);
+
+// True when something is stored under the key but it can't be read (older version or edited by hand).
+export function savedIsStale(key: string) {
+  try { return localStorage.getItem(key) !== null && readSaved(key) === null; } catch { return false; }
 }
 
 export function fmtDate(d: string) {
@@ -45,6 +57,7 @@ export function DetailsCard({ name, date, time, place, children }: { name: strin
 export default function ReadingView() {
   use(browser("Guest birth details are kept in localStorage."));
   const [d] = useState(readGuest);
+  const [stale] = useState(() => savedIsStale(GUEST_KEY));
   const [state, setState] = useState<{ report?: Report; error?: string }>({});
 
   useEffect(() => {
@@ -54,8 +67,8 @@ export default function ReadingView() {
   if (!d)
     return (
       <div className="card empty">
-        <h2>No birth details yet</h2>
-        <p className="muted">Enter a birth date and place to start.</p>
+        <h2>{stale ? "Let's enter your details again" : "No birth details yet"}</h2>
+        <p className="muted">{stale ? "The details saved in this browser are from an older version of Empress, so they can't be read. It takes a minute." : "Enter a birth date and place to start."}</p>
         <Link className="btn fill" href="/start">Start a reading</Link>
       </div>
     );
