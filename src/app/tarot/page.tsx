@@ -16,7 +16,7 @@ export default function TarotPage() {
         <div><h1>Ask the cards</h1><p className="muted">Think of a question, then tap the deck to draw one card from all 78.</p></div>
       </div>
       <TarotDraw />
-      <p className="hint tr-note">Cards are Pamela Colman Smith&apos;s 1909 drawings, in Empress colours. Major cards use the same numbers as the rest of the site (8 Justice, 11 Strength); the Fool is 0 here and 22 in the Matrix. Tarot is for reflection, not prediction: your own choices matter more.</p>
+      <p className="hint tr-note">Tarot is for reflection, not prediction: your own choices matter more.</p>
     </main>
   );
 }

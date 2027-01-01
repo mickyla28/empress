@@ -608,17 +608,33 @@ body { font-weight: 400; }
 @keyframes tr-sh2 { 25% { transform: translateX(60px) rotate(7deg); } 50% { transform: translateX(-60px) rotate(-6deg); } }
 @keyframes tr-sh3 { 30% { transform: translateX(-40px) rotate(-5deg); } 60% { transform: translateX(50px) rotate(8deg); } }
 .tr-cta { margin: 0; font: 500 15px var(--ui); color: var(--silver); text-align: center; min-height: 24px; }
-.tr-result { display: grid; justify-items: center; text-align: center; gap: 0; margin-top: 36px; outline: none; }
-.tr-q { font: 400 20px/1.4 var(--head); color: var(--silver); margin: 0 0 20px; max-width: 34ch; }
+.tr-result { display: grid; gap: 28px; justify-items: center; margin-top: 32px; outline: none; }
 .tr-card { margin: 0; animation: tr-flip .7s var(--ease) both; }
-.tr-card img { display: block; width: min(72vw, 310px); height: auto; border-radius: var(--radius); border: 1px solid rgba(232,224,210,.45); box-shadow: 0 24px 60px -24px #000, 0 0 90px -30px rgba(90,26,36,.9); }
+.tr-card img { display: block; width: min(62vw, 300px); height: auto; border-radius: var(--radius); border: 1px solid rgba(232,224,210,.45); box-shadow: 0 24px 60px -24px #000, 0 0 90px -30px rgba(90,26,36,.9); }
 @keyframes tr-flip { from { opacity: 0; transform: perspective(900px) rotateY(80deg) scale(.96); } }
-.tr-label { font: 400 30px/1.2 var(--head); margin: 20px 0 0; display: flex; gap: 12px; align-items: baseline; justify-content: center; }
-.tr-label span { color: var(--silver); font-size: 24px; }
-.tr-text { max-width: 52ch; margin-top: 16px; }
-.tr-text p { margin: 0 0 12px; }
-.tr-main { font: 400 21px/1.45 var(--head); color: var(--bone); }
-.tr-act { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin: 14px 0 12px; }
+.tr-read { width: 100%; max-width: 560px; text-align: left; }
+.tr-label { font: 400 34px/1.15 var(--head); margin: 0; display: flex; gap: 12px; align-items: baseline; }
+.tr-label span { color: var(--silver); font-size: 26px; }
+.tr-keys { margin: 6px 0 0; font: 500 15px var(--ui); color: var(--silver); }
+.tr-main { margin: 18px 0 0; font: 400 20px/1.55 var(--head); color: var(--bone); }
+.tr-h { margin: 30px 0 0; font: 500 15px var(--ui); color: var(--silver); padding-bottom: 8px; border-bottom: 1px solid rgba(232,224,210,.2); }
+.tr-apply { margin: 0; }
+.tr-apply > div { display: grid; grid-template-columns: 130px 1fr; gap: 16px; padding: 12px 0; border-bottom: 1px solid rgba(232,224,210,.12); }
+.tr-apply dt { font: 500 15px/1.6 var(--ui); color: var(--bone); }
+.tr-apply dd { margin: 0; line-height: 1.6; }
+.tr-do { margin: 26px 0 0; padding: 16px 18px; border: 1px solid var(--outline); border-left: 3px solid var(--oxblood); border-radius: var(--radius); background: rgba(90,26,36,.14); line-height: 1.6; }
+.tr-do strong { display: block; font: 500 15px var(--ui); margin-bottom: 4px; }
+.tr-act { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
+@media (min-width: 900px) {
+  .tr-result { grid-template-columns: 300px minmax(0, 560px); justify-content: center; align-items: start; gap: 56px; }
+  .tr-card { position: sticky; top: 96px; }
+  .tr-card img { width: 300px; }
+}
+@media (max-width: 520px) {
+  .tr-apply > div { grid-template-columns: 1fr; gap: 2px; }
+  .tr-label { font-size: 30px; }
+  .tr-main { font-size: 19px; }
+}
 .tr-note { max-width: 70ch; margin: 56px auto 0; text-align: center; }
 @media (prefers-reduced-motion: reduce) { .tr-card, .tr-deck.shuffling .tr-back { animation: none; } }
 

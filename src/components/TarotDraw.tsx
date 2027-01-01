@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { DECK, type Tarot } from "@/lib/tarot";
 
 // One card per question (Shan, 2027-01-01): after a draw, a new question can be drawn only after a short pause,
@@ -15,6 +15,10 @@ export default function TarotDraw() {
   const [phase, setPhase] = useState<"idle" | "shuffle" | "shown">("idle");
   const [wait, setWait] = useState(0);
   const result = useRef<HTMLDivElement>(null);
+
+  // Next keeps page state when you leave and come back (Cache Components uses <Activity>).
+  // Reset to the deck when the page is hidden, so coming back shows the first look again.
+  useLayoutEffect(() => () => { setCard(null); setPhase("idle"); }, []);
 
   // Countdown for the pause between questions.
   useEffect(() => {
@@ -39,19 +43,24 @@ export default function TarotDraw() {
       <div className="tr-result" ref={result} tabIndex={-1} aria-live="polite">
         <figure className="tr-card">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={card.img} alt={`${card.name}, the 1909 Pamela Colman Smith drawing`} width={310} height={500} />
+          <img src={card.img} alt={`${card.name}: ${card.scene}`} width={310} height={500} />
         </figure>
-        <p className="tr-label">{card.label && <span>{card.label}</span>}{card.name}</p>
-        <div className="tr-text">
-          <p className="muted">{card.text[0]}</p>
-          <p className="tr-main">{card.text[1]}</p>
-          <p><strong>Try this:</strong> {card.text[2]}</p>
+        <div className="tr-read">
+          <h2 className="tr-label">{card.label && <span>{card.label}</span>}{card.name}</h2>
+          <p className="tr-keys">{card.keys}</p>
+          <p className="tr-main">{card.meaning}</p>
+          <h3 className="tr-h">For your question</h3>
+          <dl className="tr-apply">
+            <div><dt>Love</dt><dd>{card.love}</dd></div>
+            <div><dt>Work and money</dt><dd>{card.work}</dd></div>
+            <div><dt>A decision</dt><dd>{card.choice}</dd></div>
+          </dl>
+          <p className="tr-do"><strong>Try this</strong>{card.act}</p>
+          <div className="tr-act">
+            <button type="button" className="btn fill" onClick={again}>Draw for a new question</button>
+            {card.matrix && <Link className="btn" href={`/numbers/${card.matrix}`}>More about {card.name}</Link>}
+          </div>
         </div>
-        <div className="tr-act">
-          <button type="button" className="btn fill" onClick={again}>Ask another question</button>
-          {card.matrix && <Link className="btn" href={`/numbers/${card.matrix}`}>More about {card.name}</Link>}
-        </div>
-        <p className="hint">One card per question. Sit with this one for a moment before the next.</p>
       </div>
     );
 
