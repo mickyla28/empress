@@ -554,3 +554,15 @@ body { font-weight: 400; }
 .ntile.master .nt-w { color: var(--bone); }
 @media (max-width: 520px) { .ngrid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; } }
 @media (prefers-reduced-motion: reduce) { .ntile:hover { transform: none; } }
+
+/* Contrast pass 2 (Shan, 2027-01-01): visible card edges at rest, no text under 12px on the wheel or 14px elsewhere. */
+.card { border-color: rgba(232,224,210,.24); box-shadow: inset 0 1px 0 rgba(232,224,210,.06), 0 18px 40px -28px rgba(0,0,0,.9); }
+.light .card { box-shadow: none; }
+.hint { font-size: 14px; }
+.g-l, .g-n { font-size: 14px; }
+.soon-tag, .sample-tag { font-size: 13px; }
+.mx-age-chip { font-size: 12px; }
+.mx-yrs { font-size: 12.5px; }
+.mx-n { font-size: 14px; }
+.table-wrap th, .table-wrap td { border-bottom-color: rgba(232,224,210,.2); }
+@media (max-width: 700px) { .sh { align-items: center; } }
