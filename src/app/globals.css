@@ -541,3 +541,16 @@ body { font-weight: 400; }
 .mx-arrow { color: var(--silver); }
 .mx-lines { margin-bottom: -16px; }
 .mx-pt.dim { opacity: .4; }
+
+/* Numbers index grid (Shan, 2027-01-01). 2 columns on phone, up to 6 on desktop. */
+.ngrid { list-style: none; margin: 36px 0 0; padding: 0; display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 170px), 1fr)); }
+.ntile { display: flex; flex-direction: column; gap: 4px; height: 100%; min-height: 112px; padding: 16px 18px; border: 1px solid var(--outline); border-radius: var(--radius); color: var(--bone); text-decoration: none; transition: border-color .2s var(--ease), transform .2s var(--ease); }
+.ntile:hover, .ntile:focus-visible { border-color: var(--bone); transform: translateY(-2px); }
+.ntile.master { background: var(--glow); border-color: var(--oxblood); }
+.ntile.master:hover { border-color: var(--bone); }
+.nt-n { font: 400 38px/1 var(--head); }
+.nt-card { font: 400 18px/1.25 var(--head); }
+.nt-w { font: 400 14px/1.35 var(--ui); color: var(--silver); }
+.ntile.master .nt-w { color: var(--bone); }
+@media (max-width: 520px) { .ngrid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; } }
+@media (prefers-reduced-motion: reduce) { .ntile:hover { transform: none; } }

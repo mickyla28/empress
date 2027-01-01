@@ -8,21 +8,25 @@ export const metadata: Metadata = {
   alternates: { canonical: "/numbers" },
 };
 
+// Index as a grid of tiles (Shan, 2027-01-01): number, Matrix card name (Marseille numbering) and the
+// numerology keyword. Master numbers 11, 22 and 33 are the page's one accent.
 export default function NumbersIndex() {
   return (
     <main className="wrap page">
       <div className="sh">
         <span className="k" aria-hidden="true">数</span>
-        <div><h1>Number meanings</h1><p className="muted">Each number in numerology, tarot and the Destiny Matrix.</p></div>
+        <div><h1>Number meanings</h1><p className="muted">Tap a number for its numerology, tarot and Destiny Matrix meaning. Card names use the Matrix (Marseille) numbering.</p></div>
       </div>
-      <ol className="read-list">
+      <ol className="ngrid">
         {NUMBERS.map((n) => {
-          const i = numberInfo(n);
+          const i = numberInfo(n), word = i.numerology.split(":")[0].replace(/^Master number \d+, /, "");
           return (
             <li key={n}>
-              <span className="num-sm" aria-hidden="true">{n}</span>
-              <h3><Link href={`/numbers/${n}`}>Number {n}</Link></h3>
-              <p className="muted">{i.numerology}{i.matrix ? ` Matrix: ${i.matrix}.` : ""}</p>
+              <Link href={`/numbers/${n}`} className={i.master ? "ntile master" : "ntile"}>
+                <span className="nt-n">{n}</span>
+                <span className="nt-card">{i.matrix ?? "No card"}</span>
+                <span className="nt-w">{i.master ? `Master: ${word}` : i.core ? word : `Reduces to ${i.reduced}`}</span>
+              </Link>
             </li>
           );
         })}

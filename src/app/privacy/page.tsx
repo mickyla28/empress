@@ -35,7 +35,8 @@ export default function PrivacyPage() {
 
         <h2>What we don&apos;t do</h2>
         <ul>
-          <li>No analytics, no session recording, no ads.</li>
+          <li>We count page visits with Vercel Web Analytics. It uses no cookies, doesn&apos;t identify you and never sees your birth details. Nothing after a &quot;?&quot; in a page address is sent.</li>
+          <li>No session recording, no ads.</li>
           <li>We don&apos;t sell or share your details.</li>
           <li>Fonts are served from our own site, so your visit isn&apos;t reported to Google.</li>
         </ul>

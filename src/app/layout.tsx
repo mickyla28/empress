@@ -6,6 +6,7 @@ import localFont from "next/font/local";
 import { Suspense } from "react";
 import Motion from "@/components/Motion";
 import ShojiShade from "@/components/ShojiShade";
+import SiteAnalytics from "@/components/SiteAnalytics";
 import "./globals.css";
 
 // Fonts are self-hosted subsets (SIL OFL 1.1, from github.com/google/fonts), cut with fonttools pyftsubset to
@@ -65,6 +66,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           </div>
         </footer>
         <Suspense fallback={null}><Motion /></Suspense>
+        <SiteAnalytics />
       </body>
     </html>
   );
