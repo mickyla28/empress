@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useActionState } from "react";
 import type { AuthState } from "@/app/auth/actions";
+import PasswordInput from "@/components/PasswordInput";
 
 type Props = {
   mode: "login" | "signup";
@@ -23,7 +24,7 @@ export default function AuthForm({ mode, action }: Props) {
       </label>
       <label>
         Password
-        <input name="password" type="password" autoComplete={login ? "current-password" : "new-password"} minLength={login ? undefined : 8} required />
+        <PasswordInput name="password" autoComplete={login ? "current-password" : "new-password"} minLength={login ? undefined : 8} required />
       </label>
       {!login && (
         <label className="check">

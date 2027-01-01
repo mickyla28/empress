@@ -5,13 +5,12 @@ import { useEffect, useRef, useState } from "react";
 import { DECK, type Tarot } from "@/lib/tarot";
 
 // One card per question (Shan, 2027-01-01): after a draw, a new question can be drawn only after a short pause,
-// kept in localStorage so a refresh doesn't skip it. The question never leaves the browser and isn't stored.
+// kept in localStorage so a refresh doesn't skip it. No typed question (Shan): people hold it in their head.
 const LOCK_KEY = "empress.tarotLock", PAUSE_S = 30;
 const pick = (): Tarot => { const a = new Uint32Array(1); crypto.getRandomValues(a); return DECK[a[0] % DECK.length]; };
 const reduced = () => typeof matchMedia !== "undefined" && matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 export default function TarotDraw() {
-  const [q, setQ] = useState("");
   const [card, setCard] = useState<Tarot | null>(null);
   const [phase, setPhase] = useState<"idle" | "shuffle" | "shown">("idle");
   const [wait, setWait] = useState(0);
@@ -32,13 +31,12 @@ export default function TarotDraw() {
     setTimeout(() => { setPhase("shown"); setTimeout(() => result.current?.focus(), 50); }, reduced() ? 0 : 1100);
   };
   const again = () => {
-    setQ(""); setCard(null); setPhase("idle");
+    setCard(null); setPhase("idle");
   };
 
   if (phase === "shown" && card)
     return (
       <div className="tr-result" ref={result} tabIndex={-1} aria-live="polite">
-        {q.trim() && <p className="tr-q">&ldquo;{q.trim()}&rdquo;</p>}
         <figure className="tr-card">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={card.img} alt={`${card.name}, the 1909 Pamela Colman Smith drawing`} width={310} height={500} />
@@ -59,10 +57,7 @@ export default function TarotDraw() {
 
   return (
     <div className="tr-ask">
-      <label className="tr-field">
-        <span>What&apos;s on your mind? <span className="opt">(optional, stays on your phone)</span></span>
-        <input value={q} onChange={(e) => setQ(e.target.value)} maxLength={140} placeholder="Should I take the new job?" disabled={phase !== "idle"} />
-      </label>
+      <p className="tr-lead">Hold your question in your head.</p>
       <button type="button" className={`tr-deck${phase === "shuffle" ? " shuffling" : ""}`} onClick={draw} disabled={(wait > 0 && phase === "idle") || phase !== "idle"}
         aria-label={wait > 0 ? `Wait ${wait} seconds before the next draw` : "Draw a card"}>
         <span className="tr-back b3" aria-hidden="true" /><span className="tr-back b2" aria-hidden="true" />

@@ -589,7 +589,7 @@ body { font-weight: 400; }
 
 /* Ask the cards (/tarot). The deck is the page's one accent. */
 .tr-ask { display: grid; justify-items: center; gap: 22px; margin-top: 40px; }
-.tr-field { width: min(100%, 520px); }
+.tr-lead { margin: 0; font: 400 20px/1.4 var(--head); color: var(--bone); text-align: center; }
 .tr-deck { position: relative; width: 200px; height: 320px; padding: 0; background: none; border: 0; cursor: pointer; }
 .tr-deck:disabled { cursor: default; }
 .tr-deck:disabled:not(.shuffling) .tr-back { opacity: .55; }
@@ -621,3 +621,10 @@ body { font-weight: 400; }
 .tr-act { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin: 14px 0 12px; }
 .tr-note { max-width: 70ch; margin: 56px auto 0; text-align: center; }
 @media (prefers-reduced-motion: reduce) { .tr-card, .tr-deck.shuffling .tr-back { animation: none; } }
+
+/* Password show/hide eye */
+.pw { position: relative; display: block; }
+.pw input { padding-right: 52px; }
+.pw-eye { -webkit-tap-highlight-color: transparent; position: absolute; top: 1px; right: 1px; width: 46px; height: 46px; display: grid; place-items: center; padding: 0; background: none; border: 0; color: var(--silver); cursor: pointer; border-radius: var(--radius); }
+.pw-eye:hover, .pw-eye[aria-pressed="true"] { color: var(--bone); }
+.pw-eye:focus-visible { outline: 1px solid var(--mauve); outline-offset: -4px; }
