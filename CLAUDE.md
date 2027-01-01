@@ -234,3 +234,7 @@ Built:
 Result: phone reading about 9,400px (−27%), desktop −21%. Batch 2 = font subsetting (speed). Batch 3 = "more interesting" options, shown to Shan first.
 
 **Batch 2, speed (2027-01-01):** fonts are self-hosted subsets via `next/font/local` in `src/app/fonts/` (README there has the exact `pyftsubset` command and character list). Font CSS 167 KB → 9 KB; fonts per page 150–450 KB → 91–118 KB; first paint ~1.7s → ~1.1s; reading main content 3.9s → 2.5s (slow 4G, 4x CPU). Home "largest paint" is ~2.6s because it waits for the hero intro animation, not loading. **Adding a new Chinese character anywhere means re-running the subset**, or it renders in a fallback font. Deployed together with batch 1 on 2027-01-01.
+
+## Ask the cards `/tarot` (Shan, 2027-01-01, on `dev`, not deployed)
+
+One card from all 78, upright only. Optional question stays in the browser (never sent or stored). Pause: 30s after each draw (`empress.tarotLock` in localStorage, set at draw time so refresh can't skip it). Text in `src/lib/tarot.ts`: three plain sentences per card (what it shows / what it means / "Try this"). Majors use Marseille numbers (8 Justice, 11 Strength), Fool = 0, links to `/numbers/22`. Images `public/tarot/*.webp`: 1909 Pamela Colman Smith (public domain), fixed crop (number, title and frame removed), recoloured obsidian→bone with oxblood mid. Source and edits in `public/tarot/SOURCE.md`. Never use the 1971 U.S. Games scans (copyrighted). Not the dropped "daily pull": Shan asked for this on 2027-01-01.
