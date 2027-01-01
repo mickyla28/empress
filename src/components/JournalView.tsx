@@ -7,7 +7,7 @@ import { addEntry, deleteEntry, importEntries } from "@/app/journal/actions";
 import { dayNumber } from "@/components/DayEnergy";
 import type { MoonNow } from "@/lib/calc/astro";
 import { energy } from "@/lib/energies";
-import { LOCAL_KEY, MAX_BODY, MOODS, PROMPTS, cleanEntry, promptFor, type Entry, type Mood } from "@/lib/journal";
+import { AFFIRM, GUIDES, LOCAL_KEY, MAX_BODY, MOODS, PROMPTS, SESSIONS, SESSION_COUNT, cleanEntry, promptFor, sessionNow, type Entry, type Mood, type Session } from "@/lib/journal";
 import { DECK } from "@/lib/tarot";
 
 const localDay = () => new Date().toLocaleDateString("en-CA");
@@ -39,10 +39,16 @@ function MoonIcon({ angle }: { angle: number }) {
   );
 }
 
+type Mode = "moon" | "369" | "script" | "affirm";
+const MODES: [Mode, string][] = [["moon", "Moon"], ["369", "369"], ["script", "Scripting"], ["affirm", "Affirmation"]];
+
 export default function JournalView({ moon, signedIn, initial }: { moon: MoonNow; signedIn: boolean; initial: Entry[] | null }) {
   const params = useSearchParams();
-  const card = DECK.find((c) => c.id === params.get("card"))?.id;
-  const prompt = card ? "reflect" : promptFor(moon.angle);
+  const [mode, setMode] = useState<Mode>("moon");
+  const [session, setSession] = useState<Session>("morning");
+  const cardParam = DECK.find((c) => c.id === params.get("card"))?.id;
+  const card = mode === "moon" ? cardParam : undefined;
+  const prompt = mode !== "moon" ? mode : card ? "reflect" : promptFor(moon.angle);
   const p = card ? { title: `Write about ${cardName(card)}`, ask: "What came up when you saw this card? How does it fit your question?", placeholder: "It made me think about…" } : PROMPTS[prompt];
 
   const [entries, setEntries] = useState<Entry[]>(initial ?? []);
@@ -54,7 +60,7 @@ export default function JournalView({ moon, signedIn, initial }: { moon: MoonNow
   const [today, setToday] = useState("");
 
   useEffect(() => {
-    setToday(localDay());
+    setToday(localDay()); setSession(sessionNow());
     const l = readLocal();
     if (signedIn) setLocal(l); else setEntries(l);
   }, [signedIn]);
@@ -67,7 +73,7 @@ export default function JournalView({ moon, signedIn, initial }: { moon: MoonNow
   }, [entries, moon.nextNew]);
 
   async function save() {
-    const draft = { date: today || localDay(), prompt, body, mood, phase: moon.name, day, card };
+    const draft = { date: today || localDay(), prompt, body, mood, phase: moon.name, day, card, session: mode === "369" ? session : undefined };
     if (!cleanEntry(draft)) return setMsg({ err: "Write something first." });
     setBusy(true); setMsg({});
     if (signedIn) {
@@ -119,10 +125,36 @@ export default function JournalView({ moon, signedIn, initial }: { moon: MoonNow
       </section>
 
       <section className="jr-write">
+        <div className="jr-modes" role="group" aria-label="How do you want to write?">
+          {MODES.map(([m, label]) => (
+            <button key={m} type="button" className={`jr-modebtn${mode === m ? " on" : ""}`} aria-pressed={mode === m} onClick={() => { setMode(m); setMsg({}); }}>{label}</button>
+          ))}
+        </div>
         <h2>{p.title}</h2>
         <p className="muted">{p.ask}</p>
+        {mode !== "moon" && (
+          <details className="jr-guide">
+            <summary>How it works</summary>
+            <ol>{GUIDES[mode].map((g) => <li key={g}>{g}</li>)}</ol>
+            <p className="muted small">These are focus practices. They help you get clear on what you want; they don&apos;t guarantee it.</p>
+          </details>
+        )}
+        {mode === "369" && (
+          <div className="jr-sessions" role="group" aria-label="Time of day">
+            {SESSIONS.map((x) => (
+              <button key={x} type="button" className={`jr-mood${session === x ? " on" : ""}`} aria-pressed={session === x} onClick={() => setSession(x)}>{x[0].toUpperCase() + x.slice(1)} · {SESSION_COUNT[x]} times</button>
+            ))}
+          </div>
+        )}
+        {mode === "affirm" && day && (
+          <div className="jr-suggest">
+            <p><span>For today&apos;s energy, {day} · {energy(day).card}</span>{AFFIRM[day]}</p>
+            <button type="button" className="btn" onClick={() => setBody(AFFIRM[day])}>Use this</button>
+          </div>
+        )}
         <label className="sr-only" htmlFor="jr-body">Your entry</label>
-        <textarea id="jr-body" value={body} onChange={(e) => setBody(e.target.value)} maxLength={MAX_BODY} rows={5} placeholder={p.placeholder} />
+        <textarea id="jr-body" value={body} onChange={(e) => setBody(e.target.value)} maxLength={MAX_BODY} rows={mode === "369" ? Math.min(10, SESSION_COUNT[session] + 1) : 5} placeholder={mode === "369" ? `${p.placeholder}\n${p.placeholder}\n…` : p.placeholder} />
+        {mode === "369" && (() => { const n = body.split("\n").filter((l) => l.trim()).length, goal = SESSION_COUNT[session]; return <p className="jr-count small" aria-live="polite">{Math.min(n, goal)} of {goal} lines{n >= goal ? " · done for this " + session : ""}</p>; })()}
         <fieldset className="jr-moods">
           <legend>How are you feeling? <span className="opt">(optional)</span></legend>
           {MOODS.map((m) => (
@@ -151,7 +183,7 @@ export default function JournalView({ moon, signedIn, initial }: { moon: MoonNow
             <ul>
               {list.map((e) => (
                 <li key={e.id} className="jr-entry">
-                  <p className="jr-meta">{fmtDay(e.date)}<span>{e.card ? "Tarot" : PROMPTS[e.prompt].title}</span>{e.mood && <span>{e.mood}</span>}{e.phase && <span>{e.phase}</span>}{e.day && <span>Day {e.day}</span>}{e.card && <span>{cardName(e.card)}</span>}</p>
+                  <p className="jr-meta">{fmtDay(e.date)}<span>{e.card ? "Tarot" : PROMPTS[e.prompt].title}{e.session ? ` · ${e.session}` : ""}</span>{e.mood && <span>{e.mood}</span>}{e.phase && <span>{e.phase}</span>}{e.day && <span>Day {e.day}</span>}{e.card && <span>{cardName(e.card)}</span>}</p>
                   <p className="jr-body">{e.body}</p>
                   <button type="button" className="link jr-del" onClick={() => remove(e.id)}>Delete</button>
                 </li>
